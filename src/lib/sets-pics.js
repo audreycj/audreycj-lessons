@@ -400,30 +400,23 @@ export function setOrderPic() {
   return r1(s + '</svg>');
 }
 
-/** Part 3: what addAll, retainAll, and removeAll do to x. y is shown once; each row starts from x = {1, 2, 3}. */
+/** Part 3: what addAll, retainAll, and removeAll do. Each row is a set equation: x (operation) y = the new x. */
 export function methodsPic() {
   const VW = 680, VH = 470;
-  let s = svgOpen(VW, VH, 'At the top, y holds 2, 3, and 4, and it is the same in every row. Each row starts with x holding 1, 2, and 3. Row 1, x.addAll(y) is the union. After it, x holds 1, 2, 3, and 4, because 4 was added. Row 2, x.retainAll(y) is the intersection. After it, x holds 2 and 3, because 1 was taken out. Row 3, x.removeAll(y) is the difference. After it, x holds only 1, because 2 and 3 were taken out.', marker('mpA', SOFT, 13)) + frame(VW, VH);
-  const tok = (x, y, v, kind) => kind === 'gone'
-    ? `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#b9c0be" stroke-width="1.5" stroke-dasharray="4 3"/>` + t(x, y + 5, v, { size: 15, w: 700, mono: true, c: '#b9c0be' })
-    : `<circle cx="${x}" cy="${y}" r="16" fill="${kind === 'new' ? '#d8eed6' : W}" stroke="${kind === 'new' ? GREEN : INK}" stroke-width="1.6"/>` + t(x, y + 5, v, { size: 15, w: 800, mono: true, c: kind === 'new' ? GREEN : INK });
-  const box = (x0, y, name, c, wash, items) => { const w = 186, h = 58; let r = `<rect x="${x0}" y="${y - h / 2}" width="${w}" height="${h}" rx="12" fill="${wash}" stroke="${c}" stroke-width="2"/>` + `<rect x="${x0 + 10}" y="${y - h / 2 - 11}" width="26" height="20" rx="6" fill="${c}"/>` + t(x0 + 23, y - h / 2 + 4, name, { size: 13, w: 800, c: W, mono: true });
-    const n = Math.max(items.length, 3), st = x0 + (w - n * 38) / 2 + 19; items.forEach(([v, k], i) => { r += tok(st + i * 38, y + 2, v, k); }); return r; };
-  // y once, at the top
-  s += box(247, 48, 'y', ORANGE, '#fdf0e8', [['2'], ['3'], ['4']]) + tl(450, 54, 'y never changes', { size: 13, w: 800, c: SOFT });
-  // column heads
-  s += `<line x1="24" y1="104" x2="${VW - 24}" y2="104" stroke="${LINE}" stroke-width="1.5"/>`;
-  s += t(133, 128, 'x before', { size: 13, w: 800, c: SOFT }) + t(340, 128, 'Method call', { size: 13, w: 800, c: SOFT }) + t(547, 128, 'x after', { size: 13, w: 800, c: SOFT });
-  const rows = [['x.addAll(y)', 'union', [['1'], ['2'], ['3'], ['4', 'new']]], ['x.retainAll(y)', 'intersection', [['1', 'gone'], ['2'], ['3']]], ['x.removeAll(y)', 'difference', [['1'], ['2', 'gone'], ['3', 'gone']]]];
-  rows.forEach(([call, op, after], i) => { const y = 178 + i * 92;
-    if (i) s += `<line x1="24" y1="${y - 46}" x2="${VW - 24}" y2="${y - 46}" stroke="#eceae4" stroke-width="1.2"/>`;
-    s += box(40, y, 'x', BLUE, '#eef4fa', [['1'], ['2'], ['3']]);
-    s += `<line x1="236" y1="${y}" x2="442" y2="${y}" stroke="${SOFT}" stroke-width="2" marker-end="url(#mpA)"/>`;
-    s += `<rect x="258" y="${y - 18}" width="164" height="36" rx="8" fill="#1f2a2d"/>` + t(340, y + 6, call, { size: 14.5, w: 700, mono: true, c: '#f6f1e3' }) + t(340, y + 36, op, { size: 12.5, w: 800, c: SOFT });
-    s += box(454, y, 'x', BLUE, '#eef4fa', after); });
-  // legend
-  s += `<line x1="24" y1="408" x2="${VW - 24}" y2="408" stroke="${LINE}" stroke-width="1.5"/>`;
-  s += tok(206, 438, '4', 'new') + tl(230, 443, 'added to x', { size: 13, w: 800, c: GREEN }) + tok(400, 438, '1', 'gone') + tl(424, 443, 'taken out of x', { size: 13, w: 800, c: SOFT });
+  let s = svgOpen(VW, VH, 'Three rows. Each row starts with x = {1, 2, 3} and y = {2, 3, 4}. Row 1, x.addAll(y) adds every value of y into x. x union y is {1, 2, 3, 4}, so x becomes {1, 2, 3, 4}. Row 2, x.retainAll(y) keeps only the values that are also in y. x intersection y is {2, 3}, so x becomes {2, 3}. Row 3, x.removeAll(y) takes out every value that is in y. x minus y is {1}, so x becomes {1}.') + frame(VW, VH);
+  const tok = (x, y, v, c) => `<circle cx="${x}" cy="${y}" r="15" fill="${W}" stroke="${c}" stroke-width="2"/>` + t(x, y + 5, v, { size: 15, w: 800, mono: true });
+  const box = (x0, y, name, c, wash, vals, w) => { const h = 54; let r = `<rect x="${x0}" y="${y - h / 2}" width="${w}" height="${h}" rx="12" fill="${wash}" stroke="${c}" stroke-width="2"/>` + t(x0 + w / 2, y - h / 2 - 8, name, { size: 13, w: 800, c, mono: true });
+    const st = x0 + (w - vals.length * 36) / 2 + 18; vals.forEach(([v, vc], i) => { r += tok(st + i * 36, y + 1, v, vc); }); return r; };
+  const X = ['1', '2', '3'].map((v) => [v, BLUE]), Y = ['2', '3', '4'].map((v) => [v, ORANGE]);
+  const rows = [['x.addAll(y)', 'adds every value of y into x', '∪', 'union', [['1', BLUE], ['2', BLUE], ['3', BLUE], ['4', ORANGE]]],
+    ['x.retainAll(y)', 'keeps only the values that are also in y', '∩', 'intersection', [['2', BLUE], ['3', BLUE]]],
+    ['x.removeAll(y)', 'takes out every value that is in y', '−', 'difference', [['1', BLUE]]]];
+  rows.forEach(([call, what, sym, op, after], i) => { const y0 = 18 + i * 148, cy = y0 + 92;
+    s += `<rect x="18" y="${y0}" width="${VW - 36}" height="134" rx="12" fill="${W}" stroke="${LINE}" stroke-width="1.5"/>`;
+    s += `<rect x="34" y="${y0 + 14}" width="${call.length * 9 + 22}" height="28" rx="7" fill="#1f2a2d"/>` + tl(45, y0 + 33, call, { size: 14, w: 700, mono: true, c: '#f6f1e3' }) + tl(34 + call.length * 9 + 34, y0 + 33, what + ' (' + op + ')', { size: 13.5, w: 800, c: SOFT });
+    s += box(36, cy, 'x', BLUE, '#eef4fa', X, 130) + t(196, cy + 10, sym, { size: 30, w: 800, c: INK }) + box(226, cy, 'y', ORANGE, '#fdf0e8', Y, 130);
+    s += t(392, cy + 9, '=', { size: 28, w: 800, c: INK }) + box(424, cy, 'x becomes', BLUE, '#eef4fa', after, 216);
+    });
   return r1(s + '</svg>');
 }
 
