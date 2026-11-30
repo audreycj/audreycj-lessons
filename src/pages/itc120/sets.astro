@@ -7,7 +7,9 @@ import Quiz from '../../components/Quiz.astro';
 import { course } from '../../data/itc120.js';
 import { hiN } from '../../lib/code.js';
 import Peek from '../../components/Peek.astro';
-import { setVsList, setOrder, setTrapPic, adtStore, attendanceSet, subsetPic, interfacePic, classPic } from '../../lib/illus.js';
+import { classPic } from '../../lib/illus.js';
+import { listVsSet, doorTap, orderPic, storePic, setInsides, setsInIT, subsetPic, clubsPic, vennTrap, cashierJob, setOrderPic, methodsPic, photocopyPic } from '../../lib/sets-pics.js';
+import { canteenStack } from '../../lib/dfs-pics.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const hi = (src) => src.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .split('\n').map((l) => l.replace(/(\/\/.*)$/, '<span class="c">$1</span>')).join('\n');
@@ -115,8 +117,8 @@ public class Subsets {
   }
 }`;
 const subsetPeek = `<div class="illus">${subsetPic()}</div>`;
-const storePeek = `<div class="illus">${adtStore()}</div>`;
-const interfacePeek = `<p>An <b>interface</b> is a list of methods with <b>no code inside</b>. It is like a job description: any class that implements it promises to have those methods, and writes their code.</p><div class="illus">${interfacePic()}</div>`;
+const storePeek = `<div class="illus">${storePic()}</div>`;
+const interfacePeek = `<p>An <b>interface</b> is a list of methods with <b>no code inside</b>. It is like a job description. Any class that implements it promises to have those methods, and it writes their code.</p>`;
 const classPeek = `<p>A <b>class</b> is a blueprint for making objects. It holds the data and the code for its methods. <code>new HashSet&lt;&gt;()</code> makes one object (one real set) from the HashSet blueprint, and you can make as many as you need.</p><div class="illus">${classPic()}</div>`;
 
 const buggy = String.raw`Set<Integer> a = new HashSet<>(Arrays.asList(10, 20, 30));
@@ -178,7 +180,7 @@ const taskMis = String.raw`a.removeAll(b);   // no copy: changes a itself
 b.removeAll(a);
 a.addAll(b);
 return a;`;
-const symPeek = '<p>A △ B = (A − B) ∪ (B − A): the values in A or B, but <b>not both</b>.</p><div class="illus">' + setTrapPic(4) + '</div>';
+const symPeek = '<p>A △ B = (A − B) ∪ (B − A). It holds the values that are in A or B, but <b>not both</b>.</p><div class="illus">' + vennTrap(4) + '</div>';
 
 const libCode = String.raw`import java.util.Arrays;
 import java.util.HashSet;
@@ -200,27 +202,53 @@ public class Library {
   }
 }`;
 const quiz = [
-  { q: 'Which two properties describe a set?', opts: ['Sorted and indexed', 'No duplicates and no fixed order', 'Key-value pairs', 'First in, first out'], a: 1, why: 'A set holds each value <b>at most once</b> (unique), and its items have <b>no position or index</b> (unordered).' },
+  { q: 'Which two properties describe a set?', opts: ['No duplicates and no fixed order', 'Sorted and indexed', 'Key-value pairs', 'First in, first out'], a: 0, why: 'A set holds each value <b>at most once</b> (unique), and its items have <b>no position or index</b> (unordered).' },
   { q: 'You call <code>add(5)</code> on a set that already contains 5. What happens?', opts: ['It throws an error', 'A second 5 is added', 'Nothing changes, and add returns false', 'All values are replaced by 5'], a: 2, why: 'The set ignores the duplicate. <code>add</code> returns <code>false</code> to tell you nothing was added.' },
-  { q: 'A = {1, 2, 3}, B = {3, 4}. What is A ∩ B?', opts: ['{ 1, 2, 3, 4 }', '{ 3 }', '{ 1, 2 }', '{ 1, 2, 4 }'], a: 1, why: 'Intersection keeps only what is in <b>both</b>: 3.' },
-  { q: 'A = {1, 2, 3}, B = {3, 4}. What is A △ B (symmetric difference)?', opts: ['{ 3 }', '{ 1, 2 }', '{ 1, 2, 4 }', '{ 1, 2, 3, 4 }'], a: 2, why: 'Everything in A or B, except what they share: remove 3 from {1, 2, 3, 4}.' },
-  { q: 'If A and B are equal sets, what is A − B?', opts: ['A', 'B', 'The empty set { }', 'A ∪ B'], a: 2, why: 'Every value in A is also in B, so removing B\'s values from A leaves nothing.' },
-  { q: 'Which Java method keeps <b>only</b> the elements that are also in another set?', opts: ['addAll', 'retainAll', 'removeAll', 'containsAll'], a: 1, why: '<code>retainAll</code> = "keep only these" = intersection. <code>addAll</code> = union, <code>removeAll</code> = difference. <code>containsAll</code> changes nothing: it only checks whether every value of the other set is already in this one (a subset test).' },
+  { q: 'A = {1, 2, 3}, B = {3, 4}. What is A ∩ B?', opts: ['{ 1, 2, 3, 4 }', '{ 3 }', '{ 1, 2 }', '{ 1, 2, 4 }'], a: 1, why: 'Intersection keeps only what is in <b>both</b>, which is 3.' },
+  { q: 'A = {1, 2, 3}, B = {3, 4}. What is A △ B (symmetric difference)?', opts: ['{ 3 }', '{ 1, 2 }', '{ 1, 2, 4 }', '{ 1, 2, 3, 4 }'], a: 2, why: 'Take everything in A or B, which is {1, 2, 3, 4}, and remove what they share, which is 3.' },
+  { q: 'If A and B are equal sets, what is A − B?', opts: ['A', 'B', 'A ∪ B', 'The empty set { }'], a: 3, why: 'Every value in A is also in B, so removing B\'s values from A leaves nothing.' },
+  { q: 'Which Java method keeps <b>only</b> the elements that are also in another set?', opts: ['addAll', 'retainAll', 'removeAll', 'containsAll'], a: 1, why: '<code>retainAll</code> means "keep only these", which is intersection. <code>addAll</code> does union, and <code>removeAll</code> does difference. <code>containsAll</code> changes nothing. It only checks whether every value of the other set is already in this one (a subset test).' },
   { q: 'Why do we write <code>new HashSet&lt;&gt;(a)</code> before calling <code>union.addAll(b)</code>?', opts: ['Java requires every set to be copied', 'addAll changes the set it is called on, so we copy A first to keep A unchanged', 'It sorts the set', 'It removes duplicates from B'], a: 1, why: '<code>addAll</code>, <code>retainAll</code>, and <code>removeAll</code> all <b>change</b> the set they are called on. Copy first, or you destroy A and get wrong answers in later operations.' },
-  { q: 'Which Java set keeps its elements in <b>sorted</b> order?', opts: ['HashSet', 'LinkedHashSet', 'TreeSet', 'None of them'], a: 2, why: '<code>TreeSet</code> keeps its elements in a red-black tree (through a <code>TreeMap</code> inside), so they come out sorted. <code>HashSet</code> has no guaranteed order; <code>LinkedHashSet</code> keeps the order you added them.' },
-  { q: '(Extra) A = {1, 2} and B = {1, 2, 3}. Which is true?', opts: ['B ⊆ A', 'A ⊂ B (A is a proper subset of B)', 'A = B', 'The empty set { } is not a subset of A'], a: 1, why: 'Every value of A (1 and 2) is in B, and B also has 3, which A does not. So A ⊆ B and A ≠ B: a <b>proper</b> subset. B ⊆ A is false (3 is missing from A), and { } is a subset of every set.' },
-  { q: '(Extra) Which Java line checks whether A ⊆ B?', opts: ['a.containsAll(b)', 'b.containsAll(a)', 'a.retainAll(b)', 'a.equals(b)'], a: 1, why: 'A ⊆ B means "B contains all of A", so you ask B: <code>b.containsAll(a)</code>. <code>a.containsAll(b)</code> checks the other direction (B ⊆ A), <code>retainAll</code> changes <code>a</code>, and <code>equals</code> checks A = B.' },
+  { q: 'Which Java set keeps its elements in <b>sorted</b> order?', opts: ['HashSet', 'LinkedHashSet', 'None of them', 'TreeSet'], a: 3, why: '<code>TreeSet</code> keeps its elements in a red-black tree (through a <code>TreeMap</code> inside), so they come out sorted. <code>HashSet</code> has no guaranteed order; <code>LinkedHashSet</code> keeps the order you added them.' },
+  { q: '(Extra) A = {1, 2} and B = {1, 2, 3}. Which is true?', opts: ['B ⊆ A', 'A ⊂ B (A is a proper subset of B)', 'A = B', 'The empty set { } is not a subset of A'], a: 1, why: 'Every value of A (1 and 2) is in B, and B also has 3, which A does not. So A ⊆ B and A ≠ B, which makes A a <b>proper</b> subset. B ⊆ A is false (3 is missing from A), and { } is a subset of every set.' },
+  { q: '(Extra) Which Java line checks whether A ⊆ B?', opts: ['b.containsAll(a)', 'a.containsAll(b)', 'a.retainAll(b)', 'a.equals(b)'], a: 0, why: 'A ⊆ B means "B contains all of A", so you ask B with <code>b.containsAll(a)</code>. <code>a.containsAll(b)</code> checks the other direction (B ⊆ A), <code>retainAll</code> changes <code>a</code>, and <code>equals</code> checks A = B.' },
 ];
 // Peeks back to earlier parts/lessons (chat 23)
-const setDefPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b> is an abstract data type (ADT) that stores a collection of values with <b>no duplicates</b> and <b>no fixed order</b>. The main question a set answers is: <i>"Is this value in the collection or not?"</i></p></div>`;
+const setDefPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b> is a collection of values that keeps <b>each value only once</b> and has <b>no fixed order</b>.</p></div>`;
+
+const ifaceCode = String.raw`// A simplified Set interface, for a set of Strings
+public interface Set {
+  boolean add(String x);
+  boolean remove(String x);
+  boolean contains(String x);
+  int size();
+}`;
+const compareCode = String.raw`// In the interface, only the method name
+boolean add(String x);
+
+// In a class, the method name and its code
+public boolean add(String x) {
+  // ... the code that adds x ...
+}`;
+
+// chat 67: Peeks for back-references
+const listPeek = `<div class="illus">${listVsSet()}</div>`;
+const queuePeek = `<p>A <b>queue</b> is a line where the first one in is the first one out (FIFO). The same person can be in the line more than once.</p>`;
+const stackPeek = `<p>A <b>stack</b> lets you add or take only at the top. The last item put on is the first one taken off.</p><div class="illus">${canteenStack()}</div>`;
+const adtPeek = `<div class="def"><p class="note-label">Abstract data type (ADT)</p><p>An <b>abstract data type (ADT)</b> is described by what you can do with it, not by how its values are stored.</p></div><div class="illus">${setInsides()}</div>`;
+const indexPeek = `<p>In a list, the place number of each item is called its <b>index</b>. A set has no index.</p><div class="illus">${orderPic()}</div>`;
+const opsTablePeek = `<table class="tbl"><thead><tr><th>Operation</th><th>Meaning</th></tr></thead><tbody><tr><td><b>Union</b> A ∪ B</td><td>All the values of A and B put together</td></tr><tr><td><b>Intersection</b> A ∩ B</td><td>Only the values that are in both A and B</td></tr><tr><td><b>Difference</b> A − B</td><td>In A but not in B</td></tr><tr><td><b>Symmetric difference</b> A △ B</td><td>The values that are in only one of the two sets</td></tr></tbody></table>`;
+const methodsPeek = `<div class="illus">${methodsPic()}</div>`;
+const copyPeek = `<p>Always work on a <b>copy</b>, made with <code>new HashSet&lt;&gt;(a)</code>, because <code>addAll</code>, <code>retainAll</code>, and <code>removeAll</code> change the set they are called on.</p><div class="illus">${photocopyPic()}</div>`;
+const practicePeek = '<table class="tbl"><tbody>' + practice.map((p, i) => `<tr><th>Problem ${i + 1}</th><td class="mono">A = ${fmt(p.A)}<br>B = ${fmt(p.B)}</td></tr>`).join('') + '</tbody></table>';
 ---
-<Base title="Sets in Java · ITC 120" description="Sets: unique, unordered collections; union, intersection, difference, and symmetric difference with Java's Set interface." course={{ code: course.code, href: base + course.href }} toc>
+<Base title="Sets in Java · ITC 120" description="Sets: unique, unordered collections; union, intersection, difference, and symmetric difference with Java's Set interface." course={{ code: course.code, href: base + course.href }} theme="tocall subgap" toc>
   <header class="wrap lesson-hero flow">
     <p class="crumbs"><a href={base + course.href}>ITC 120</a> › Final › Sets and maps</p>
     <p class="kicker">Sets and maps · Lesson 1 of 2</p>
     <h1>Sets in Java</h1>
     <KindChips />
-    <p class="lede">A collection with one simple promise: no duplicates.</p>
+    <p class="lede">A set is a collection that keeps each value only once.</p>
     <div class="goals">
       <p class="note-label">By the end, you can:</p>
       <ol>
@@ -231,7 +259,7 @@ const setDefPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b
         <li>choose between <code>HashSet</code>, <code>LinkedHashSet</code>, and <code>TreeSet</code> by the order you need.</li>
       </ol>
     </div>
-    <p class="muted small"><b>You need:</b> scratch paper. You may also remember sets from math class; the ideas are the same.</p>
+    <p class="muted small"><b>You need:</b> scratch paper. You may also remember sets from math class. The ideas are the same.</p>
   </header>
 
   <!-- 1 -->
@@ -241,89 +269,93 @@ const setDefPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b
       <h2>What a set is</h2>
     </div>
     <div class="flow">
+      <h3>What is a set?</h3>
       <div class="def">
         <p class="note-label">Set</p>
-        <p>A <b>set</b> is an abstract data type (ADT, explained below) that stores a collection of values with <b>no duplicates</b> and <b>no fixed order</b>. The main question a set answers is: <i>"Is this value in the collection or not?"</i></p>
+        <p>A <b>set</b> is a collection of values that <span class="hl-mark">keeps each value only once</span> and <span class="hl-mark">has no fixed order</span>.</p>
+        <p>A set is a kind of collection, like the arrays and lists you already know. Unlike a list, a set never keeps the same value twice, and it does not keep its values in any order. The main question a set answers is <i>"Is this value in the collection?"</i></p>
       </div>
-      <figure class="fig illus-fig illus"><Fragment set:html={setVsList()} /><figcaption>The same four names go into a list and into a set. The list keeps the second Ana. The set keeps each name once.</figcaption></figure>
-      <div class="sub" id="adt">
-        <h3>What is an abstract data type (ADT)?</h3>
-        <p>Every data structure can be described by answering two questions:</p>
-        <ol>
-          <li><b>What can I do with it?</b> Its operations, and what each one gives back. For a set: add a value, remove a value, ask "Is this value in it?", and count the values.</li>
-          <li><b>How is it stored inside the computer?</b> For a set, it could be an array, a tree, or a hash table. Any of these can work.</li>
-        </ol>
-        <p>An <b>abstract data type (ADT)</b> answers only the first question. "Abstract" means "the idea only, without the details". So the ADT says <i>what</i> you can do, not <i>how</i> it is done. The second question is answered by the code that builds it, called the <b>implementation</b>.</p>
-        <figure class="fig illus-fig illus"><Fragment set:html={adtStore()} /><figcaption>A sari-sari store works like an ADT. At the window, you can only ask (contains?) or ask for changes (add, remove). How the stock is arranged inside is hidden, and two stores can do it differently. Both still answer "Do you have Coke?" correctly.</figcaption></figure>
-        <p>This table matches the store to a set:</p>
-        <div class="scroll-x"><table class="tbl">
-          <thead><tr><th>In the store</th><th>In a set</th></tr></thead>
-          <tbody>
-            <tr><td>You ask: "Do you have Coke?"</td><td><code>contains("Coke")</code>: the answer is yes or no (true or false)</td></tr>
-            <tr><td>New stock arrives</td><td><code>add("Coke")</code></td></tr>
-            <tr><td>The last one is sold</td><td><code>remove("Coke")</code></td></tr>
-            <tr><td>How the shelves or bins are arranged (you can't see it)</td><td>how the set is built inside: the implementation</td></tr>
-          </tbody>
-        </table></div>
-        <p><b>Why split it this way?</b> You can use a set without knowing how it is built, just as you can buy at any sari-sari store without seeing its shelves. And the way it is built can be changed later (to make it faster) without changing the code that uses it.</p>
-        <p>You already met this idea in the <a href={base + '/itc120/stacks/'}>Stacks</a> lesson: what made a stack a stack was the rule "push, pop, peek", not whether it was built with an array or a linked list. Now the idea has a name. A set is described the same way: "add, remove, contains".</p>
-        <p class="small muted">Good to know: this course calls stacks and queues <b>data structures</b> and sets and maps <b>abstract data types</b>. Many books call stacks and queues ADTs too, because they can also be described only by what you can do with them. Both views are correct.</p>
-      </div>
-      <div class="sub">
-        <h3>The two properties</h3>
-        <p>Every set has these two properties:</p>
-        <ol>
-          <li><b>Uniqueness.</b> Each value appears at most once (like the second Ana in the <Peek label="list vs. set picture" title="From above" html={`<div class=\"illus\">${setVsList()}</div>`} />). Adding a value that is already there does nothing.</li>
-          <li><b>Unordered.</b> Items have no position (no place in line). In a list or an array, every item has an <b>index</b>: <code>[0]</code> is the first item, <code>[1]</code> is the second, and so on. A set has no index, so it has no "first" item. You can only ask "Is this value in the set?" That is why &#123;1, 2, 3&#125; and &#123;3, 1, 2&#125; are the <b>same set</b>.</li>
-        </ol>
-        <figure class="fig illus-fig illus"><Fragment set:html={setOrder()} /><figcaption>Rows 1 and 2: changing the order makes a different list, but the same set. Row 3: a list can give you item [0] (its first item). A set cannot, because its values have no places, so you ask whether a value is in it instead.</figcaption></figure>
-      </div>
+      <p>Here is what happens when the same value comes in two times.</p>
+      <figure class="fig illus-fig illus"><Fragment set:html={listVsSet()} /><figcaption>Four orders come in at the canteen, and Ana orders two times. The order slip is a list, so it writes Ana again. The "Customers today" app works like a set. When Ana orders the second time, the app does not add her again, so each customer appears only once.</figcaption></figure>
+
+      <h3>A set in real life</h3>
       <div class="sticky">
-        <p class="note-label">Think of the attendance list</p>
-        <p>When students tap their ID at the door, some tap twice. But the attendance should list each student <b>once</b>, and it does not matter who came first. That is a set. Compare with the queue at the canteen: there, order matters and the same person can line up again. That is a list or a queue, not a set.</p>
+        <p class="note-label">Think of the attendance at the classroom door</p>
+        <p>When students tap their ID cards at the door, some tap twice. But the attendance should list each student <b>once</b>, and it does not matter who came first. So the attendance is a set.</p>
+        <p>Compare it with the line at the canteen. There, order matters, and the same person can line up again. So the canteen line is a <Peek label="queue" title="From the Queues lesson" html={queuePeek} />, not a set.</p>
       </div>
-      <div class="remember">
-        <p class="note-label">Where you see sets in IT</p>
+      <figure class="fig illus-fig illus"><Fragment set:html={doorTap()} /><figcaption>Ana tapped her ID card twice, but the attendance screen lists her once.</figcaption></figure>
+
+      <h3>The two properties of a set</h3>
+      <p>Every set has two properties. They are the two rules from the definition.</p>
+      <ol>
+        <li><b>Uniqueness.</b> Each value appears at most once. Adding a value that is already in the set does nothing, like the second Ana in the <Peek label="canteen order slip and customer app" title="From What is a set?" html={listPeek} />.</li>
+        <li><b>Unordered.</b> The values have no place (no position). In a list, the place number of each item is called its <b>index</b>. A set has no index.
+          <figure class="fig illus-fig illus"><Fragment set:html={orderPic()} /></figure></li>
+      </ol>
+
+      <h3 id="adt">A set is an abstract data type (ADT)</h3>
+      <div class="sticky">
+        <p class="note-label">Think of buying at a sari-sari store</p>
+        <p>When you buy at a sari-sari store, you stand outside the window and talk to the owner. You ask, "Do you have Coke?", and the owner says yes or no. You do not need to see inside the store to buy.</p>
+        <p>Inside, each owner keeps the stock in their own way. One store may put its drinks on shelves, and another store may keep them in crates. Either way, you buy in the same way, by asking at the window.</p>
+      </div>
+      <figure class="fig illus-fig illus"><Fragment set:html={storePic()} /><figcaption>The first store keeps its drinks on shelves, and the second store keeps them in crates. Both stores answer "Do you have Coke?" in the same way.</figcaption></figure>
+      <p>A set in a program is like this store, and your code is like the customer. Your code can only ask the set to do a few things, such as add a value, remove a value, check whether a value is in the set (<code>contains</code>), and count the values (<code>size</code>). These are called the <b>operations</b> of the set. Inside the computer, the values can be stored in different ways, such as in an array or in a tree. Like the shelves of the store, this part is hidden from your code.</p>
+      <figure class="fig illus-fig illus"><Fragment set:html={setInsides()} /><figcaption>Your code asks both sets the same question with <code>contains</code>, and both answer true. It does not matter that one set keeps its values in an array and the other keeps them in a tree.</figcaption></figure>
+      <div class="def gap-above" style="margin-top: 2.8rem;">
+        <p class="note-label">Abstract data type (ADT)</p>
+        <p>A set is an <b>abstract data type (ADT)</b>. An ADT is described by <span class="adt-q adt-what">what you can do with it</span>, <span class="not-by" style="color: #b23a33; font-weight: 800;">not by <span class="warn-txt" style="color: var(--ink); font-weight: 800;">how its values are stored</span></span>.</p>
+        <p>The word "abstract" means "the idea only, without the details". The code that stores the values and makes the operations work is called the <span class="hl-mark">implementation</span>.</p>
+      </div>
+      <p><b>Why split it this way?</b> You can use a set without knowing how it is built, just as you can buy from any store without seeing its shelves. Also, the set can later be built in a faster way, and the code that uses it does not need to change. In the same way, you still ask the same question after the owner rearranges the shelves.</p>
+      <p>The <Peek label="stack" title="From the Stacks lesson" html={stackPeek} /> and the <Peek label="queue" title="From the Queues lesson" html={queuePeek} /> use the same idea. A stack is described by push, pop, and peek, and a queue is described by enqueue and dequeue. Each one can be built with an array or with a linked list.</p>
+      <details class="reveal"><summary>Are stacks and queues ADTs too? (extra)</summary><div class="flow">
+        <p>Yes. Like sets and maps, stacks and queues are described by what you can do with them, so they are <b>ADTs</b>. Arrays, linked lists, trees, and hash tables are the <b>data structures</b> that can be used to build them.</p>
+        <p>In everyday use, people often call all of these "data structures". Your syllabus uses both words. It calls stacks and queues "data structures", and it puts sets and maps under "Abstract Data Types".</p>
+      </div></details>
+
+      <h3>Where sets are used in IT</h3>
+      <p>Sets are used whenever each value should count only once. Here are three examples.</p>
+      <figure class="fig illus-fig illus"><Fragment set:html={setsInIT()} /><figcaption class="gi-cap">
         <ul>
-          <li>Counting <b>unique visitors</b> to a website (the same person visiting 5 times counts once).</li>
-          <li>Tags on a post, or the list of permissions a user has.</li>
-          <li>Comparing two class lists: who is enrolled in both subjects? (intersection)</li>
+          <li><b>Counting unique visitors.</b> A website counts how many different people visited. The same person visiting 5 times counts once.</li>
+          <li><b>Tags on a post.</b> Each tag is kept once, even if it was typed twice. The permissions a user has work the same way.</li>
+          <li><b>Finding students who take two subjects.</b> A teacher wants to know which students take both ITC 120 and IT 110. Each class list is a set of names. The answer is the names found in both sets, which are Ana and Carla in the picture.</li>
         </ul>
+      </figcaption></figure>
+
+      <h3 id="subsets">Subsets <span class="xtra">(extra)</span></h3>
+      <p class="xtra-note"><b>Extra topic.</b> Subsets go a little beyond this course's required set topics, which are the properties, union, intersection, difference, and symmetric difference. Study it if you have time. Your teacher will tell you if a quiz or exam uses it.</p>
+      <p>You may remember subsets from math class. A subset is a set that fits completely inside another set.</p>
+      <div class="def">
+        <p class="note-label">Subset</p>
+        <p>A is a <b>subset</b> of B, written <b>A ⊆ B</b>, when <span class="hl-mark">every value in A is also in B</span>.</p>
       </div>
-      <figure class="fig illus-fig illus"><Fragment set:html={attendanceSet()} /><figcaption>Top: Ana tapped her ID twice, but the attendance lists her once. Bottom: the same idea in IT. Repeat visits count once, a tag appears once per post, and the overlap of two class lists shows who is in both.</figcaption></figure>
-      <div class="sub" id="subsets">
-        <h3>Review: subsets <span class="xtra">(extra)</span></h3>
-        <p class="xtra-note"><b>Extra topic.</b> Subsets go a little beyond this course's required set topics (properties, union, intersection, difference, symmetric difference). Study it if you have time; your teacher will tell you if a quiz or exam uses it.</p>
-        <p>You may remember subsets from math class. Here is a quick review, because Java can check them too (Part 3).</p>
-        <div class="def">
-          <p class="note-label">Subset</p>
-          <p>A is a <b>subset</b> of B, written <b>A ⊆ B</b>, when every value in A is also in B.</p>
-        </div>
-        <figure class="fig"><Fragment set:html={subsetPic()} /><figcaption>A = &#123;Ana, Ben&#125; sits inside B = &#123;Ana, Ben, Carla, Dan&#125;, so A ⊆ B. But C = &#123;Ana, Eve&#125; is <b>not</b> a subset of B, because Eve is not in B.</figcaption></figure>
-        <p>Here are the words and symbols that go with subsets, using the sets in the picture:</p>
-        <div class="scroll-x"><table class="tbl">
-          <thead><tr><th>Term</th><th>Symbol</th><th>Meaning</th><th>Example</th></tr></thead>
-          <tbody>
-            <tr><td><b>Subset</b></td><td class="mono">A ⊆ B</td><td>every value of A is in B</td><td>&#123;Ana, Ben&#125; ⊆ B</td></tr>
-            <tr><td><b>Proper subset</b></td><td class="mono">A ⊂ B</td><td>A ⊆ B, and B has at least one value that A does not</td><td>&#123;Ana, Ben&#125; ⊂ B (B also has Carla and Dan)</td></tr>
-            <tr><td><b>Not a subset</b></td><td class="mono">C ⊄ B</td><td>at least one value of C is not in B</td><td>&#123;Ana, Eve&#125; ⊄ B (Eve)</td></tr>
-            <tr><td><b>Equal sets</b></td><td class="mono">A = B</td><td>A ⊆ B and B ⊆ A: exactly the same values</td><td>&#123;Ana, Ben&#125; = &#123;Ben, Ana&#125;</td></tr>
-          </tbody>
-        </table></div>
-        <p>Two facts are easy to forget:</p>
-        <ul>
-          <li>The empty set &#123; &#125; (the set with nothing in it) is a subset of <b>every</b> set. It has no value that could be missing from B.</li>
-          <li>Every set is a subset of <b>itself</b> (B ⊆ B), but not a <i>proper</i> subset of itself.</li>
-        </ul>
-        <div class="trap">
-          <p class="note-label">Exam trap: one value vs. a set</p>
-          <p><b>Ana ∈ B</b> means "the value Ana is in B" (∈ = "is an element of"). <b>&#123;Ana&#125; ⊆ B</b> means "the set holding only Ana is a subset of B". Use ∈ for one value and ⊆ for a set. Writing "Ana ⊆ B" is wrong.</p>
-        </div>
-        <details class="reveal"><summary>Extra: ⊂ in other books</summary><div class="flow">
-          <p class="xtra-note"><b>Extra topic.</b> Open this if a book you read writes ⊂ differently.</p>
-          <p>Some books write ⊂ for <i>any</i> subset (what we write ⊆). If a question uses ⊂, check how that book or teacher defines it. Rosen (reference 3) uses ⊆ and ⊂ the same way as this lesson.</p>
-        </div></details>
+      <figure class="fig illus-fig illus"><Fragment set:html={subsetPic()} /><figcaption>A = &#123;Ana, Ben&#125; sits inside B = &#123;Ana, Ben, Carla, Dan&#125;, so A ⊆ B. C = &#123;Ana, Eve&#125; is <b>not</b> a subset of B, because Eve is not in B.</figcaption></figure>
+      <p>This table shows the words and symbols that go with subsets, using the sets in the picture.</p>
+      <div class="scroll-x"><table class="tbl">
+        <thead><tr><th>Term</th><th>Symbol</th><th>Meaning</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><b>Subset</b></td><td class="mono">A ⊆ B</td><td>Every value of A is in B.</td><td>&#123;Ana, Ben&#125; ⊆ B</td></tr>
+          <tr><td><b>Proper subset</b></td><td class="mono">A ⊂ B</td><td>A ⊆ B, and B has at least one value that A does not have.</td><td>&#123;Ana, Ben&#125; ⊂ B, because B also has Carla and Dan.</td></tr>
+          <tr><td><b>Not a subset</b></td><td class="mono">C ⊄ B</td><td>At least one value of C is not in B.</td><td>&#123;Ana, Eve&#125; ⊄ B, because of Eve.</td></tr>
+          <tr><td><b>Equal sets</b></td><td class="mono">A = B</td><td>A ⊆ B and B ⊆ A, so they have exactly the same values.</td><td>&#123;Ana, Ben&#125; = &#123;Ben, Ana&#125;</td></tr>
+        </tbody>
+      </table></div>
+      <p>Two facts are easy to forget.</p>
+      <ul>
+        <li>The <b>empty set</b> &#123; &#125;, which is the set with nothing in it, is a subset of <b>every</b> set. It has no value that could be missing from B.</li>
+        <li>Every set is a subset of <b>itself</b> (B ⊆ B), but not a <i>proper</i> subset of itself.</li>
+      </ul>
+      <div class="trap roomy">
+        <p class="note-label">Exam trap about one value and a set</p>
+        <p><b>Ana ∈ B</b> means "the value Ana is in B". The symbol ∈ means "is an element of". <b>&#123;Ana&#125; ⊆ B</b> means "the set that holds only Ana is a subset of B". Use ∈ for one value and ⊆ for a set. Writing "Ana ⊆ B" is wrong.</p>
       </div>
+      <details class="reveal"><summary>The symbol ⊂ in other books (extra)</summary><div class="flow">
+        <p class="xtra-note"><b>Extra topic.</b> Open this if a book you read writes ⊂ differently.</p>
+        <p>Some books write ⊂ for <i>any</i> subset (what we write ⊆). If a question uses ⊂, check how that book or teacher defines it. Rosen (reference 3) uses ⊆ and ⊂ the same way as this lesson.</p>
+      </div></details>
     </div>
   </section>
 
@@ -334,33 +366,52 @@ const setDefPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b
       <h2>Set operations</h2>
     </div>
     <div class="flow">
-      <p>Set operations take two sets and produce a new set. There are four types you need to know. In the examples, A = &#123;1, 2, 3, 4, 5&#125; and B = &#123;4, 5, 6, 7&#125;.</p>
+      <h3>Set operations in real life</h3>
+      <div class="sticky">
+        <p class="note-label">Think of two school clubs</p>
+        <p>The Coding Club and the Chess Club each have a sign-up sheet. Carla and Dan joined both clubs.</p>
+      </div>
+      <figure class="fig illus-fig illus"><Fragment set:html={clubsPic()} /><figcaption>The names from both sheets go on a Venn diagram. Carla and Dan are in both clubs, so they go in the middle, where the circles overlap.</figcaption></figure>
+      <p>A <b>set operation</b> takes two sets and makes a new set. Each question in this table is one set operation on the two clubs.</p>
+      <div class="scroll-x"><table class="tbl">
+        <thead><tr><th>Question</th><th>Set operation</th><th>Answer</th></tr></thead>
+        <tbody>
+          <tr><td>Who is in at least one club?</td><td><b>Union</b></td><td>&#123;Ana, Ben, Carla, Dan, Eve&#125;</td></tr>
+          <tr><td>Who is in both clubs?</td><td><b>Intersection</b></td><td>&#123;Carla, Dan&#125;</td></tr>
+          <tr><td>Who is in the Coding Club but not in the Chess Club?</td><td><b>Difference</b></td><td>&#123;Ana, Ben&#125;</td></tr>
+          <tr><td>Who is in exactly one club?</td><td><b>Symmetric difference</b></td><td>&#123;Ana, Ben, Eve&#125;</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>The four set operations</h3>
+      <p>There are four types of set operations. Difference can go in two directions, so the table has five rows. In the examples, A = &#123;1, 2, 3, 4, 5&#125; and B = &#123;4, 5, 6, 7&#125;.</p>
       <div class="scroll-x"><table class="tbl">
         <thead><tr><th>Operation</th><th>Symbol</th><th>Meaning</th><th>Example</th></tr></thead>
         <tbody>
-          <tr><td><b>Union</b></td><td class="mono">A ∪ B</td><td>in A <b>or</b> B (or both)</td><td class="mono">&#123;1, 2, 3, 4, 5, 6, 7&#125;</td></tr>
-          <tr><td><b>Intersection</b></td><td class="mono">A ∩ B</td><td>in A <b>and</b> B</td><td class="mono">&#123;4, 5&#125;</td></tr>
-          <tr><td><b>Difference</b></td><td class="mono">A − B</td><td>in A but <b>not</b> in B</td><td class="mono">&#123;1, 2, 3&#125;</td></tr>
-          <tr><td><b>Difference</b></td><td class="mono">B − A</td><td>in B but <b>not</b> in A</td><td class="mono">&#123;6, 7&#125;</td></tr>
-          <tr><td><b>Symmetric difference</b></td><td class="mono">A △ B</td><td>in A or B, but <b>not both</b></td><td class="mono">&#123;1, 2, 3, 6, 7&#125;</td></tr>
+          <tr><td><b>Union</b></td><td class="mono">A ∪ B</td><td>All the values of A and B <b>put together</b>. A value in both is written once.</td><td class="mono">&#123;1, 2, 3, 4, 5, 6, 7&#125;</td></tr>
+          <tr><td><b>Intersection</b></td><td class="mono">A ∩ B</td><td>Only the values that are in <b>both</b> A and B</td><td class="mono">&#123;4, 5&#125;</td></tr>
+          <tr><td><b>Difference</b></td><td class="mono">A − B</td><td>In A but <b>not</b> in B</td><td class="mono">&#123;1, 2, 3&#125;</td></tr>
+          <tr><td><b>Difference</b></td><td class="mono">B − A</td><td>In B but <b>not</b> in A</td><td class="mono">&#123;6, 7&#125;</td></tr>
+          <tr><td><b>Symmetric difference</b></td><td class="mono">A △ B</td><td>The values that are in <b>only one</b> of the two sets</td><td class="mono">&#123;1, 2, 3, 6, 7&#125;</td></tr>
         </tbody>
       </table></div>
-      <p>The lab below draws each operation on a <b>Venn diagram</b>: one circle per set. Values in both sets go in the overlap in the middle; values in only one set go in that circle's outer part. The shaded part is the answer.</p>
+
+      <h3>Set operations on a Venn diagram</h3>
+      <p>A <b>Venn diagram</b> draws <span class="hl-mark">one circle for each set</span>. Values in both sets go in the overlap in the middle. Values in only one set go in the outer part of that set's circle. In the lab, pick an operation. The shaded part is the answer.</p>
       <SetLab id="setlab" a={[1, 2, 3, 4, 5]} b={[4, 5, 6, 7]} />
-      <div class="trap">
+      <div class="trap roomy" data-toc="Exam traps">
         <p class="note-label">Exam traps</p>
         <ol class="trap-list">
-          <li><p><b>A − B is not the same as B − A.</b> Order matters for difference: A − B is the part of A outside B, and B − A is the part of B outside A.</p><Fragment set:html={setTrapPic(1)} /></li>
-          <li><p>In a union, shared values appear <b>once</b>: &#123;1, 2&#125; ∪ &#123;2, 3&#125; = &#123;1, 2, 3&#125;, not &#123;1, 2, 2, 3&#125;.</p><Fragment set:html={setTrapPic(2)} /></li>
-          <li><p>When the result has nothing in it, write the <b>empty set</b>: &#123; &#125; (or ∅). Here A and B have the same values, so their circles sit on top of each other and A − B leaves nothing. Try making A and B equal in the lab.</p><Fragment set:html={setTrapPic(3)} /></li>
-          <li><p>A △ B = (A ∪ B) − (A ∩ B) = (A − B) ∪ (B − A). All three give the same answer: the two outer parts, without the middle.</p><Fragment set:html={setTrapPic(4)} /></li>
+          <li><p><b>A − B is not the same as B − A.</b> Order matters for difference. A − B has the values that are in A but not in B. B − A has the values that are in B but not in A.</p><Fragment set:html={vennTrap(1)} /></li>
+          <li><p>In a union, shared values appear <b>once</b>. &#123;1, 2&#125; ∪ &#123;2, 3&#125; = &#123;1, 2, 3&#125;, not &#123;1, 2, 2, 3&#125;.</p><Fragment set:html={vennTrap(2)} /></li>
+          <li><p>When the result has nothing in it, write the <b>empty set</b>, which is &#123; &#125; (or ∅). Here, A and B have the same values, so their circles sit on top of each other, and A − B leaves nothing. Try making A and B equal in the lab.</p><Fragment set:html={vennTrap(3)} /></li>
+          <li><p>A △ B = (A ∪ B) − (A ∩ B) = (A − B) ∪ (B − A). All three give the same answer, which is the two outer parts without the middle.</p><Fragment set:html={vennTrap(4)} /></li>
         </ol>
       </div>
-      <details class="reveal"><summary>Extra: other symbols in other books</summary><div class="flow">
+      <details class="reveal"><summary>Other symbols in other books (extra)</summary><div class="flow">
         <p class="xtra-note"><b>Extra topic.</b> Open this if a book you read uses other symbols.</p>
         <p>Some books write the difference A − B as <b>A \ B</b>, and the symmetric difference A △ B as <b>A ⊕ B</b> (Rosen, reference 3) or <b>A Δ B</b>. They mean the same operations.</p>
       </div></details>
-
     </div>
   </section>
 
@@ -371,79 +422,101 @@ const setDefPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b
       <h2>Sets in Java</h2>
     </div>
     <div class="flow">
-      <p>Remember the <Peek label="sari-sari store" title="From Part 1" html={storePeek} />: what you can ask is one thing, and how the stock is arranged inside is another. Java splits a set into the same two parts:</p>
-      <ul>
-        <li><b>What a set can do:</b> <code>Set</code> is an <Peek label="interface" title="Interface" html={interfacePeek} />. It lists the methods every set must have (<code>add</code>, <code>contains</code>, <code>remove</code>, <code>size</code>, and more), but has no code inside. This is the ADT.</li>
-        <li><b>How it is built:</b> <code>HashSet</code>, <code>LinkedHashSet</code>, and <code>TreeSet</code> are <Peek label="classes" title="Class (from the Linked lists lesson)" html={classPeek} />. Each one writes the real code for those methods in its own way. We say each class <b>implements</b> <code>Set</code>.</li>
-      </ul>
-      <p>Here are the three main classes:</p>
-      <table class="tbl">
+      <h3>The Set interface and its classes</h3>
+      <p>In <Peek label="Part 1" title="From Part 1" html={adtPeek} />, a set was described by what you can do with it, and how its values are stored was hidden. Java follows the same idea with two parts, an <b>interface</b> and <b>classes</b>.</p>
+      <div class="sticky">
+        <p class="note-label">Think of a job posting for a cashier</p>
+        <p>A store posts a job for a cashier. The posting lists the tasks that a cashier must do, which are taking orders, receiving payment, and giving change. It does not say who the cashier is, or how each task must be done.</p>
+        <p>The store hires three cashiers. Each one can do all three tasks, but each one does them in their own way. For example, each one receives payment differently.</p>
+      </div>
+      <figure class="fig illus-fig illus"><Fragment set:html={cashierJob()} /><figcaption>The posting only says what a cashier must do. Rosa, Dan, and Carla each do all three tasks, in their own way.</figcaption></figure>
+      <p>In Java, the job posting is like an <b>interface</b>, and the cashiers are like <b>classes</b>.</p>
+      <div class="def">
+        <p class="note-label">Interface</p>
+        <p>An <b>interface</b> is a <span class="hl-mark">list of methods that a class must have</span>. It gives only the method names, with no code inside.</p>
+        <p>When a class has every method that the interface lists, and writes the code for each one, we say that the class <b>implements</b> the interface.</p>
+      </div>
+      <p>You met <Peek label="classes" title="Class (from the Linked lists lesson)" html={classPeek} /> in the Linked lists lesson. A class holds the real code for its methods, and you make objects from it with <code>new</code>.</p>
+      <p>For sets, Java has the <code>Set</code> interface. It lists the methods that every set must have, such as <code>add</code>, <code>remove</code>, <code>contains</code>, and <code>size</code>. The classes <code>HashSet</code>, <code>LinkedHashSet</code>, and <code>TreeSet</code> implement <code>Set</code>. Each one has the code for all of those methods, but each one is built in its own way, like the cashiers.</p>
+      <p>Here is a simplified <code>Set</code> interface in Java. It only lists the method names. None of the methods has any code.</p>
+      <pre class="code"><code set:html={hi(ifaceCode)} /></pre>
+      <p>Now compare the <code>add</code> method in the interface and in a class. In the class, the curly braces <code>&#123; &#125;</code> hold the code.</p>
+      <pre class="code"><code set:html={hi(compareCode)} /></pre>
+      <p>This table shows how each class is built.</p>
+      <div class="scroll-x"><table class="tbl">
         <thead><tr><th>Class</th><th>Built with</th><th>Order when you loop through it</th></tr></thead>
         <tbody>
-          <tr><td><code>HashSet</code></td><td>a hash table, through a <code>HashMap</code> inside (next lesson)</td><td>no guaranteed order</td></tr>
-          <tr><td><code>LinkedHashSet</code></td><td>a hash table + a linked list</td><td>the order you added them</td></tr>
-          <tr><td><code>TreeSet</code></td><td>a red-black tree, through a <code>TreeMap</code> inside</td><td>sorted</td></tr>
+          <tr><td><code>HashSet</code></td><td>A hash table, through a <code>HashMap</code> inside. The next lesson explains hash tables.</td><td>No guaranteed order</td></tr>
+          <tr><td><code>LinkedHashSet</code></td><td>A hash table and a linked list</td><td>The order you added the values</td></tr>
+          <tr><td><code>TreeSet</code></td><td>A red-black tree, through a <code>TreeMap</code> inside</td><td>Sorted</td></tr>
         </tbody>
-      </table>
-      <p>Wait: <Peek label="Part 1" title="From Part 1" html={setDefPeek} /> said a set has no order. The set <b>ADT</b> promises no order, so you can never ask for "item [2]". <code>LinkedHashSet</code> and <code>TreeSet</code> add an order as an extra, only for looping through the values. They still have no index, and they still keep each value once.</p>
-      <p>You will see both parts in one line of code: <code>Set&lt;String&gt; present = new HashSet&lt;&gt;();</code> reads as "present is a <b>Set</b> of Strings, built as a <b>HashSet</b>." The left side (<code>Set</code>) says what you may do with it. The right side (<code>new HashSet&lt;&gt;()</code>) picks how it is built. To get sorted order instead, you would change only the right side, to <code>new TreeSet&lt;&gt;()</code>.</p>
-      <p><code>HashSet</code> is the usual choice. Its basic methods are <code>add</code>, <code>contains</code>, <code>remove</code>, and <code>size</code>:</p>
+      </table></div>
+      <p>The last column of the table needs a short explanation. When you loop through a set with a for-each loop, Java gives you the values one at a time, so they come out in some order. Each class decides this order in its own way.</p>
+      <figure class="fig illus-fig illus"><Fragment set:html={setOrderPic()} /><figcaption>The same names were added in the same order, but each class prints them in its own order.</figcaption></figure>
+      <p>This printing order is the only order a set has. A set still has no <Peek label="index" title="From Part 1" html={indexPeek} />, so you cannot ask for the value at [2] the way you can with a list. Also, each value is still kept only once.</p>
+
+      <h3>Basic set methods in Java</h3>
+      <p>You will see both parts in one line of code. <code>Set&lt;String&gt; present = new HashSet&lt;&gt;();</code> reads as "present is a <b>Set</b> of Strings, built as a <b>HashSet</b>." The left side (<code>Set</code>) says what you may do with it. The right side (<code>new HashSet&lt;&gt;()</code>) picks how it is built. To get sorted order instead, you would change only the right side, to <code>new TreeSet&lt;&gt;()</code>.</p>
+      <p><code>HashSet</code> is the usual choice. Its basic methods are <code>add</code>, <code>contains</code>, <code>remove</code>, and <code>size</code>. Notice that <code>add</code> returns <code>false</code> when the value is already in the set.</p>
       <pre class="code"><code set:html={hi(basics)} /></pre>
       <TryIt cls="Attendance" />
 
-      <div class="sub">
-        <h3>Set operations in Java</h3>
-        <p>Java does not have methods named "union" or "intersection". Instead, three methods do the work. Each one <b>changes the set it is called on</b>:</p>
-        <table class="tbl">
-          <thead><tr><th>Method</th><th>What it does to <code>x</code></th><th>Operation</th></tr></thead>
-          <tbody>
-            <tr><td><code>x.addAll(y)</code></td><td>adds every value of y into x</td><td>union</td></tr>
-            <tr><td><code>x.retainAll(y)</code></td><td>keeps only the values that are also in y</td><td>intersection</td></tr>
-            <tr><td><code>x.removeAll(y)</code></td><td>takes out every value that is in y</td><td>difference</td></tr>
-          </tbody>
-        </table>
-        <pre class="code"><code set:html={hi(opsCode)} /></pre>
-        <TryIt cls="SetOperations" />
-        <p class="small muted">The code prints u, n, and sym instead of ∪, ∩, and △, because some consoles cannot show those symbols. Small whole numbers like these usually come out in increasing order from a <code>HashSet</code>, but that is not guaranteed (the names in the attendance example did not). The values are what matter, not their order.</p>
+      <h3>Set operations in Java</h3>
+      <p>In <Peek label="Part 2" title="From Part 2" html={opsTablePeek} />, you did union, intersection, and difference by hand. Java has no method named "union" or "intersection". Instead, it has three methods, which are <code>addAll</code>, <code>retainAll</code>, and <code>removeAll</code>.</p>
+      <p>Each method is called on one set, x, and is given another set, y. The method <span class="hl-mark">changes x</span>. It does not make a new set. This table shows what each method does to x.</p>
+      <div class="scroll-x"><table class="tbl">
+        <thead><tr><th>Method</th><th>What it does to <code>x</code></th><th>Set operation</th></tr></thead>
+        <tbody>
+          <tr><td><code>x.addAll(y)</code></td><td>Adds every value of y into x.</td><td><b>Union</b></td></tr>
+          <tr><td><code>x.retainAll(y)</code></td><td>Keeps only the values that are also in y.</td><td><b>Intersection</b></td></tr>
+          <tr><td><code>x.removeAll(y)</code></td><td>Takes out every value that is in y.</td><td><b>Difference</b></td></tr>
+        </tbody>
+      </table></div>
+      <p>The picture shows the three methods on the same two sets. In every row, x starts as &#123;1, 2, 3&#125;, and y is &#123;2, 3, 4&#125;.</p>
+      <figure class="fig illus-fig illus"><Fragment set:html={methodsPic()} /><figcaption>A green circle is a value that the method added to x. A faded circle is a value that the method took out of x. The set y never changes.</figcaption></figure>
+      <p>The program below does every set operation on A = &#123;1, 2, 3, 4, 5&#125; and B = &#123;4, 5, 6, 7&#125;, the same sets as in Part 2. For each operation, it first makes a copy of A (or of B) with <code>new HashSet&lt;&gt;(a)</code>, so that A itself does not change. Then it calls one method on the copy and prints the result. The last line prints A again, to show that A is still the same. Run it, and compare each printed line with the table in Part 2.</p>
+      <pre class="code"><code set:html={hi(opsCode)} /></pre>
+      <TryIt cls="SetOperations" />
+      <p class="small muted">The code prints u, n, and sym instead of ∪, ∩, and △, because some consoles cannot show those symbols. Small whole numbers like these usually come out in increasing order from a <code>HashSet</code>, but that is not guaranteed, and names often come out in a mixed order. The values are what matter, not their order.</p>
+
+      <div class="trap roomy" data-toc="Copy the set first">
+        <p class="note-label">The most common bug is forgetting to copy</p>
+        <p>Because <code>addAll</code>, <code>retainAll</code>, and <code>removeAll</code> change the set itself, always start from a <b>copy</b>, which you make with <code>new HashSet&lt;&gt;(a)</code>. If you write <code>a.addAll(b)</code> directly, A becomes the union, and every later operation that uses A gives a wrong answer.</p>
+        <figure class="fig illus-fig illus"><Fragment set:html={photocopyPic()} /><figcaption>It is like working on a photocopy. You write on the copy, so the original stays clean.</figcaption></figure>
       </div>
 
-      <div class="trap">
-        <p class="note-label">The #1 bug: forgetting to copy</p>
-        <p>Because <code>addAll</code>, <code>retainAll</code>, and <code>removeAll</code> change the set itself, always start from a <b>copy</b>: <code>new HashSet&lt;&gt;(a)</code>. If you write <code>a.addAll(b)</code> directly, A is now the union, and every later operation that uses A gives the wrong answer.</p>
-      </div>
-
-      <div class="paper flow bugs">
+      <div class="paper flow bugs" data-toc="Spot the bug">
         <p class="note-label">Spot the bug</p>
-        <p>This code should print A − B and B − A. The B − A part was copied from the A − B part, and two lines were not fully updated. Which lines, and what does the code print?</p>
+        <p>This code should print A − B and B − A. The B − A part was copied from the A − B part, and two lines were not fully updated. Which lines are wrong, and what does the code print?</p>
         <pre class="code"><code set:html={hiN(buggy, [9, 10]).replaceAll('class="hl-line"', 'class="bug-line"')} /></pre>
         <details class="reveal">
           <summary>Show the answer</summary>
           <div class="flow">
             <p>Lines 9 and 10 still use <code>aMinusB</code>. Line 9 should be <code>bMinusA.removeAll(a);</code>, and line 10 should print <code>bMinusA</code>.</p>
-            <p>As written, it prints <code>A - B: [10, 30]</code>, then removes A's values from <code>aMinusB</code> (which empties it) and prints <code>B - A: []</code>. The correct B − A is <b>&#123;40&#125;</b>.</p>
+            <p>As written, it prints <code>A - B: [10, 30]</code>. Then it removes A's values from <code>aMinusB</code>, which empties it, and prints <code>B - A: []</code>. The correct B − A is <b>&#123;40&#125;</b>.</p>
             <p>This kind of copy-paste mistake is common. When you copy a block of code, check <b>every</b> variable name in it.</p>
           </div>
         </details>
       </div>
 
-      <div class="sub" id="subsets-java">
-        <h3>Subsets in Java <span class="xtra">(extra)</span></h3>
-        <p class="xtra-note"><b>Extra topic,</b> like the <a href="#subsets">subsets review</a> in Part 1.</p>
-        <p>Java has no method named "subset". You check <Peek label="A ⊆ B" title="From Part 2" html={subsetPeek} /> with <code>containsAll</code>. This table shows each subset question in Java:</p>
-        <div class="scroll-x"><table class="tbl">
-          <thead><tr><th>By hand</th><th>In Java</th><th>Read it as</th></tr></thead>
-          <tbody>
-            <tr><td class="mono">A ⊆ B</td><td><code>b.containsAll(a)</code></td><td>"Does b contain all of a?"</td></tr>
-            <tr><td class="mono">A ⊂ B</td><td><code>b.containsAll(a) &amp;&amp; !a.equals(b)</code></td><td>"all of a, and not the same set"</td></tr>
-            <tr><td class="mono">A = B</td><td><code>a.equals(b)</code></td><td>"exactly the same values?"</td></tr>
-            <tr><td class="mono">x ∈ B</td><td><code>b.contains(x)</code></td><td>"is this one value in b?"</td></tr>
-          </tbody>
-        </table></div>
-        <p>Watch the direction: A ⊆ B is written <code>b.containsAll(a)</code>, so the <b>bigger</b> set goes first. And unlike <code>addAll</code>, <code>retainAll</code>, and <code>removeAll</code>, <code>containsAll</code> changes nothing. It only answers true or false, so no copy is needed.</p>
-        <pre class="code"><code set:html={hi(subsetsCode)} /></pre>
-        <TryIt cls="Subsets" />
-        <p class="small muted"><code>equals</code> ignores order, and even the class: a <code>HashSet</code> and a <code>TreeSet</code> with the same values are equal.</p>
-      </div>
+      <h3 id="subsets-java">Subsets in Java <span class="xtra">(extra)</span></h3>
+      <p class="xtra-note"><b>Extra topic,</b> like subsets in Part 1.</p>
+      <p>In Part 1, <Peek label="A ⊆ B" title="From Part 1" html={subsetPeek} /> meant that every value in A is also in B. Java has no method named "subset". Instead, you use the method <code>containsAll</code>. The code <code>b.containsAll(a)</code> asks "Does b contain all the values of a?", and it gives <code>true</code> or <code>false</code>.</p>
+      <p>Watch the direction. A ⊆ B is written <code>b.containsAll(a)</code>, so the <b>bigger</b> set goes first. Also, unlike <code>addAll</code>, <code>retainAll</code>, and <code>removeAll</code>, <code>containsAll</code> changes nothing. It only answers true or false, so no copy is needed.</p>
+      <p>This table shows each subset question from Part 1 in Java.</p>
+      <div class="scroll-x"><table class="tbl">
+        <thead><tr><th>By hand</th><th>In Java</th><th>Read it as</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">A ⊆ B</td><td><code>b.containsAll(a)</code></td><td>"Does b contain all of a?"</td></tr>
+          <tr><td class="mono">A ⊂ B</td><td><code>b.containsAll(a) &amp;&amp; !a.equals(b)</code></td><td>"All of a, and not the same set"</td></tr>
+          <tr><td class="mono">A = B</td><td><code>a.equals(b)</code></td><td>"Exactly the same values?"</td></tr>
+          <tr><td class="mono">x ∈ B</td><td><code>b.contains(x)</code></td><td>"Is this one value in b?"</td></tr>
+        </tbody>
+      </table></div>
+      <p>The program below uses the sets from the subset picture in Part 1, which are B = &#123;Ana, Ben, Carla, Dan&#125;, A = &#123;Ana, Ben&#125;, and C = &#123;Ana, Eve&#125;, plus an empty set. Each line prints true or false, and the comment at the end of the line says what the answer means. Run it, and check each answer against the table.</p>
+      <pre class="code"><code set:html={hi(subsetsCode)} /></pre>
+      <TryIt cls="Subsets" />
+      <p class="small muted"><code>equals</code> ignores the order, and even the class. A <code>HashSet</code> and a <code>TreeSet</code> with the same values are equal.</p>
     </div>
   </section>
 
@@ -454,9 +527,9 @@ const setDefPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b
       <h2>Practice</h2>
     </div>
     <div class="flow">
-      <p>For each pair, write A ∪ B, A ∩ B, A − B, B − A, and A △ B. Drawing a quick Venn diagram first makes it easy: put shared values in the middle. After the four problems, a short coding task turns one of these operations into Java.</p>
+      <p>For each pair, write A ∪ B, A ∩ B, A − B, B − A, and A △ B. Drawing a quick Venn diagram first makes it easy, because the shared values go in the middle. After the four problems, a short coding task turns one of these operations into Java.</p>
       {practice.map((p, i) => (
-        <div class="paper flow">
+        <div class="paper flow gap-above" data-toc={'Problem ' + (i + 1)}>
           <p class="note-label">Problem {i + 1}</p>
           <p class="mono">A = {fmt(p.A)}<br />B = {fmt(p.B)}</p>
           <details class="reveal">
@@ -476,9 +549,9 @@ const setDefPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b
           </details>
         </div>
       ))}
-      <div class="paper flow">
-        <p class="note-label">Problem 4: the library tap-in log</p>
-        <p>Students tap their ID cards when they enter the library, and they tap again each time they come back from a break. Monday morning's log, in tap order:</p>
+      <div class="paper flow gap-above" data-toc="Problem 4">
+        <p class="note-label">Problem 4 (the library tap-in log)</p>
+        <p>Students tap their ID cards when they enter the library, and they tap again each time they come back from a break. Here is Monday morning's log, in tap order.</p>
         <p class="mono">1021, 1045, 1021, 1102, 1045, 1021, 1230</p>
         <p>Tuesday's different visitors were <span class="mono">&#123;1045, 1230, 1301&#125;</span>.</p>
         <ol>
@@ -490,29 +563,29 @@ const setDefPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b
           <summary>Show the answer</summary>
           <div class="flow">
             <ol>
-              <li>Write the log as a set, keeping each ID once: Monday = <span class="mono">&#123;1021, 1045, 1102, 1230&#125;</span>. That is <b>4</b> different students, even though there were 7 taps.</li>
+              <li>Write the log as a set, keeping each ID once. Monday = <span class="mono">&#123;1021, 1045, 1102, 1230&#125;</span>. That is <b>4</b> different students, even though there were 7 taps.</li>
               <li>Both days = Monday ∩ Tuesday = <span class="mono">&#123;1045, 1230&#125;</span>.</li>
               <li>Monday only = Monday − Tuesday = <span class="mono">&#123;1021, 1102&#125;</span>.</li>
             </ol>
-            <p>In Java, the set removes the repeated taps for you. Adding the whole log to a <code>HashSet</code> keeps each ID once:</p>
+            <p>In Java, the set removes the repeated taps for you. Adding the whole log to a <code>HashSet</code> keeps each ID once.</p>
             <pre class="code"><code set:html={hiN(libCode)} /></pre>
             <TryIt cls="Library" />
           </div>
         </details>
       </div>
-      <div class="paper flow" id="task">
-        <p class="note-label">Your coding task: A △ B without changing A or B</p>
-        <p>In <Peek label="Part 2" title="From Part 2 · Symmetric difference" html={symPeek} />, A △ B was the two outer parts of the Venn diagram: (A − B) ∪ (B − A). Now write it in Java.</p>
-        <p>Finish <code>symDiff</code> in about 5 lines where it says YOUR CODE. Use <code>removeAll</code> and <code>addAll</code> from <a href="#java">Part 3</a>, and watch out for the #1 bug: work on <b>copies</b>, so <code>a</code> and <code>b</code> stay the same. The tests use the pairs from Problems 1 to 3 above, so you can compare with your paper answers. Run it: each printed line must match its expected comment.</p>
+      <div class="paper flow gap-above" id="task" data-toc="Your coding task">
+        <p class="note-label">Your coding task</p>
+        <p><b>Write A △ B in Java without changing A or B.</b> In <Peek label="Part 2" title="From Part 2 · Symmetric difference" html={symPeek} />, A △ B was the two outer parts of the Venn diagram, which is (A − B) ∪ (B − A).</p>
+        <p>Finish <code>symDiff</code> in about 5 lines where it says YOUR CODE. Use <Peek label="removeAll and addAll" title="From Part 3" html={methodsPeek} />, and watch out for <Peek label="the copy bug" title="From Part 3" html={copyPeek} />. Work on <b>copies</b>, so that <code>a</code> and <code>b</code> stay the same. The tests use the pairs from <Peek label="Problems 1 to 3" title="From Part 4" html={practicePeek} />, so you can compare with your paper answers. Run it. Each printed line must match its expected comment.</p>
         <pre class="code"><code set:html={hiN(taskCode)} /></pre>
         <TryIt />
         <details class="reveal"><summary>Show one possible answer</summary><div class="flow">
           <pre class="code"><code set:html={hiN(taskAns)} /></pre>
-          <p>Output, one per line: <code>[2, 3, 4, 8, 9, 10, 12]</code> twice (A △ B and B △ A are the same set), then <code>[2, 4, 6, 8, 10]</code> and <code>[3, 6, 9, 12]</code> (A and B did not change), then <code>[]</code> and <code>[1, 2, 3]</code>.</p>
-          <p>Another correct answer follows the Part 3 code: copy A and add all of B (the union), copy A and keep only B's values (the intersection), then remove the intersection from the union.</p>
-          <p>Here is the most common mistake: skipping the copies.</p>
+          <p>The output has one set per line. First comes <code>[2, 3, 4, 8, 9, 10, 12]</code> two times, because A △ B and B △ A are the same set. Then come <code>[2, 4, 6, 8, 10]</code> and <code>[3, 6, 9, 12]</code>, because A and B did not change. Last come <code>[]</code> and <code>[1, 2, 3]</code>.</p>
+          <p>Another correct answer follows the Part 3 code. Copy A and add all of B (the union), copy A and keep only B's values (the intersection), and then remove the intersection from the union.</p>
+          <p>The most common mistake is skipping the copies, like this.</p>
           <pre class="code"><code set:html={hiN(taskMis)} /></pre>
-          <p>The first line takes B's values out of A itself, so A is now [2, 4, 8, 10]. The second line removes that changed A from B, which takes out nothing. The last line adds B back, so the method returns [2, 3, 4, <b>6</b>, 8, 9, 10, 12]: 6 is back, even though it is in both sets. And since <code>a</code> itself was changed, the next tests are wrong too. Every line of the first test prints that same wrong set, and Problem 2 prints all four values instead of <code>[]</code>.</p>
+          <p>The first line takes B's values out of A itself, so A is now [2, 4, 8, 10]. The second line removes that changed A from B, which takes out nothing. The last line adds B back, so the method returns [2, 3, 4, <b>6</b>, 8, 9, 10, 12]. So 6 is back, even though it is in both sets. Also, since <code>a</code> itself was changed, the next tests are wrong too. Every line of the first test prints that same wrong set, and Problem 2 prints all four values instead of <code>[]</code>.</p>
         </div></details>
       </div>
     </div>
@@ -525,20 +598,21 @@ const setDefPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b
       <h2>Self-check</h2>
     </div>
     <div class="flow">
-      <p>Not graded. Tap an answer to see if you got it, and read why.</p>
+      <h3>Quiz</h3>
+      <p>This quiz is not graded. Tap an answer to see if you got it, and read why.</p>
       <Quiz id="quiz-sets" questions={quiz} />
-      <div class="remember">
+      <div class="remember" data-toc="Key takeaways">
         <p class="note-label">Key takeaways</p>
         <ol>
           <li>A set stores unique values with no order. Duplicates are ignored.</li>
-          <li>Union = or. Intersection = and. A − B = in A but not in B (so A − B and B − A differ). Symmetric difference = in one but not both.</li>
-          <li>In Java: <code>addAll</code> (union), <code>retainAll</code> (intersection), <code>removeAll</code> (difference).</li>
-          <li>Those methods change the set itself, so copy first with <code>new HashSet&lt;&gt;(a)</code>.</li>
-          <li>HashSet: no order. LinkedHashSet: insertion order. TreeSet: sorted.</li>
-          <li>(Extra) A ⊆ B when every value of A is in B. In Java: <code>b.containsAll(a)</code> (bigger set first).</li>
+          <li>Union means "or". Intersection means "and". A − B means "in A but not in B", so A − B and B − A are different. Symmetric difference means "in one set but not in both".</li>
+          <li>In Java, <code>addAll</code> does union, <code>retainAll</code> does intersection, and <code>removeAll</code> does difference.</li>
+          <li>Those methods change the set itself, so copy it first with <code>new HashSet&lt;&gt;(a)</code>.</li>
+          <li><code>HashSet</code> has no guaranteed order. <code>LinkedHashSet</code> keeps the order you added the values. <code>TreeSet</code> keeps them sorted.</li>
+          <li>(Extra) A ⊆ B when every value of A is in B. In Java, write <code>b.containsAll(a)</code>, with the bigger set first.</li>
         </ol>
       </div>
-      <p><b>Next lesson:</b> <a href={base + '/itc120/maps/'}>Maps and hashing</a>, where you will see how a HashSet and HashMap find things so fast.</p>
+      <p><b>Next lesson.</b> In <a href={base + '/itc120/maps/'}>Maps and hashing</a>, you will see how a HashSet and a HashMap find things so fast.</p>
       <div class="refs small muted">
         <p class="note-label">References</p>
         <ol>
@@ -554,4 +628,11 @@ const setDefPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b
 <style>
   .refs .note-label { color: var(--ink-soft); font-size: var(--step-0); margin-bottom: 0.3rem; }
   .refs ol { display: grid; gap: 0.3rem; }
+  .flow > .paper.gap-above { margin-top: 2.4rem; }
+  .flow > .def.gap-above { margin-top: 2.8rem; }
+  .not-by { color: #b23a33; font-weight: 800; }
+  /* chat 67: the two ADT questions, in the colors of the store picture (teal = what you can ask, orange = how it is stored) */
+  .adt-q { display: inline-block; padding: 0.05em 0.55em; border-radius: 6px; font-weight: 800; }
+  .adt-what { background: #d7ece9; color: #0e6b63; }
+  .adt-how { background: #fbdccc; color: #b4461a; }
 </style>
