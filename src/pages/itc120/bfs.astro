@@ -285,7 +285,7 @@ const travelPeek = `${svgGraph(W.storeEx3, { label: 'Weighted graph: travel minu
         <p>You already know three <a href={base + '/itc120/traversals/'}>tree traversals</a>. Pre-order, in-order, and post-order go down one branch before coming back, so they are <b>depth-first</b>. Visiting a tree level by level is called <b>level-order traversal</b>, which is BFS on a tree.</p>
         <Fragment set:html={knownTraversals()} />
       </div>
-      <h3>Why a traversal remembers what it has seen</h3>
+      <h3>Why does a traversal remember what it has seen?</h3>
       <p>Unlike trees, graphs can have <b>cycles</b>, so a traversal must remember which vertices it has already <b>seen</b>. Otherwise it could go around forever.</p>
       <figure class="fig illus-fig"><Fragment set:html={treeVsGraph()} /><figcaption>A tree's paths always end. A graph can loop A, B, C, D, A… unless A is remembered as seen.</figcaption></figure>
     </div>
@@ -295,7 +295,7 @@ const travelPeek = `${svgGraph(W.storeEx3, { label: 'Weighted graph: travel minu
   <section class="chapter wrap" id="bfs">
     <div class="chapter-head">
       <p class="chapter-num">Part 2 · Breadth-first search</p>
-      <h2>What BFS is and where it is used</h2>
+      <h2>What is BFS, and where is it used?</h2>
     </div>
     <div class="flow">
       <h3>What is BFS?</h3>

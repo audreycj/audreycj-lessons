@@ -154,20 +154,35 @@ const hidden = path.includes('/itc120/') && itc120LessonAt(path)?.status === 'so
         function save() {
           var y = scrollY, list = marks(), best = null;
           for (var i = 0; i < list.length; i++) { if (list[i].getBoundingClientRect().top <= 1) best = list[i]; else break; }
-          sessionStorage.setItem(KEY, JSON.stringify({ id: best ? best.id : '', off: best ? -best.getBoundingClientRect().top : y, y: y }));
+          var data = { id: best ? best.id : '', off: best ? -best.getBoundingClientRect().top : y, y: y };
+          sessionStorage.setItem(KEY, JSON.stringify(data));
+          // (chat 68) also keep it in this history entry, so Back after a link returns to the same spot,
+          // whatever the browser reports as the navigation type
+          try { history.replaceState(Object.assign({}, history.state || {}, { lxPos: data }), ''); } catch (e) {}
         }
         addEventListener('pagehide', save);
         addEventListener('beforeunload', save);
         var t = 0; addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(save, 300); }, { passive: true });
-        if (nav.type !== 'reload' && nav.type !== 'back_forward') return;
-        var raw = sessionStorage.getItem(KEY); if (!raw) return;
-        var pos = JSON.parse(raw), user = false;
-        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { addEventListener(e, function () { user = true; }, { once: true, passive: true }); });
+        var pos = null, user = false, t0 = Date.now();
+        // a swipe-back gesture can send a few scroll events to the new page: ignore input in the first half second
+        ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { addEventListener(e, function () { if (Date.now() - t0 > 500) user = true; }, { passive: true }); });
         function go() {
-          if (user) return;
+          if (user || !pos) return;
           var el = pos.id && document.getElementById(pos.id);
           var top = el ? el.getBoundingClientRect().top + scrollY + pos.off : pos.y;
           window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+        }
+        // Back to a page the browser kept in memory: put it where it was
+        addEventListener('pageshow', function (e) {
+          if (!e.persisted) return;
+          pos = history.state && history.state.lxPos; user = false; t0 = Date.now();
+          go(); setTimeout(go, 150);
+        });
+        pos = history.state && history.state.lxPos;
+        if (!pos) {
+          if (nav.type !== 'reload' && nav.type !== 'back_forward') return;
+          var raw = sessionStorage.getItem(KEY); if (!raw) return;
+          pos = JSON.parse(raw);
         }
         go();
         document.addEventListener('DOMContentLoaded', go);

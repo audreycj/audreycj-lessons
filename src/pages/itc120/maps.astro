@@ -2,24 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import TryIt from '../../components/TryIt.astro';
 import KindChips from '../../components/KindChips.astro';
-import MapLab from '../../components/MapLab.astro';
 import Quiz from '../../components/Quiz.astro';
 import { course } from '../../data/itc120.js';
-import { hashSteps, bucketIndex, binShort } from '../../lib/hash.js';
-import { priceList, putReplace, hashFlow, pigeonWall, chainPic, posVsKey, andBits, strChars, hornerPic, mapTrapPic } from '../../lib/illus.js';
+import { priceBoard, listVsMap, putReplace } from '../../lib/maps-pics.js';
 import Peek from '../../components/Peek.astro';
 import { hiN } from '../../lib/code.js';
+import { storePic } from '../../lib/sets-pics.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const hi = (src) => src.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .split('\n').map((l) => l.replace(/(\/\/.*)$/, '<span class="c">$1</span>')).join('\n');
 const n = (x) => x.toLocaleString('en-US');
-
-const worked = hashSteps('DOG');
-const workedIdx = bucketIndex(worked.hash);
-const workedBin = binShort(worked.hash).replace(/\B(?=(\d{4})+(?!\d))/g, ' ');
-const practice = ['BAT', 'Ab'].map((k) => { const r = hashSteps(k); return { k, ...r, idx: bucketIndex(r.hash), bin: binShort(r.hash).replace(/\B(?=(\d{4})+(?!\d))/g, ' ') }; });
-const aa = hashSteps('Aa').hash, bb = hashSteps('BB').hash;
-const upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 const basics = String.raw`import java.util.HashMap;
 import java.util.Map;
@@ -48,52 +40,15 @@ public class Grades {
 }`;
 
 const gradesOut = ['95', 'null', 'true', '3', '2', '2025-0101 -> 89', '2025-0012 -> 95'].join('\n');
-const pigeonPeek = `<div class="illus">${pigeonWall()}</div>`;
-const bucketCode = String.raw`import java.util.HashMap;
-
-public class HashMapExample {
-  static int capacity = 16;
-
-  static void addEntry(HashMap<String, String> map,
-                       String key, String value) {
-    map.put(key, value);
-    int hashCode = key.hashCode();
-    int bucketIndex = hashCode & (capacity - 1);
-    System.out.println(key + " -> " + value
-        + " | hash " + hashCode + " | bucket " + bucketIndex);
-  }
-
-  static void removeEntry(HashMap<String, String> map, String key) {
-    if (map.containsKey(key)) {
-      int bucketIndex = key.hashCode() & (capacity - 1);
-      map.remove(key);
-      System.out.println("Removed " + key + " from bucket " + bucketIndex);
-    } else {
-      System.out.println(key + " not found");
-    }
-  }
-
-  public static void main(String[] args) {
-    HashMap<String, String> map = new HashMap<>();
-    addEntry(map, "Alice", "Developer");
-    addEntry(map, "Bob", "Designer");
-    addEntry(map, "Charlie", "Manager");
-    removeEntry(map, "Bob");
-    removeEntry(map, "Dana");
-  }
-}`;
-const bucketOut = ['Alice', 'Bob', 'Charlie'].map((k, i) => { const h = hashSteps(k).hash; return `${k} -> ${['Developer', 'Designer', 'Manager'][i]} | hash ${h} | bucket ${bucketIndex(h)}`; })
-  .concat([`Removed Bob from bucket ${bucketIndex(hashSteps('Bob').hash)}`, 'Dana not found']).join('\n');
-
 const trace = [
-  ['map.put("A1", "Ana")', 'null', 'new key, so there is no old value'],
-  ['map.put("B2", "Ben")', 'null', 'new key'],
-  ['map.put("C3", "Ana")', 'null', 'new key; "Ana" twice is fine (values can repeat)'],
-  ['map.put("A1", "Andy")', '"Ana"', 'A1 exists: "Ana" is replaced by "Andy", and put returns the old value'],
-  ['map.get("A1")', '"Andy"', ''],
-  ['map.get("D4")', 'null', 'no such key'],
-  ['map.remove("B2")', '"Ben"', 'B2 deleted; remove returns the value it took out'],
-  ['map.size()', '2', 'A1 and C3 are left'],
+  ['map.put("A1", "Ana")', 'null', 'This is a new key, so there is no old value.'],
+  ['map.put("B2", "Ben")', 'null', 'This is a new key.'],
+  ['map.put("C3", "Ana")', 'null', 'This is a new key. "Ana" is now in the map two times, which is fine, because values can repeat.'],
+  ['map.put("A1", "Andy")', '"Ana"', 'A1 is already a key, so "Andy" replaces "Ana", and put returns the old value.'],
+  ['map.get("A1")', '"Andy"', 'The value under A1 is now "Andy".'],
+  ['map.get("D4")', 'null', 'There is no key D4.'],
+  ['map.remove("B2")', '"Ben"', 'B2 is deleted, and remove returns the value it took out.'],
+  ['map.size()', '2', 'A1 and C3 are left.'],
 ];
 
 const threeMaps = String.raw`import java.util.HashMap;
@@ -124,9 +79,8 @@ public class ThreeMaps {
   }
 }`;
 const threeOut = ['HashMap:       {Liza=85, Dan=90, Rico=91, Bea=92}', 'LinkedHashMap: {Rico=91, Bea=92, Liza=85, Dan=90}', 'TreeMap:       {Bea=92, Dan=90, Liza=85, Rico=91}', '85'].join('\n');
-const threePeek = '<pre class="code"><code>' + threeOut + '</code></pre><p class="small">Same 4 pairs, put in the same order: Rico, Bea, Liza, Dan.</p>';
 const whichMap = [
-  { q: 'The canteen records each student\'s name and the time they lined up, and must call them in the order they arrived. Which map fits?', opts: ['HashMap', 'LinkedHashMap', 'TreeMap'], a: 1, why: '<code>LinkedHashMap</code> keeps the order keys were <b>first added</b>, which is the order of arrival.' },
+  { q: 'At the school fair, each student can join the raffle once. The list must show each name with its ticket number, in the order the students signed up. Which map fits?', opts: ['HashMap', 'LinkedHashMap', 'TreeMap'], a: 1, why: '<code>LinkedHashMap</code> keeps the order in which the keys were <b>first added</b>, which is the sign-up order. Each name is a key, so it appears only once.' },
   { q: 'The registrar looks up a grade by student ID thousands of times a day and never prints the list in any order. Which map fits?', opts: ['HashMap', 'LinkedHashMap', 'TreeMap'], a: 0, why: 'Only fast lookup matters, so use <code>HashMap</code>, the usual choice. Its order does not matter here.' },
   { q: 'A teacher wants the class list printed alphabetically by name, with each grade. Which map fits?', opts: ['HashMap', 'LinkedHashMap', 'TreeMap'], a: 2, why: '<code>TreeMap</code> keeps its keys <b>sorted</b>, so looping over it gives the names from A to Z.' },
 ];
@@ -176,89 +130,93 @@ const voteTrace = [
   ['Ben', 'true', 'put("Ben", 1 + 1)', '{Ana=2, Ben=2, Carla=1}'],
   ['Ana', 'true', 'put("Ana", 2 + 1)', '{Ana=3, Ben=2, Carla=1}'],
 ];
-const methodsPeek = '<table class="tbl"><tbody><tr><td><code>put(key, value)</code></td><td><b>insert</b> a pair, or <b>replace</b> the value if the key exists</td></tr><tr><td><code>get(key)</code></td><td><b>look up</b> the value; <code>null</code> if the key is missing</td></tr><tr><td><code>containsKey(key)</code></td><td><code>true</code> if the key is in the map</td></tr></tbody></table>';
 
 const quiz = [
-  { q: 'A map stores data as:', opts: ['Key-value pairs', 'Index-value pairs', 'Data-value pairs', 'Hash-index pairs'], a: 0, why: 'Each entry in a map is a <b>key</b> plus the <b>value</b> it points to. You look things up by key, not by index.' },
-  { q: 'Which statement about a map is true?', opts: ['Both keys and values must be unique', 'Keys are unique, but values may repeat', 'Values are unique, but keys may repeat', 'Both keys and values may repeat'], a: 1, why: 'Each key appears once (so it can identify one entry). Different keys can share the same value, like two students with the same grade.' },
-  { q: 'You call <code>put("CAT", "Puspin")</code>, but "CAT" is already a key with value "Persian". What happens?', opts: ['An error', 'A second "CAT" entry is added', 'The value becomes "Puspin"', 'Nothing changes'], a: 2, why: '<code>put</code> on an existing key <b>replaces</b> its value. The map still has one "CAT".' },
+  { q: 'How does a map store its data?', opts: ['As key-value pairs', 'As index-value pairs', 'As data-value pairs', 'As hash-index pairs'], a: 0, why: 'Each entry in a map is a <b>key</b> plus the <b>value</b> stored under it. You look things up by key, not by index.' },
+  { q: 'Which statement about a map is true?', opts: ['Both keys and values must be unique', 'Keys are unique, but values may repeat', 'Values are unique, but keys may repeat', 'Both keys and values may repeat'], a: 1, why: 'Each key appears once, so it can identify one entry. Different keys can have the same value, like two students with the same grade.' },
+  { q: 'You call <code>put("CAT", "Puspin")</code>, but "CAT" is already a key with the value "Persian". What happens?', opts: ['An error', 'A second "CAT" entry is added', 'The value becomes "Puspin"', 'Nothing changes'], a: 2, why: '<code>put</code> on a key that is already there <b>replaces</b> its value. The map still has one "CAT".' },
   { q: 'What does <code>get</code> return for a key that is not in the map?', opts: ['0', 'An empty string', 'null', 'The last value added'], a: 2, why: '<code>get</code> returns <code>null</code> when the key is missing. Use <code>containsKey</code> to check first.' },
-  { q: 'What is "AB".hashCode()? (A = 65, B = 66)', opts: ['131', '2081', '2080', '4290'], a: 1, why: 'h = 65, then 31 × 65 + 66 = 2015 + 66 = <b>2081</b>.' },
-  { q: 'With capacity 16, a key has hashCode 100. Which bucket?', opts: ['4', '6', '10', '100'], a: 0, why: '100 in binary is 110<b>0100</b>; the last 4 bits are 0100 = 4. Shortcut: 100 ÷ 16 = 6 remainder <b>4</b>.' },
-  { q: 'Two different keys land in the same bucket. This is called:', opts: ['A duplicate', 'A collision', 'An overflow', 'A rotation'], a: 1, why: 'A <b>collision</b>. The keys are different, so both are kept: the bucket holds a small chain (linked list) of entries.' },
-  { q: 'Why is a HashMap fast at <code>get</code>?', opts: ['It keeps all keys sorted', 'It checks every entry from the start', 'The key\'s hash tells it which bucket to look in, so it only checks that bucket', 'It stores only one entry'], a: 2, why: 'Hashing turns the key into a bucket number, so <code>get</code> jumps straight to one bucket instead of searching the whole map.' },
+  { q: 'A teacher wants to print the class list from A to Z by name, with each grade. Which class should she use?', opts: ['HashMap', 'LinkedHashMap', 'TreeMap', 'Any of them, because they all print in the same order'], a: 2, why: '<code>TreeMap</code> keeps its keys <b>sorted</b>. <code>HashMap</code> has no guaranteed order, and <code>LinkedHashMap</code> keeps the order the keys were added.' },
+  { q: 'In <code>Map&lt;String, Integer&gt; grades = new TreeMap&lt;&gt;();</code>, what does the right side, <code>new TreeMap&lt;&gt;()</code>, decide?', opts: ['Which methods you may call on grades', 'How the map is built inside, which also decides the order of its keys', 'The type of the keys', 'Nothing, because it must match the left side'], a: 1, why: 'The left side, <code>Map</code>, is the interface. It says what you may do. The right side is the <b>class</b>. It decides how the map is built, so it also decides the order of the keys.' },
 ];
-// Peeks back to earlier parts/lessons (chat 23)
-const setPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b> is an abstract data type (ADT) that stores a collection of values with <b>no duplicates</b> and <b>no fixed order</b>. The main question a set answers is: <i>"Is this value in the collection or not?"</i></p></div>`;
-const flowPeek = `<div class="illus">${hashFlow()}</div><p class="small">The two steps for the key "CAT".</p>`;
+
+// Peeks back to earlier parts and lessons
+const setPeek = `<div class="def"><p class="note-label">Set</p><p>A <b>set</b> is a collection of values that keeps <b>each value only once</b> and has <b>no fixed order</b>.</p></div>`;
+const adtPeek = `<div class="def"><p class="note-label">Abstract data type (ADT)</p><p>An <b>abstract data type (ADT)</b> is described by what you can do with it, not by how its values are stored. The code that stores the values is called the <b>implementation</b>.</p></div>`;
+const interfacePeek = `<div class="def"><p class="note-label">Interface</p><p>An <b>interface</b> is a list of methods that a class must have. It gives only the method names, with no code inside. When a class has every method that the interface lists, and writes the code for each one, we say that the class <b>implements</b> the interface.</p></div>`;
+const storePeek = `<div class="illus">${storePic()}</div><p class="small">The first store keeps its drinks on shelves, and the second keeps them in crates. Both answer "Do you have Coke?" in the same way.</p>`;
+const classesPeek = `<p>Java has three main map classes, <code>HashMap</code>, <code>LinkedHashMap</code>, and <code>TreeMap</code>. Each one has its own code for the <code>Map</code> methods, but the same call gives the same result in each one. They differ only in speed and in the order of the keys when you loop through the map.</p>`;
+const integerPeek = `<p><code>Integer</code> is the class version of <code>int</code>. The types inside <code>&lt; &gt;</code> must be classes, so you write <code>Integer</code> there. Java changes an <code>int</code> into an <code>Integer</code> (and back) for you.</p>`;
+const rbPeek = `<div class="def"><p class="note-label">Red-black tree</p><p>A <b>red-black tree</b> is a binary search tree that keeps itself balanced. Its height stays small, so searching stays fast, and its values are always in sorted order.</p></div>`;
+const methodsPeek = '<table class="tbl"><tbody><tr><td><code>put(key, value)</code></td><td>It <b>inserts</b> a pair, or it <b>replaces</b> the value if the key is already there.</td></tr><tr><td><code>get(key)</code></td><td>It <b>looks up</b> the value. It returns <code>null</code> if the key is missing.</td></tr><tr><td><code>containsKey(key)</code></td><td>It returns <code>true</code> if the key is in the map.</td></tr></tbody></table>';
+const treePeek = `<p>A <code>TreeMap</code> keeps its keys <b>sorted</b>. When you print it or loop over it, the keys come out from A to Z.</p>`;
+const gradesPeek = `<pre class="code"><code>${gradesOut}</code></pre>`;
 ---
-<Base title="Maps and Hashing · ITC 120" description="Maps and hashing: key-value pairs, put, get, remove, how Java computes a String's hashCode, and how HashMap picks a bucket." course={{ code: course.code, href: base + course.href }} toc>
+<Base title="Maps · ITC 120" description="Maps: key-value pairs, put, get, remove, containsKey, the Map interface, and choosing HashMap, LinkedHashMap, or TreeMap." course={{ code: course.code, href: base + course.href }} theme="tocall subgap" toc>
   <header class="wrap lesson-hero flow">
     <p class="crumbs"><a href={base + course.href}>ITC 120</a> › Final › Sets and maps</p>
     <p class="kicker">Sets and maps · Lesson 2 of 2</p>
-    <h1>Maps and Hashing in Java</h1>
+    <h1>Maps</h1>
     <KindChips />
-    <p class="lede">Store things under a name (a key), and find them again in one jump.</p>
+    <p class="lede">A map stores each value under a name, called a key, and finds it again in one step.</p>
     <div class="goals">
-      <p class="note-label">By the end, you can:</p>
+      <p class="note-label">By the end, you can</p>
       <ol>
-        <li>explain what a map is (<b>key-value pairs</b>, unique keys) and give an everyday example;</li>
+        <li>explain what a map is (<b>key-value pairs</b> with unique keys) and give an everyday example;</li>
+        <li>explain the difference between the <code>Map</code> <b>interface</b> and the classes that implement it;</li>
         <li>predict what <code>put</code>, <code>get</code>, <code>remove</code>, <code>containsKey</code>, and <code>size</code> return on a Java <code>HashMap</code>, including <code>put</code> on a key that is already there;</li>
-        <li>explain how <b>hashing</b> lets <code>get</code> check one bucket instead of every entry;</li>
-        <li>compute a short String's <b>hashCode</b> and its <b>bucket index</b> (capacity 16) by hand;</li>
-        <li>spot a <b>collision</b> and explain how chaining keeps both keys;</li>
         <li>choose between <code>HashMap</code>, <code>LinkedHashMap</code>, and <code>TreeMap</code> by the order you need.</li>
       </ol>
     </div>
-    <p class="muted small"><b>You need:</b> the <a href={base + '/itc120/sets/'}>Sets lesson</a>, a calculator, and scratch paper.</p>
+    <p class="muted small">You need scratch paper. This lesson builds on the <a href={base + '/itc120/sets/'}>Sets lesson</a>.</p>
   </header>
 
   <!-- 1 -->
   <section class="chapter wrap" id="what">
     <div class="chapter-head">
       <p class="chapter-num">Part 1 · The idea</p>
-      <h2>What a map is</h2>
+      <h2>What is a map?</h2>
     </div>
     <div class="flow">
+      <h3>A map in real life</h3>
       <div class="sticky">
-        <p class="note-label">Think of the sari-sari store</p>
-        <p>The store owner does not search every shelf for the price of a sachet of coffee. She has a price list: item name (key) → price (value). If the price goes up, she does not add a second line; she <b>crosses out the old price</b> and writes the new one. One item, one price.</p>
+        <p class="note-label">Think of the price list at a sari-sari store</p>
+        <p>The store owner does not search every shelf to know the price of a coffee sachet. She looks at her price list. She finds the item name, and the price is written next to it.</p>
+        <p>When the price of coffee goes up, she does not add a second "Coffee sachet" line. She <b>crosses out the old price</b> and writes the new one. So each item has only one price.</p>
       </div>
-      <figure class="fig illus-fig illus"><Fragment set:html={priceList()} /><figcaption>The store's price list works like a map: look up the item (key) to get its price (value).</figcaption></figure>
-      <div class="sub">
-        <h3>Why do we need maps?</h3>
-        <p>In <a href={base + '/itc120/arrays/'}>arrays</a> and lists, you find an item by its <b>position</b> (its index), like <code>grades[2]</code>. But in real life you usually know a <b>name or an ID</b>, not a position. To find the grade of student 2025-0101 in a list, you would have to check the items one by one.</p>
-        <figure class="fig illus-fig illus"><Fragment set:html={posVsKey()} /><figcaption>A list makes you search by position. A map lets you ask by the key you already know.</figcaption></figure>
-        <p>A map fixes this: you store each value under a <b>key</b>, and later you ask for it by that same key.</p>
-      </div>
+      <figure class="fig illus-fig illus"><Fragment set:html={priceBoard()} /><figcaption>You look up the item (the key) to get its price (the value).</figcaption></figure>
+
+      <h3>The definition of a map</h3>
       <div class="def">
         <p class="note-label">Map</p>
-        <p>A <b>map</b> is an <a href={base + '/itc120/sets/#adt'}>abstract data type</a> (an idea of what you can do, not how it is stored) that stores <b>key-value pairs</b>. Each <b>key</b> is unique and is used to find its <b>value</b>. Maps are also called dictionaries or associative arrays.</p>
-        <p>In plain words:</p>
-        <ul>
-          <li><b>Key</b>: the thing you look things up by (a student ID, an item name). Like a word in a dictionary.</li>
-          <li><b>Value</b>: the information stored under that key (a grade, a price). Like the word's meaning.</li>
-          <li><b>Key-value pair</b> (also called an <b>entry</b>): one key together with its value, like one line of the price list.</li>
-        </ul>
+        <p>A <b>map</b> is a collection that stores <span class="hl-mark">key-value pairs</span>. Each <b>key</b> appears only once, and you use the key to find its <b>value</b>.</p>
+        <p>The <b>key</b> is what you look things up by, such as an item name or a student ID. The <b>value</b> is the information stored under that key, such as a price or a grade. One key together with its value is called a <b>key-value pair</b>, or an <b>entry</b>. Each line of the price list is one entry.</p>
       </div>
-      <p>Maps are everywhere. Here are some examples of keys and the values they lead to:</p>
+      <p>Maps are also called <b>dictionaries</b>, because a dictionary works the same way. You look up a word (the key) to find its meaning (the value). Here are more examples of keys and their values.</p>
       <table class="tbl">
-        <thead><tr><th>Key</th><th>→</th><th>Value</th></tr></thead>
+        <thead><tr><th>Key</th><th>Value</th></tr></thead>
         <tbody>
-          <tr><td>student ID number</td><td>→</td><td>student's name</td></tr>
-          <tr><td>product barcode</td><td>→</td><td>price</td></tr>
-          <tr><td>contact name</td><td>→</td><td>phone number</td></tr>
-          <tr><td>English word</td><td>→</td><td>its meaning</td></tr>
+          <tr><td>Student ID number</td><td>The student's name</td></tr>
+          <tr><td>Product barcode</td><td>The price</td></tr>
+          <tr><td>Contact name</td><td>The phone number</td></tr>
+          <tr><td>English word</td><td>Its meaning</td></tr>
         </tbody>
       </table>
-      <div class="sub">
-        <h3>The two rules</h3>
-        <ol>
-          <li><b>Keys are unique.</b> Each key appears once. If you store a value under a key that already exists, the old value is <b>replaced</b>.</li>
-          <li><b>Values can repeat.</b> Two different students can have the same grade. Two products can have the same price.</li>
-        </ol>
-      </div>
-      <p>A <Peek label="set" title="From the Sets lesson" html={setPeek} /> from the last lesson is like a map with only keys: it answers "is it there?", while a map answers "is it there, and what is its value?"</p>
+
+      <h3>Why do we need maps?</h3>
+      <p>In <a href={base + '/itc120/arrays/'}>arrays</a> and lists, you find an item by its <b>position</b>, which is its index, as in <code>grades[2]</code>. But in real life you usually know a <b>name or an ID</b>, not a position. To find the grade of student 2025-0101 in a list, you have to check the rows one by one until you find that ID.</p>
+      <p>A map solves this. You store each value under a key, and later you ask for the value with that same key.</p>
+      <figure class="fig illus-fig illus"><Fragment set:html={listVsMap()} /><figcaption>In the list, you check row 0, then row 1, then row 2 before you find 2025-0101. In the app, you type the ID, which is the key, and the grade appears.</figcaption></figure>
+
+      <h3>The two rules of a map</h3>
+      <ol>
+        <li><b>Keys are unique.</b> Each key appears only once. If you store a value under a key that is already there, the old value is <b>replaced</b>, like the new price of the coffee sachet.</li>
+        <li><b>Values can repeat.</b> Two different students can have the same grade. Two items can have the same price, like the egg and the banana.</li>
+      </ol>
+
+      <h3>A map is an abstract data type (ADT)</h3>
+      <p>Like a set, a map is an <Peek label="abstract data type (ADT)" title="From the Sets lesson" html={adtPeek} />. It is described by what you can do with it, such as store a pair, look up a key, and remove a key. It can be built in different ways inside the computer.</p>
+      <p>A map is also close to a <Peek label="set" title="From the Sets lesson" html={setPeek} />. The keys of a map work like a set, because each key appears only once. A set answers the question "Is this value there?" A map answers "Is this key there, and what is its value?"</p>
     </div>
   </section>
 
@@ -269,25 +227,51 @@ const flowPeek = `<div class="illus">${hashFlow()}</div><p class="small">The two
       <h2>Maps in Java</h2>
     </div>
     <div class="flow">
-      <p>Java's <code>Map</code> interface (the list of methods every map class must have) has these main operations:</p>
-      <table class="tbl">
+      <h3>The Map interface and its methods</h3>
+      <p>As in the Sets lesson, Java builds a map from two parts, an <Peek label="interface" title="From the Sets lesson" html={interfacePeek} /> and classes.</p>
+      <div class="two-col">
+        <div class="paper flow">
+          <p class="note-label">The interface</p>
+          <p><code>Map</code> lists the methods that every map must have, such as <code>put</code>, <code>get</code>, and <code>remove</code>.</p>
+        </div>
+        <div class="paper flow">
+          <p class="note-label">The classes</p>
+          <p><code>HashMap</code>, <code>LinkedHashMap</code>, and <code>TreeMap</code> <b>implement</b> <code>Map</code>. Each one has <span class="hl-mark">its own code</span> for the methods, because each one stores its pairs in its own way.</p>
+        </div>
+      </div>
+      <div class="remember">
+        <p class="note-label">Same call, same result</p>
+        <p>Every class must do what the interface says. So in all three classes, <code>put</code> on a key that is already there replaces the value, and <code>get</code> on a missing key returns <code>null</code>.</p>
+        <p>The classes differ in only two things you can notice:</p>
+        <ul>
+          <li>how fast they are, and</li>
+          <li>the order of the keys when you loop through the map.</li>
+        </ul>
+        <p>This is like the <Peek label="sari-sari stores" title="From the Sets lesson" html={storePeek} /> in the Sets lesson. Each store keeps its drinks in its own way, but every store answers "Do you have Coke?" in the same way.</p>
+      </div>
+      <p>The class you will use most is <code>HashMap</code>. These are the main methods that the <code>Map</code> interface lists:</p>
+      <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>Method</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td><code>put(key, value)</code></td><td><b>insert</b> a pair, or <b>replace</b> the value if the key exists; returns the old value (<code>null</code> if the key was new)</td></tr>
-          <tr><td><code>get(key)</code></td><td><b>look up</b> the value; returns <code>null</code> (Java's word for "nothing") if the key is missing</td></tr>
-          <tr><td><code>remove(key)</code></td><td><b>delete</b> the pair with that key; returns its value (<code>null</code> if the key was missing)</td></tr>
-          <tr><td><code>containsKey(key)</code></td><td><code>true</code> if the key is in the map</td></tr>
-          <tr><td><code>size()</code></td><td>number of pairs</td></tr>
+          <tr><td><code>put(key, value)</code></td><td>It <b>inserts</b> a pair. If the key is already there, it <b>replaces</b> the value. It returns the old value, or <code>null</code> if the key was new.</td></tr>
+          <tr><td><code>get(key)</code></td><td>It <b>looks up</b> the value of the key. It returns <code>null</code>, which is Java's word for "nothing", if the key is missing.</td></tr>
+          <tr><td><code>remove(key)</code></td><td>It <b>deletes</b> the pair with that key. It returns the value it deleted, or <code>null</code> if the key was missing.</td></tr>
+          <tr><td><code>containsKey(key)</code></td><td>It returns <code>true</code> if the key is in the map, and <code>false</code> if not.</td></tr>
+          <tr><td><code>size()</code></td><td>It returns the number of pairs in the map.</td></tr>
         </tbody>
-      </table>
-      <p>Like sets, Java has three main map types: <code>HashMap</code> (no guaranteed order, the usual choice; Part 3 explains the "hash"), <code>LinkedHashMap</code> (keeps the order keys were first added), and <code>TreeMap</code> (sorted by key, built on a <a href={base + '/itc120/red-black-trees/'}>red-black tree</a>). The end of this part compares them.</p>
-      <p>The picture below shows the most important rule of <code>put</code>: when the key is already there, the value is replaced and the map does not grow.</p>
-      <figure class="fig illus-fig illus"><Fragment set:html={putReplace()} /><figcaption><code>put</code> on an existing key replaces the value and returns the old one.</figcaption></figure>
+      </table></div>
+
+      <h3>Your first map program</h3>
+      <p>The most important rule of <code>put</code> is this. When the key is already in the map, <code>put</code> replaces the value, and the map does not grow.</p>
+      <figure class="fig illus-fig illus"><Fragment set:html={putReplace()} /><figcaption>The key 2025-0012 is already in the map, so its value 89 is replaced by 95. The map still has 3 entries, and <code>put</code> returns the old value, 89.</figcaption></figure>
+      <p>The program below stores the grades of three students by student ID. Then it changes one grade, looks up two IDs, removes one student, and prints the rest. When you run it, check two things. The grade of 2025-0012 should print as 95, not 89, and the size should still be 3 after the second <code>put</code>.</p>
       <pre class="code"><code set:html={hi(basics)} /></pre>
       <TryIt cls="Grades" />
-      <p class="small"><b>Output</b> (the last two lines can come out in another order; <a href="#no-order">Part 6</a> explains why):</p>
+      <p class="small"><b>Output.</b> The last two lines can come out in another order, because a <code>HashMap</code> does not keep the order in which you added the keys.</p>
       <pre class="code"><code>{gradesOut}</code></pre>
-      <p>Here is how to read the new lines aloud:</p>
+
+      <h3>Reading the code aloud</h3>
+      <p>Here is how to read the new lines in plain words.</p>
       <div class="tbl-wrap"><table class="tbl ra">
         <thead><tr><th>Code</th><th>Read it as</th></tr></thead>
         <tbody>
@@ -295,301 +279,65 @@ const flowPeek = `<div class="illus">${hashFlow()}</div><p class="small">The two
           <tr><td class="nowrap"><code>= new HashMap&lt;&gt;()</code></td><td>"make a new, empty HashMap" (the empty <code>&lt;&gt;</code> copies the types from the left side)</td></tr>
           <tr><td class="nowrap"><code>grades.put("2025-0012", 89)</code></td><td>"store 89 under the key 2025-0012"</td></tr>
           <tr><td class="nowrap"><code>grades.get("2025-0012")</code></td><td>"give me the value stored under 2025-0012"</td></tr>
-          <tr><td class="nowrap"><code>for (String id : grades.keySet())</code></td><td>"for each key id in the map's keys"</td></tr>
+          <tr><td class="nowrap"><code>for (String id : grades.keySet())</code></td><td>"for each key id in the keys of the map"</td></tr>
         </tbody>
       </table></div>
-      <p class="small muted">Why <code>Integer</code> and not <code>int</code>? The types inside <code>&lt; &gt;</code> must be classes. <code>Integer</code> is the class version of <code>int</code>, and Java converts between the two for you, so <code>put("2025-0012", 89)</code> just works. (You first met this in the <a href={base + '/itc120/stacks/#why-integer'}>Stacks</a> lesson.)</p>
-      <div class="sub" id="map-kinds">
-        <h3>HashMap, LinkedHashMap, or TreeMap?</h3>
-        <p>All three classes have the same <code>Map</code> methods, so <code>put</code>, <code>get</code>, and <code>remove</code> work the same way in each. They differ in one thing you can see: the <b>order</b> of the keys when you loop over the map or print it. This program puts the same 4 pairs, in the same order, into one map of each kind:</p>
-        <pre class="code"><code set:html={hi(threeMaps)} /></pre>
-        <TryIt cls="ThreeMaps" />
-        <p class="small"><b>Output</b> (checked in Java). Java prints a map as <code>key=value</code> pairs inside curly braces:</p>
-        <pre class="code"><code>{threeOut}</code></pre>
-        <p>Read the three lines one at a time:</p>
-        <ul class="flow">
-          <li><b>HashMap</b> printed Liza, Dan, Rico, Bea: neither the order added nor A to Z. It is <b>bucket order</b>, which <a href="#no-order">Part 6</a> explains.</li>
-          <li><b>LinkedHashMap</b> printed Rico, Bea, Liza, Dan: the order the keys were <b>first added</b>. The second <code>put("Rico", 91)</code> changed Rico's value but not his place.</li>
-          <li><b>TreeMap</b> printed Bea, Dan, Liza, Rico: <b>sorted by key</b>, A to Z.</li>
-        </ul>
-        <p>Here is when to use each one:</p>
-        <div class="scroll-x">
-          <table class="tbl">
-            <thead><tr><th>Class</th><th>Order of keys</th><th>Built with</th><th>Speed of get and put</th><th>Use it when</th></tr></thead>
-            <tbody>
-              <tr><td><code>HashMap</code></td><td>no guaranteed order</td><td>a hash table (Parts 3 to 6)</td><td>fastest: about the same few steps, however big the map</td><td>you only look things up by key, like student ID → grade. The usual choice.</td></tr>
-              <tr><td><code>LinkedHashMap</code></td><td>the order keys were first added</td><td>a hash table + a linked list through the entries</td><td>almost as fast as <code>HashMap</code></td><td>the order of arrival matters, like a sign-up sheet: name → time signed up</td></tr>
-              <tr><td><code>TreeMap</code></td><td>sorted by key</td><td>a <a href={base + '/itc120/red-black-trees/'}>red-black tree</a></td><td>a bit slower: grows with the tree's height (about log n)</td><td>you need the keys sorted, like an alphabetical class list: name → grade</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="small muted">Good to know: a <code>TreeMap</code> sorts String keys by their character codes, so every capital letter comes before every small letter ("Zed" comes before "ana"). Write names the same way, like "Ana" and "Zed", to get A to Z.</p>
-        <p>Which map fits? Three quick situations (for self-study, not for grading):</p>
-        <Quiz id="quiz-whichmap" questions={whichMap} />
-      </div>
+      <p>The first line uses the interface and a class together. The left side, <code>Map&lt;String, Integer&gt;</code>, is the interface. It says what you may do with <code>grades</code>. The right side, <code>new HashMap&lt;&gt;()</code>, is the class. It decides how <code>grades</code> is built. To use a <code>TreeMap</code> instead, you change only the right side, to <code>new TreeMap&lt;&gt;()</code>. The rest of the program stays the same, because it uses only the methods that the <code>Map</code> interface lists.</p>
+      <p class="small muted">Why <code>Integer</code> and not <code>int</code>? The types inside <code>&lt; &gt;</code> must be classes, so you write <Peek label="Integer" title="From the Stacks lesson" html={integerPeek} />. Java changes 89 into an <code>Integer</code> for you, so <code>put("2025-0012", 89)</code> works.</p>
     </div>
   </section>
 
   <!-- 3 -->
-  <section class="chapter wrap" id="hashing">
+  <section class="chapter wrap" id="classes">
     <div class="chapter-head">
-      <p class="chapter-num">Part 3 · How it is so fast</p>
-      <h2>Hashing</h2>
+      <p class="chapter-num">Part 3 · Choosing a class</p>
+      <h2>Which map class should you use?</h2>
     </div>
     <div class="flow">
-      <p>Imagine a map with 10,000 students stored in one long list. To find one ID, you might have to check all 10,000. A <code>HashMap</code> avoids that with a trick called <b>hashing</b>. Here is the same trick in a place you know.</p>
-      <div class="sticky">
-        <p class="note-label">Think of the faculty pigeonholes</p>
-        <p>The faculty office has 16 pigeonholes for mail, numbered 0 to 15. Instead of one big pile, the office uses a rule that turns each name into a pigeonhole number: add up the letters' places in the alphabet (A = 1, B = 2, …, Z = 26), divide by 16, and keep the remainder. A letter for Tan goes into slot 3. To find Tan's mail later, use the same rule and check <b>one</b> pigeonhole, not the whole pile.</p>
+      <h3>How HashMap finds a key so fast</h3>
+      <p>A <code>HashMap</code> does not check its pairs one by one. It uses a method called <b>hashing</b>. It turns the key into a number, and the number tells it where the pair is stored. So <code>get</code> can go straight to the right place, even in a very big map. The <a href={base + '/itc120/hashing/'}>Hashing and hash tables</a> lesson shows how this works inside.</p>
+      <p>Because of hashing, a <code>HashMap</code> keeps its keys in its own order inside, which is not the order you added them and not sorted. That is why the <Peek label="Grades program in Part 2" title="Output from Part 2" html={gradesPeek} /> can print its last two lines in either order.</p>
+      <h3 id="map-kinds">The three map classes side by side</h3>
+      <p>In <Peek label="Part 2" title="From Part 2" html={classesPeek} />, you met the three main map classes. All three have the same <code>Map</code> methods, so <code>put</code>, <code>get</code>, and <code>remove</code> work the same way in each. The difference you can see most easily is the <b>order</b> of the keys when you loop over the map or print it. The table after the program also compares their speed.</p>
+      <p>The program below puts the same 4 pairs, in the same order, into one map of each class. Rico is put two times. When you run it, compare the order of the names in the three printed lines, and check where Rico appears.</p>
+      <pre class="code"><code set:html={hi(threeMaps)} /></pre>
+      <TryIt cls="ThreeMaps" />
+      <p class="small"><b>Output.</b> Java prints a map as <code>key=value</code> pairs inside curly braces.</p>
+      <pre class="code"><code>{threeOut}</code></pre>
+      <p>Read the three lines one at a time.</p>
+      <ul class="flow">
+        <li><b>HashMap</b> printed Liza, Dan, Rico, Bea. This is neither the order the keys were added nor A to Z. It is the order that hashing gives inside.</li>
+        <li><b>LinkedHashMap</b> printed Rico, Bea, Liza, Dan. This is the order in which the keys were <b>first added</b>. The second <code>put("Rico", 91)</code> changed the value of Rico but not his place.</li>
+        <li><b>TreeMap</b> printed Bea, Dan, Liza, Rico. The keys are <b>sorted</b>, from A to Z.</li>
+      </ul>
+      <p>Here is when to use each one.</p>
+      <div class="scroll-x">
+        <table class="tbl">
+          <thead><tr><th>Class</th><th>Order of keys</th><th>Built with</th><th>Speed of get and put</th><th>Use it when</th></tr></thead>
+          <tbody>
+            <tr><td><code>HashMap</code></td><td>No guaranteed order</td><td>A hash table (see the Hashing lesson)</td><td>The fastest. It takes about the same few steps, however big the map is.</td><td>You only look things up by key, like student ID and grade. This is the usual choice.</td></tr>
+            <tr><td><code>LinkedHashMap</code></td><td>The order in which keys were first added</td><td>A hash table, plus a linked list that joins the entries in the order they were added</td><td>Almost as fast as <code>HashMap</code></td><td>The order of arrival matters, like a sign-up sheet with each name and the time the person signed up.</td></tr>
+            <tr><td><code>TreeMap</code></td><td>Sorted by key</td><td>A <Peek label="red-black tree" title="From the Red-black trees lesson" html={rbPeek} /></td><td>A bit slower. The steps grow with the height of the tree.</td><td>You need the keys sorted, like an alphabetical class list with each grade.</td></tr>
+          </tbody>
+        </table>
       </div>
-      <figure class="fig illus-fig illus"><Fragment set:html={pigeonWall()} /><figcaption>A made-up office rule turns the name Tan into slot 3. (Java uses a different rule: Parts 4 and 5 show it.)</figcaption></figure>
-      <div class="def">
-        <p class="note-label">Hashing</p>
-        <p><b>Hashing</b> means using a fixed rule to turn a key into a number, and using that number to decide where the key is stored. Because the rule never changes, the <b>same key always gives the same number</b>, so you always know where to look.</p>
-      </div>
-      <p>Hashing comes with a few new words. The table below matches each one to the pigeonhole picture:</p>
-      <div class="tbl-wrap"><table class="tbl">
-        <thead><tr><th>Term</th><th>What it means</th><th>In the picture</th></tr></thead>
-        <tbody>
-          <tr><td><b>Hash function</b></td><td>the fixed rule that turns a key into a number. In Java, it is the <code>hashCode()</code> method (Part 4).</td><td>the office's rule, step 1</td></tr>
-          <tr><td><b>Hash code</b></td><td>the number the hash function gives for a key</td><td>35</td></tr>
-          <tr><td><b>Hash table</b></td><td>the row of storage slots inside a <code>HashMap</code> (an array)</td><td>the whole wall</td></tr>
-          <tr><td><b>Bucket</b></td><td>one slot of the hash table. It holds the entries (key-value pairs) that belong there.</td><td>one pigeonhole</td></tr>
-          <tr><td><b>Capacity</b></td><td>how many buckets there are. A new <code>HashMap</code> starts with <b>16</b>; when it holds more than 12 entries (3/4 of 16), it doubles to 32 and moves every key to its new bucket.</td><td>16 pigeonholes</td></tr>
-          <tr><td><b>Bucket index</b></td><td>the bucket's number, from 0 to capacity − 1, worked out from the hash code</td><td>slot 3 (step 2)</td></tr>
-        </tbody>
-      </table></div>
-      <p>So <code>put</code> and <code>get</code> both do the same two steps: <b>(1) compute the key's hash code, (2) turn it into a bucket index</b>. Then they go straight to that bucket.</p>
-      <figure class="fig illus-fig illus"><Fragment set:html={hashFlow()} /><figcaption>The two steps for the key "CAT". Parts 4 and 5 show how to do each step by hand.</figcaption></figure>
-      <div class="remember">
-        <p class="note-label">Why <code>get</code> finds what <code>put</code> stored</p>
-        <p>Remember: the same key always gives the same number. When you <code>put("CAT", …)</code>, it goes to bucket 6. When you later call <code>get("CAT")</code>, Java computes bucket 6 again and looks there. It never has to look anywhere else.</p>
-        <p>The bucket keeps the <b>whole pair</b> (key and value), not just the value. That way, <code>get</code> can check that the key really is "CAT" before giving back its value.</p>
-      </div>
+      <p class="small muted">Good to know. A <code>TreeMap</code> sorts String keys by their character codes, so every capital letter comes before every small letter, and "Zed" comes before "ana". Write all names the same way, like "Ana" and "Zed", to get A to Z.</p>
+      <p>Which map fits? Try these three situations. They are for self-study and are not graded.</p>
+      <Quiz id="quiz-whichmap" questions={whichMap} />
     </div>
   </section>
 
   <!-- 4 -->
-  <section class="chapter wrap" id="hashcode">
-    <div class="chapter-head">
-      <p class="chapter-num">Part 4 · Step 1 by hand</p>
-      <h2>A String's hashCode</h2>
-    </div>
-    <div class="flow">
-      <div class="def">
-        <p class="note-label">hashCode</p>
-        <p>In Java, every object has a method called <code>hashCode()</code>. It returns an <code>int</code>: that object's <b>hash code</b>. For a <code>String</code>, Java computes it from the string's characters with a fixed formula, so two equal strings always get the same hash code.</p>
-      </div>
-      <div class="sub">
-        <h3>Quick review: characters and strings</h3>
-        <p>A <b>character</b> (<code>char</code> in Java) is one letter, digit, symbol, or space, written in single quotes: <code>'D'</code>. A <b>string</b> (<code>String</code>) is a sequence of characters in order, written in double quotes: <code>"DOG"</code>. Each character has a position, its <b>index</b>, starting at 0.</p>
-        <p>Inside the computer, every character is stored as a number called its <b>character code</b> (from the ASCII or Unicode table). For example, <code>'D'</code> is 68.</p>
-        <figure class="fig illus-fig illus"><Fragment set:html={strChars()} /><figcaption>The string "DOG": three characters in order, each stored as a number.</figcaption></figure>
-      </div>
-      <div class="sub">
-        <h3>The hashCode rule</h3>
-        <p>The goal is to turn the whole string into <b>one number</b> that depends on every character <b>and on their order</b>. We build that number one character at a time and call it <b>h</b> (short for "hash"). Think of h as a running total: the hash code so far.</p>
-        <div class="remember">
-          <p class="note-label">The hashCode rule</p>
-          <p class="formula">h = 0<br />for each character, left to right: <b>h = 31 × h + code</b></p>
-          <p>Read it as: "Start with 0. For each character, multiply what you have so far by 31, then add the character's code." When there are no characters left, h is the hash code.</p>
-        </div>
-        <figure class="fig illus-fig illus"><Fragment set:html={hornerPic()} /><figcaption>Each row uses the h from the row above. This is the same "CAT" → 66,486 from the <Peek label="Part 3 picture" title="From Part 3" html={flowPeek} />.</figcaption></figure>
-        <p><b>Why multiply by 31?</b> If we only added the codes, "DOG" and "GOD" would get the same number, because they have the same letters. Multiplying by 31 before each add makes each character's <b>position</b> matter: "DOG" gives 67,868, but "GOD" gives 70,748. (Java's designers chose 31 because it is an odd prime that mixes the numbers well, and computers can multiply by it quickly.)</p>
-        <p class="small muted">Good to know: Java's documentation writes the same rule as one long formula, s[0]·31<sup>n−1</sup> + s[1]·31<sup>n−2</sup> + … + s[n−1], where s[0] is the code of the first character, s[1] the second, and n is the number of characters. The running total gives the same answer in smaller steps.</p>
-      </div>
-      <div class="sub">
-        <h3>Character codes you need</h3>
-        <p>Uppercase letters go from A = 65 to Z = 90. Lowercase letters are 32 more: a = 97 to z = 122. The digit 0 is 48, and a space is 32.</p>
-        <div class="ascii scroll-x">
-          <table class="adj"><tbody>
-            <tr>{upper.slice(0, 13).map((c) => <th>{c}</th>)}</tr>
-            <tr>{upper.slice(0, 13).map((c) => <td>{c.charCodeAt(0)}</td>)}</tr>
-            <tr>{upper.slice(13).map((c) => <th>{c}</th>)}</tr>
-            <tr>{upper.slice(13).map((c) => <td>{c.charCodeAt(0)}</td>)}</tr>
-          </tbody></table>
-        </div>
-      </div>
-      <div class="sub">
-        <h3>Worked example: "DOG"</h3>
-        <table class="tbl">
-          <thead><tr><th>Char</th><th>Code</th><th>31 × h + code</th><th>New h</th></tr></thead>
-          <tbody>
-            {worked.steps.map((s) => <tr><td class="mono">{s.ch}</td><td class="mono">{s.code}</td><td class="mono">31 × {n(s.before)} + {s.code}</td><td class="mono">{n(s.after)}</td></tr>)}
-          </tbody>
-        </table>
-        <p><b>"DOG".hashCode() = {n(worked.hash)}</b></p>
-        <p class="small muted">Check with the long formula: 68 × 31² + 79 × 31 + 71 = 68 × 961 + 2,449 + 71 = 65,348 + 2,449 + 71 = {n(worked.hash)}. Same answer.</p>
-      </div>
-      <div class="trap">
-        <p class="note-label">Exam traps</p>
-        <ol class="trap-list">
-          <li><p><b>Uppercase and lowercase are different characters.</b> <code>'C'</code> is 67 but <code>'c'</code> is 99, so "CAT" and "cat" get different hash codes.</p><Fragment set:html={mapTrapPic(1)} /></li>
-          <li><p><b>Start with h = 0.</b> The first step is 31 × 0 + code, which is just the first character's code. Don't multiply the first code by 31.</p><Fragment set:html={mapTrapPic(2)} /></li>
-          <li><p><b>Long strings can wrap around.</b> A Java <code>int</code> can only go up to 2,147,483,647. Past that, it <b>wraps around</b> to the most negative <code>int</code> (−2,147,483,648) and keeps counting up from there, like an odometer rolling over from 99999 to 00000. That is how a hash code can become negative. Keys of up to 5 letters never get that big, so short keys are safe. Longer ones can wrap, like "Charlie" in Part 7.</p><Fragment set:html={mapTrapPic(3)} /></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 -->
-  <section class="chapter wrap" id="bucket">
-    <div class="chapter-head">
-      <p class="chapter-num">Part 5 · Step 2 by hand</p>
-      <h2>From hash code to bucket</h2>
-    </div>
-    <div class="flow">
-      <p>Step 1 gave us a hash code, like {n(worked.hash)} for "DOG". Step 2 turns it into a <b>bucket index</b>. Recall from Part 3: a <b>bucket</b> is one slot of the hash table (one <Peek label="pigeonhole" title="From Part 3" html={pigeonPeek} />), and the <b>capacity</b> is how many buckets there are (16). So the bucket index must be a number from <b>0 to 15</b>, but {n(worked.hash)} is far bigger. In this course, we use the same formula as the Java code you will see in Part 7:</p>
-      <div class="remember">
-        <p class="note-label">The bucket rule</p>
-        <p class="formula">bucket index = hashCode &amp; (capacity − 1)</p>
-        <p>With capacity 16: <code>hashCode &amp; 15</code>.</p>
-      </div>
-      <p>To read this rule, you need two ideas: binary and the bitwise AND.</p>
-      <div class="def">
-        <p class="note-label">Binary and bits</p>
-        <p>Computers store numbers in <b>binary</b>: using only the digits 0 and 1. Each digit is called a <b>bit</b>. From the right, the bits are worth 1, 2, 4, 8, 16, … (each place is worth twice the one before). For example, 13 in binary is <b class="mono">1101</b> = 8 + 4 + 0 + 1.</p>
-        <details class="reveal"><summary>How to turn a number into binary</summary><div class="flow">
-          <p>Divide by 2 again and again, writing down each remainder, until you reach 0. Then read the remainders from the <b>bottom up</b>. For 13:</p>
-          <table class="tbl"><thead><tr><th>Divide</th><th>Answer</th><th>Remainder</th></tr></thead><tbody>
-            <tr><td class="mono">13 ÷ 2</td><td class="mono">6</td><td class="mono">1</td></tr>
-            <tr><td class="mono">6 ÷ 2</td><td class="mono">3</td><td class="mono">0</td></tr>
-            <tr><td class="mono">3 ÷ 2</td><td class="mono">1</td><td class="mono">1</td></tr>
-            <tr><td class="mono">1 ÷ 2</td><td class="mono">0</td><td class="mono">1</td></tr>
-          </tbody></table>
-          <p>Bottom up: <b class="mono">1101</b>. Big numbers take many rows, which is why Way 2 below is faster.</p>
-        </div></details>
-      </div>
-      <div class="def">
-        <p class="note-label">Bitwise AND (&amp;)</p>
-        <p>The <b>bitwise AND</b>, written <code>&amp;</code>, lines up two numbers in binary and compares them bit by bit. The answer has a 1 only where <b>both</b> numbers have a 1; everywhere else it has a 0.</p>
-      </div>
-      <p>Since 15 in binary is <b>1111</b>, <code>&amp; 15</code> simply <b>keeps the last 4 bits</b> of the hash code and turns all the others into 0.</p>
-      <figure class="fig illus-fig illus"><Fragment set:html={andBits()} /><figcaption>"DOG" has hash code 67,868. Lined up bit by bit with 15, only its last 4 bits survive.</figcaption></figure>
-      <div class="sub">
-        <h3>Worked example: "DOG" → bucket {workedIdx}</h3>
-        <p>There are two ways to get the answer. Both give the same result for a positive hash code.</p>
-        <div class="two-col">
-          <div class="paper flow">
-            <p class="note-label">Way 1: binary</p>
-            <p>Convert {n(worked.hash)} to binary (divide by 2 repeatedly and read the remainders from bottom to top):</p>
-            <p class="mono">{workedBin}</p>
-            <p>Keep the last 4 bits: <b class="mono">{workedBin.slice(-4)}</b> = 8 + 4 = <b>{workedIdx}</b>.</p>
-          </div>
-          <div class="paper flow">
-            <p class="note-label">Way 2: remainder shortcut</p>
-            <p>The last 4 bits are the remainder when you divide by 16:</p>
-            <p class="mono">{n(worked.hash)} ÷ 16 = {Math.floor(worked.hash / 16)} remainder <b>{worked.hash % 16}</b></p>
-            <p>So the bucket is <b>{workedIdx}</b>. Much faster with a calculator!</p>
-          </div>
-        </div>
-        <p class="small muted">Why does this work? 16 = 2<sup>4</sup>, so dividing by 16 is like chopping off the last 4 bits. The chopped-off bits are the remainder. This only works because the capacity is a power of 2 (16, 32, 64…), which is why HashMap capacities always are.</p>
-      </div>
-
-      <p>For exams in this course, use this course formula. (Java's real <code>HashMap</code> adds one mixing step first, so the bucket it uses inside can be different. The Extra below explains it, if you are curious.)</p>
-      <details class="reveal"><summary>Extra: why Java's real HashMap can pick another bucket</summary><div class="flow">
-        <p class="xtra-note"><b>Extra topic.</b> Not needed for this course's quizzes or exams.</p>
-        <p>The formula above is what this course uses, and what the Java program in Part 7 prints. The real <code>HashMap</code> adds one small step first: it mixes the hash code's front bits into its last 4 bits, so keys that differ only in their front bits still spread out over the buckets. Then it does <code>&amp; (capacity − 1)</code>. So the bucket Java <i>actually</i> uses inside can be different: "CAT" gets bucket 6 with our formula but bucket 7 inside Java's HashMap. For exams in this course, use the course formula.</p>
-        <p class="small muted">For the curious: the extra step is <code>h ^ (h &gt;&gt;&gt; 16)</code>. <code>&gt;&gt;&gt; 16</code> slides the bits 16 places to the right, and <code>^</code> (XOR) gives a 1 where the two bits are different.</p>
-      </div></details>
-    </div>
-  </section>
-
-  <!-- 6 -->
-  <section class="chapter wrap" id="collisions">
-    <div class="chapter-head">
-      <p class="chapter-num">Part 6 · When two keys clash</p>
-      <h2>Collisions</h2>
-    </div>
-    <div class="flow">
-      <p>There are only so many buckets (16 to start) but endless possible keys, so sometimes two different keys get the same bucket index.</p>
-      <div class="def">
-        <p class="note-label">Collision</p>
-        <p>A <b>collision</b> happens when two <b>different</b> keys get the <b>same bucket index</b>. It is normal and expected, and the map must still keep both keys.</p>
-      </div>
-      <p>Here is a famous one: <b>"Aa"</b> and <b>"BB"</b> have exactly the same hash code.</p>
-      <table class="tbl">
-        <thead><tr><th>Key</th><th>Work</th><th>hashCode</th><th>Bucket</th></tr></thead>
-        <tbody>
-          <tr><td class="mono">"Aa"</td><td class="mono">31 × 65 + 97</td><td class="mono">{n(aa)}</td><td class="mono">{bucketIndex(aa)}</td></tr>
-          <tr><td class="mono">"BB"</td><td class="mono">31 × 66 + 66</td><td class="mono">{n(bb)}</td><td class="mono">{bucketIndex(bb)}</td></tr>
-        </tbody>
-      </table>
-      <p>The keys are different, so the map must keep <b>both</b>. A common way is <b>chaining</b>: each bucket holds a small <a href={base + '/itc120/linked-lists/'}>linked list</a> (a chain) of entries, one after another. To <code>get</code> "BB", Java goes to bucket {bucketIndex(bb)} and walks its short chain, comparing keys until it finds "BB" (see the picture below). (The <a href={base + '/itc120/hashing/'}>Hashing and hash tables</a> lesson shows more ways to handle collisions, and how to build a hash table yourself.)</p>
-      <figure class="fig illus-fig illus"><Fragment set:html={chainPic()} /><figcaption>Chaining: a bucket can hold more than one entry. <code>get</code> checks only that bucket's chain.</figcaption></figure>
-      <div class="sub" id="no-order">
-        <h3>Why a HashMap has no order</h3>
-        <p>When you loop over a <code>HashMap</code>'s keys, Java walks its buckets in number order (0, 1, 2, …) and reads each chain. So the keys come out in <b>bucket order</b>, not in the order you added them. That is why the <Peek label="Grades program in Part 2" title="Output from Part 2" html={`<pre class="code"><code>${gradesOut}</code></pre>`} /> printed 2025-0101 before 2025-0012: inside Java's real HashMap (with the mixing step from Part 5), 2025-0101 sits in bucket 1 and 2025-0012 in bucket 2.</p>
-        <p>Need the keys in the order you added them? Use <code>LinkedHashMap</code>. Sorted by key? Use <code>TreeMap</code>. Compare the three in <Peek label="the three-maps output from Part 2" title="From Part 2 · HashMap, LinkedHashMap, or TreeMap?" html={threePeek} />.</p>
-      </div>
-      <details class="reveal"><summary>Extra: what Java does with a very long chain</summary><div class="flow">
-        <p class="xtra-note"><b>Extra topic.</b> Open this if you are curious.</p>
-        <p>Java's <code>HashMap</code> uses chaining. If one chain gets very long (8 or more entries, in a big enough table), Java turns that chain into a small red-black tree, so even a crowded bucket stays quick to search.</p>
-      </div></details>
-    </div>
-  </section>
-
-  <!-- 7 -->
-  <section class="chapter wrap" id="lab">
-    <div class="chapter-head">
-      <p class="chapter-num">Part 7 · Look inside</p>
-      <h2>HashMap lab</h2>
-    </div>
-    <div class="flow">
-      <p>Try these in order: put <b>CAT → Persian</b>, then <b>DOG → Aspin</b>, then <b>CAT → Puspin</b> (watch the value get replaced). Then put <b>Aa</b> and <b>BB</b> to see a collision. Try <code>get</code> on a key that is not there.</p>
-      <MapLab id="maplab" />
-
-      <div class="sub">
-        <h3>The same thing in Java</h3>
-        <p>This program puts three entries and prints each key's hash code and bucket, using the course formula:</p>
-        <pre class="code"><code set:html={hi(bucketCode)} /></pre>
-        <TryIt cls="HashMapExample" />
-        <p class="small"><b>Output:</b></p>
-        <pre class="code"><code>{bucketOut}</code></pre>
-        <p>Notice "Charlie": its hash code is negative because it wrapped around, but <code>&amp; 15</code> still gives a bucket from 0 to 15.</p>
-        <div class="remember">
-          <p class="note-label">Good to know: a negative hash code by hand</p>
-          <p>For a negative hash code, Java's remainder is negative too: −1,891,246,254 % 16 = −14. <b>Add 16</b> to get the bucket: −14 + 16 = <b>2</b>, the same as <code>&amp; 15</code>. (If the remainder is 0, the bucket is 0.)</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8 -->
   <section class="chapter wrap" id="paper">
     <div class="chapter-head">
-      <p class="chapter-num">Part 8 · Your turn</p>
+      <p class="chapter-num">Part 4 · Your turn</p>
       <h2>Practice</h2>
     </div>
     <div class="flow">
-      <p>Problems 1 to 3 are on paper. After them, a short coding task uses a map in Java.</p>
-      {practice.map((p, i) => (
-        <div class="paper flow">
-          <p class="note-label">Problem {i + 1}</p>
-          <p>Compute <code>"{p.k}".hashCode()</code>, then its bucket index with capacity 16. Show your work.</p>
-          {i === 0 && <p>To get you started, the first row is done. Fill in the rest on paper.</p>}
-          {i === 0 && <div class="tbl-wrap"><table class="tbl">
-            <thead><tr><th>Char</th><th>Code</th><th>31 × h + code</th><th>New h</th></tr></thead>
-            <tbody>{p.steps.map((s, j) => j === 0
-              ? <tr><td class="mono">{s.ch}</td><td class="mono">{s.code}</td><td class="mono">31 × {n(s.before)} + {s.code}</td><td class="mono">{n(s.after)}</td></tr>
-              : <tr><td class="mono">{s.ch}</td><td class="mono">?</td><td class="mono">31 × ? + ?</td><td class="mono">?</td></tr>)}</tbody>
-          </table></div>}
-          <details class="reveal">
-            <summary>Show the answer</summary>
-            <div class="flow">
-              <table class="tbl">
-                <thead><tr><th>Char</th><th>Code</th><th>31 × h + code</th><th>New h</th></tr></thead>
-                <tbody>{p.steps.map((s) => <tr><td class="mono">{s.ch}</td><td class="mono">{s.code}</td><td class="mono">31 × {n(s.before)} + {s.code}</td><td class="mono">{n(s.after)}</td></tr>)}</tbody>
-              </table>
-              <p><b>hashCode = {n(p.hash)}</b></p>
-              <p>Binary: <span class="mono">{p.bin}</span> → last 4 bits <b class="mono">{p.bin.slice(-4)}</b> = <b>{p.idx}</b>. Shortcut: {n(p.hash)} ÷ 16 has remainder {p.hash % 16}. <b>Bucket {p.idx}</b>.</p>
-            </div>
-          </details>
-        </div>
-      ))}
-      <div class="paper flow">
-        <p class="note-label">Problem 3: trace the map</p>
-        <p>The map starts empty, and its keys and values are <code>String</code>s. What does each line do, and what does it return? (Remember: <code>put</code> and <code>remove</code> return a value too.)</p>
+      <p>Do Problem 1 on paper. After it, a short coding task uses a map in Java.</p>
+      <div class="paper flow gap-above" data-toc="Problem 1">
+        <p class="note-label">Problem 1</p>
+        <p><b>Trace the map.</b> The map starts empty, and its keys and values are <code>String</code>s. What does each line do, and what does it return? Remember that <code>put</code> and <code>remove</code> return a value too.</p>
         <pre class="code"><code>{trace.map((t) => t[0]).join('\n')}</code></pre>
         <details class="reveal">
           <summary>Show the answer</summary>
@@ -601,61 +349,57 @@ const flowPeek = `<div class="illus">${hashFlow()}</div><p class="small">The two
           </div>
         </details>
       </div>
-      <div class="paper flow" id="task">
-        <p class="note-label">Your coding task: count the votes</p>
-        <p>Room 1 is choosing its class president. Each vote is a name on a slip of paper. On the board, you would write each name once and add a mark beside it for every vote. A map does the same: name → number of votes.</p>
-        <p>Finish the loop in <code>countVotes</code> in about 5 lines where it says YOUR CODE. You need only three methods from <Peek label="Part 2" title="From Part 2 · Map methods" html={methodsPeek} />: <code>containsKey</code>, <code>get</code>, and <code>put</code>. The map is a <a href="#map-kinds">TreeMap</a>, so the names print sorted and your output can match the expected comments exactly. Run it: each printed line must match its expected comment.</p>
+      <div class="paper flow gap-above" id="task" data-toc="Your coding task">
+        <p class="note-label">Your coding task</p>
+        <p><b>Count the votes.</b> Room 1 is choosing its class president. Each vote is a name on a slip of paper. On the board, you would write each name once and add a mark beside it for every vote. A map can do the same, with each name as a key and its number of votes as the value.</p>
+        <p>Finish the loop in <code>countVotes</code> where it says YOUR CODE. It takes about 5 lines. You need only three of the <Peek label="Map methods" title="From Part 2" html={methodsPeek} />: <code>containsKey</code>, <code>get</code>, and <code>put</code>. The map is a <Peek label="TreeMap" title="From Part 3" html={treePeek} />, so the names print in sorted order, and your output can match the expected comments exactly. When you run it, each printed line must match its expected comment.</p>
         <pre class="code"><code set:html={hiN(taskCode)} /></pre>
         <TryIt />
         <details class="reveal"><summary>Show one possible answer</summary><div class="flow">
           <pre class="code"><code set:html={hiN(taskAns)} /></pre>
-          <p>Output, one per line: <code>&#123;Ana=3, Ben=2, Carla=1&#125;</code>, <code>&#123;Dan=1&#125;</code>, <code>&#123;&#125;</code>, and <code>&#123;Ben=2, ben=1&#125;</code>.</p>
-          <p>Here is the map after each vote in room 1:</p>
+          <p>The program prints four lines: <code>&#123;Ana=3, Ben=2, Carla=1&#125;</code>, <code>&#123;Dan=1&#125;</code>, <code>&#123;&#125;</code>, and <code>&#123;Ben=2, ben=1&#125;</code>.</p>
+          <p>This table shows the map after each vote in room 1.</p>
           <div class="tbl-wrap"><table class="tbl">
             <thead><tr><th>Vote</th><th>containsKey?</th><th>What runs</th><th>counts after</th></tr></thead>
             <tbody>{voteTrace.map((t) => <tr><td class="mono">{t[0]}</td><td class="mono">{t[1]}</td><td class="nowrap"><code>{t[2]}</code></td><td class="mono small">{t[3]}</td></tr>)}</tbody>
           </table></div>
-          <p>The map never gets two Ana entries: <code>put</code> on a key that is already there <b>replaces</b> the old count. In room 4, "Ben" and "ben" are two different keys, because Java compares keys letter by letter, and B and b have different character codes. The capital comes first in a TreeMap.</p>
+          <p>The map never gets two Ana entries, because <code>put</code> on a key that is already there <b>replaces</b> the old count. In room 4, "Ben" and "ben" are two different keys, because Java compares keys letter by letter, and B and b have different character codes. The capital letter comes first in a TreeMap.</p>
           <p>Here are two common mistakes:</p>
           <ul>
             <li>Writing only <code>counts.put(name, 1);</code>. Each vote replaces the count with 1 again, so room 1 prints <code>&#123;Ana=1, Ben=1, Carla=1&#125;</code>.</li>
-            <li>Skipping the <code>containsKey</code> check and always writing <code>counts.put(name, counts.get(name) + 1);</code>. For a new name, <code>get</code> returns <code>null</code>, and Java cannot add 1 to nothing. The program stops at the very first vote with <code>NullPointerException</code>.</li>
+            <li>Skipping the <code>containsKey</code> check and always writing <code>counts.put(name, counts.get(name) + 1);</code>. For a new name, <code>get</code> returns <code>null</code>, and Java cannot add 1 to nothing. The program stops at the very first vote with a <code>NullPointerException</code>.</li>
           </ul>
-          <p class="small muted">Good to know: <code>counts.getOrDefault(name, 0)</code> gives 0 instead of <code>null</code> when the key is missing. With it, the whole if/else fits in one line: <code>counts.put(name, counts.getOrDefault(name, 0) + 1);</code></p>
+          <p class="small muted">Good to know. <code>counts.getOrDefault(name, 0)</code> gives 0 instead of <code>null</code> when the key is missing. With it, the whole if-else fits in one line, <code>counts.put(name, counts.getOrDefault(name, 0) + 1);</code></p>
         </div></details>
       </div>
     </div>
   </section>
 
-  <!-- 9 -->
+  <!-- 5 -->
   <section class="chapter wrap" id="check">
     <div class="chapter-head">
-      <p class="chapter-num">Part 9 · Check yourself</p>
+      <p class="chapter-num">Part 5 · Check yourself</p>
       <h2>Self-check</h2>
     </div>
     <div class="flow">
-      <p>Not graded. Tap an answer to see if you got it, and read why.</p>
+      <h3>Quiz</h3>
+      <p>This quiz is not graded. Tap an answer to see if you got it, and read why.</p>
       <Quiz id="quiz-maps" questions={quiz} />
-      <div class="remember">
+      <div class="remember" data-toc="Key takeaways">
         <p class="note-label">Key takeaways</p>
         <ol>
-          <li>A map stores key-value pairs. Keys are unique; values can repeat.</li>
-          <li><code>put</code> inserts or replaces (and returns the old value, or null), <code>get</code> looks up (or returns null), <code>remove</code> deletes.</li>
-          <li>A HashMap hashes the key to pick a bucket, so it can jump straight to it.</li>
-          <li>String hashCode: start at 0, then h = 31 × h + code for each character.</li>
-          <li>Bucket index (course formula) = hashCode &amp; (capacity − 1) = the last 4 bits when capacity is 16.</li>
-          <li>Different keys in the same bucket = a collision; the bucket keeps a chain of entries.</li>
+          <li>A map stores key-value pairs. Keys are unique, and values can repeat.</li>
+          <li><code>put</code> inserts a pair or replaces the value, and it returns the old value or null. <code>get</code> looks up a value or returns null. <code>remove</code> deletes a pair.</li>
+          <li><code>Map</code> is the interface. <code>HashMap</code>, <code>LinkedHashMap</code>, and <code>TreeMap</code> are classes that implement it. The same call gives the same result in each class.</li>
+          <li>A HashMap uses hashing, so it can find a key quickly without checking every pair.</li>
+          <li><code>HashMap</code> has no guaranteed order. <code>LinkedHashMap</code> keeps the order in which keys were added. <code>TreeMap</code> keeps the keys sorted.</li>
         </ol>
       </div>
-      <p><b>Next lesson:</b> <a href={base + '/itc120/searching/'}>Linear and binary search</a>, then the two sorting lessons. After them, <a href={base + '/itc120/hashing/'}>Hashing and hash tables</a> builds on this lesson: you build a hash table yourself and learn more ways to handle collisions.</p>
+      <p><b>Next lesson.</b> <a href={base + '/itc120/searching/'}>Linear and binary search</a> comes next, then the two sorting lessons. After them, <a href={base + '/itc120/hashing/'}>Hashing and hash tables</a> shows how a <code>HashMap</code> finds keys so fast, and you build a hash table yourself.</p>
       <div class="refs small muted">
         <p class="note-label">References</p>
         <ol>
-          <li>Oracle, "String.hashCode()," Java SE 21 API documentation (gives the formula s[0]·31<sup>n−1</sup> + … + s[n−1]). <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#hashCode()">docs.oracle.com</a></li>
-          <li>Oracle, "HashMap (Java SE 21 &amp; JDK 21)," Java API documentation (default initial capacity 16). <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html">docs.oracle.com</a></li>
-          <li>OpenJDK, <code>java.util.HashMap</code> source code (the <code>hash()</code> method that mixes in the high bits).</li>
-          <li>T. H. Cormen, C. E. Leiserson, R. L. Rivest, and C. Stein, <i>Introduction to Algorithms</i>, 4th ed. MIT Press, 2022, Chapter 11 (Hash tables).</li>
-          <li>Programiz, "Hash Table." <a href="https://www.programiz.com/dsa/hash-table">programiz.com/dsa/hash-table</a></li>
+          <li>Oracle, "HashMap (Java SE 21 &amp; JDK 21)," Java API documentation. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html">docs.oracle.com</a></li>
         </ol>
       </div>
     </div>
@@ -667,4 +411,5 @@ const flowPeek = `<div class="illus">${hashFlow()}</div><p class="small">The two
   .ascii table.adj th, .ascii table.adj td { width: 1.9rem; height: 1.9rem; font-size: 0.78rem; }
   .refs .note-label { color: var(--ink-soft); font-size: var(--step-0); margin-bottom: 0.3rem; }
   .refs ol { display: grid; gap: 0.3rem; }
+  .flow > .paper.gap-above { margin-top: 2.4rem; }
 </style>

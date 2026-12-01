@@ -60,8 +60,8 @@ export const terms = [
         { title: 'Depth-first search (DFS)', href: '/itc120/dfs/', status: 'live', kind: ['algo'], blurb: 'Go deep with a stack written as one row, and backtrack at dead ends. Directed and disconnected graphs, and how DFS compares with BFS.' },
       ] },
       { name: 'Sets and maps', icon: 'venn', lessons: [
-        { title: 'Sets in Java', href: '/itc120/sets/', status: FIN, kind: ['adt'], blurb: 'Unique, unordered collections. Union, intersection, difference, and symmetric difference on a Venn diagram, then in Java.' },
-        { title: 'Maps and hashing in Java', href: '/itc120/maps/', status: FIN, kind: ['adt', 'tech'], blurb: 'Key-value pairs with put, get, remove. Compute a hashCode and bucket index by hand, and look inside a HashMap.' },
+        { title: 'Sets', href: '/itc120/sets/', status: FIN, kind: ['adt'], blurb: 'Unique, unordered collections. Union, intersection, difference, and symmetric difference on a Venn diagram, then in Java.' },
+        { title: 'Maps', href: '/itc120/maps/', status: FIN, kind: ['adt'], blurb: 'Key-value pairs with put, get, and remove. The Map interface, and choosing HashMap, LinkedHashMap, or TreeMap.' },
       ] },
       { name: 'Searching algorithms', icon: 'list', lessons: [
         { title: 'Linear and binary search', href: '/itc120/searching/', status: FIN, kind: ['algo'], blurb: 'Check one by one, or halve the search each time. Both in Java, and how many checks each one needs.' },
@@ -71,7 +71,7 @@ export const terms = [
         { title: 'Advanced sorting', href: '/itc120/sorting-advanced/', status: FIN, kind: ['algo'], blurb: 'Merge sort, quick sort, and heap sort, and when each one is the best choice.' },
       ] },
       { name: 'Hashing', icon: 'venn', lessons: [
-        { title: 'Hashing and hash tables', href: '/itc120/hashing/', status: FIN, kind: ['tech', 'ds'], blurb: 'Hash functions, collisions, chaining and open addressing, and how fast a hash table really is.' },
+        { title: 'Hashing and hash tables', href: '/itc120/hashing/', status: FIN, kind: ['tech', 'ds'], blurb: 'Hash functions, String hash codes, collisions, chaining and open addressing, and how fast a hash table really is.' },
       ] },
       { name: 'Algorithm complexity analysis', icon: 'list', lessons: [
         { title: 'Algorithm complexity analysis', href: '/itc120/complexity/', status: 'soon', blurb: 'Time and space complexity, best, worst, and average cases, Big-O, Big-Omega, and Big-Theta, and counting operations by hand.' },

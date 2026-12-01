@@ -256,7 +256,7 @@ const quiz = [
   <section class="chapter wrap" id="idea">
     <div class="chapter-head">
       <p class="chapter-num">Part 1 · The idea</p>
-      <h2>Why we need faster sorts</h2>
+      <h2>Why do we need faster sorts?</h2>
     </div>
     <div class="flow">
       <p>Bubble, selection, and insertion sort are easy, but slow on big data: their work grows like a <Peek label="staircase" title="From Basic sorting" html={stairsPeek} />, about n × n / 2 comparisons. For the 1,000,000 transactions an e-wallet like GCash handles in a short time, that is about 500 billion comparisons. The sorts in this lesson need about 20 million.</p>
@@ -551,7 +551,7 @@ const quiz = [
         </table></div>
       </div>
       <div class="sub" id="java-sort">
-        <h3>What <code>Arrays.sort</code> uses</h3>
+        <h3>What does <code>Arrays.sort</code> use?</h3>
         <p>Java's own sort, which you met in Basic sorting, picks a method by the kind of array:</p>
         <pre class="code"><code set:html={hi(sortedCalls)} /></pre>
         <p>For numbers (<code>int[]</code>, <code>double[]</code>), Java uses a <b>dual-pivot quick sort</b> (two pivots, three parts). Equal numbers look the same, so stability does not matter. For objects (<code>String[]</code>, records), it uses a <b>stable merge sort</b> called TimSort, so ties keep their order.</p>

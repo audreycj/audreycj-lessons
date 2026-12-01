@@ -8,7 +8,7 @@ import { course } from '../../data/itc120.js';
 import { hiN } from '../../lib/code.js';
 import Peek from '../../components/Peek.astro';
 import { classPic } from '../../lib/illus.js';
-import { listVsSet, doorTap, orderPic, storePic, setInsides, setsInIT, subsetPic, clubsPic, vennTrap, cashierJob, setOrderPic, methodsPic, photocopyPic } from '../../lib/sets-pics.js';
+import { listVsSet, doorTap, orderPic, storePic, setsInIT, subsetPic, clubsPic, vennTrap, setOrderPic, methodsPic, photocopyPic } from '../../lib/sets-pics.js';
 import { canteenStack } from '../../lib/dfs-pics.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const hi = (src) => src.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -224,30 +224,23 @@ public interface Set {
   boolean contains(String x);
   int size();
 }`;
-const compareCode = String.raw`// In the interface, only the method name
-boolean add(String x);
-
-// In a class, the method name and its code
-public boolean add(String x) {
-  // ... the code that adds x ...
-}`;
 
 // chat 67: Peeks for back-references
 const listPeek = `<div class="illus">${listVsSet()}</div>`;
 const queuePeek = `<p>A <b>queue</b> is a line where the first one in is the first one out (FIFO). The same person can be in the line more than once.</p>`;
 const stackPeek = `<p>A <b>stack</b> lets you add or take only at the top. The last item put on is the first one taken off.</p><div class="illus">${canteenStack()}</div>`;
-const adtPeek = `<div class="def"><p class="note-label">Abstract data type (ADT)</p><p>An <b>abstract data type (ADT)</b> is described by what you can do with it, not by how its values are stored.</p></div><div class="illus">${setInsides()}</div>`;
+const adtPeek = `<div class="def"><p class="note-label">Abstract data type (ADT)</p><p>An <b>abstract data type (ADT)</b> is described by what you can do with it, not by how its values are stored.</p></div><div class="illus">${storePic()}</div><p class="small">You ask at the window. How each store keeps its drinks is hidden.</p>`;
 const indexPeek = `<p>In a list, the place number of each item is called its <b>index</b>. A set has no index.</p><div class="illus">${orderPic()}</div>`;
 const opsTablePeek = `<table class="tbl"><thead><tr><th>Operation</th><th>Meaning</th></tr></thead><tbody><tr><td><b>Union</b> A ∪ B</td><td>All the values of A and B put together</td></tr><tr><td><b>Intersection</b> A ∩ B</td><td>Only the values that are in both A and B</td></tr><tr><td><b>Difference</b> A − B</td><td>In A but not in B</td></tr><tr><td><b>Symmetric difference</b> A △ B</td><td>The values that are in only one of the two sets</td></tr></tbody></table>`;
 const methodsPeek = `<div class="illus">${methodsPic()}</div>`;
 const copyPeek = `<p>Always work on a <b>copy</b>, made with <code>new HashSet&lt;&gt;(a)</code>, because <code>addAll</code>, <code>retainAll</code>, and <code>removeAll</code> change the set they are called on.</p><div class="illus">${photocopyPic()}</div>`;
 const practicePeek = '<table class="tbl"><tbody>' + practice.map((p, i) => `<tr><th>Problem ${i + 1}</th><td class="mono">A = ${fmt(p.A)}<br>B = ${fmt(p.B)}</td></tr>`).join('') + '</tbody></table>';
 ---
-<Base title="Sets in Java · ITC 120" description="Sets: unique, unordered collections; union, intersection, difference, and symmetric difference with Java's Set interface." course={{ code: course.code, href: base + course.href }} theme="tocall subgap" toc>
+<Base title="Sets · ITC 120" description="Sets: unique, unordered collections; union, intersection, difference, and symmetric difference with Java's Set interface." course={{ code: course.code, href: base + course.href }} theme="tocall subgap" toc>
   <header class="wrap lesson-hero flow">
     <p class="crumbs"><a href={base + course.href}>ITC 120</a> › Final › Sets and maps</p>
     <p class="kicker">Sets and maps · Lesson 1 of 2</p>
-    <h1>Sets in Java</h1>
+    <h1>Sets</h1>
     <KindChips />
     <p class="lede">A set is a collection that keeps each value only once.</p>
     <div class="goals">
@@ -267,10 +260,10 @@ const practicePeek = '<table class="tbl"><tbody>' + practice.map((p, i) => `<tr>
   <section class="chapter wrap" id="what">
     <div class="chapter-head">
       <p class="chapter-num">Part 1 · The idea</p>
-      <h2>What a set is</h2>
+      <h2>What is a set?</h2>
     </div>
     <div class="flow">
-      <h3>What is a set?</h3>
+      <h3>The definition of a set</h3>
       <div class="def">
         <p class="note-label">Set</p>
         <p>A <b>set</b> is a collection of values that <span class="hl-mark">keeps each value only once</span> and <span class="hl-mark">has no fixed order</span>.</p>
@@ -302,14 +295,30 @@ const practicePeek = '<table class="tbl"><tbody>' + practice.map((p, i) => `<tr>
         <p>Inside, each owner keeps the stock in their own way. One store may put its drinks on shelves, and another store may keep them in crates. Either way, you buy in the same way, by asking at the window.</p>
       </div>
       <figure class="fig illus-fig illus"><Fragment set:html={storePic()} /><figcaption>The first store keeps its drinks on shelves, and the second store keeps them in crates. Both stores answer "Do you have Coke?" in the same way.</figcaption></figure>
-      <p>A set in a program is like this store, and your code is like the customer. Your code can only ask the set to do a few things, such as add a value, remove a value, check whether a value is in the set (<code>contains</code>), and count the values (<code>size</code>). These are called the <b>operations</b> of the set. Inside the computer, the values can be stored in different ways, such as in an array or in a tree. Like the shelves of the store, this part is hidden from your code.</p>
-      <figure class="fig illus-fig illus"><Fragment set:html={setInsides()} /><figcaption>Your code asks both sets the same question with <code>contains</code>, and both answer true. It does not matter that one set keeps its values in an array and the other keeps them in a tree.</figcaption></figure>
+      <p>A set in a program works like this store. Your program uses a set the way you buy from the store. It cannot look inside the set. It can only ask the set to do something, and the set does it.</p>
+      <p>For example, the line <code>present.contains("Ana")</code> asks the set <code>present</code>, "Is Ana in you?" This is like asking the owner, "Do you have Coke?" The set answers <code>true</code> or <code>false</code>.</p>
+      <p>A set can do only a few things, which are called the <b>operations</b> of the set:</p>
+      <ul>
+        <li>Add a value (<code>add</code>).</li>
+        <li>Remove a value (<code>remove</code>).</li>
+        <li>Check whether a value is in the set (<code>contains</code>).</li>
+        <li>Count the values (<code>size</code>).</li>
+      </ul>
+      <p>This table matches each part of the store to a part of a set.</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>At the sari-sari store</th><th>In a program</th></tr></thead>
+        <tbody>
+          <tr><td>You, the customer, ask at the window.</td><td>Your program uses the set.</td></tr>
+          <tr><td>You ask, "Do you have Coke?"</td><td>Your program calls an operation, such as <code>contains("Ana")</code>.</td></tr>
+          <tr><td>The owner keeps the drinks on shelves or in crates, and you cannot see them.</td><td>The set keeps its values in an array or in a tree, and your program cannot see this part.</td></tr>
+        </tbody>
+      </table></div>
       <div class="def gap-above" style="margin-top: 2.8rem;">
         <p class="note-label">Abstract data type (ADT)</p>
         <p>A set is an <b>abstract data type (ADT)</b>. An ADT is described by <span class="adt-q adt-what">what you can do with it</span>, <span class="not-by" style="color: #b23a33; font-weight: 800;">not by <span class="warn-txt" style="color: var(--ink); font-weight: 800;">how its values are stored</span></span>.</p>
         <p>The word "abstract" means "the idea only, without the details". The code that stores the values and makes the operations work is called the <span class="hl-mark">implementation</span>.</p>
       </div>
-      <p><b>Why split it this way?</b> You can use a set without knowing how it is built, just as you can buy from any store without seeing its shelves. Also, the set can later be built in a faster way, and the code that uses it does not need to change. In the same way, you still ask the same question after the owner rearranges the shelves.</p>
+      <p>This is useful in two ways. You can use a set without knowing how it is built, and the set can later be built in a faster way without any change to your code.</p>
       <p>The <Peek label="stack" title="From the Stacks lesson" html={stackPeek} /> and the <Peek label="queue" title="From the Queues lesson" html={queuePeek} /> use the same idea. A stack is described by push, pop, and peek, and a queue is described by enqueue and dequeue. Each one can be built with an array or with a linked list.</p>
       <details class="reveal"><summary>Are stacks and queues ADTs too? (extra)</summary><div class="flow">
         <p>Yes. Like sets and maps, stacks and queues are described by what you can do with them, so they are <b>ADTs</b>. Arrays, linked lists, trees, and hash tables are the <b>data structures</b> that can be used to build them.</p>
@@ -327,7 +336,7 @@ const practicePeek = '<table class="tbl"><tbody>' + practice.map((p, i) => `<tr>
       </figcaption></figure>
 
       <h3 id="subsets">Subsets <span class="xtra">(extra)</span></h3>
-      <p class="xtra-note"><b>Extra topic.</b> Subsets go a little beyond this course's required set topics, which are the properties, union, intersection, difference, and symmetric difference. Study it if you have time. Your teacher will tell you if a quiz or exam uses it.</p>
+      <p class="xtra-note"><b>Extra topic.</b> Subsets go a little beyond this course's required set topics: the properties, union, intersection, difference, and symmetric difference. Study it if you have time.</p>
       <p>You may remember subsets from math class. A subset is a set that fits completely inside another set.</p>
       <div class="def">
         <p class="note-label">Subset</p>
@@ -424,25 +433,36 @@ const practicePeek = '<table class="tbl"><tbody>' + practice.map((p, i) => `<tr>
     </div>
     <div class="flow">
       <h3>The Set interface and its classes</h3>
-      <p>In <Peek label="Part 1" title="From Part 1" html={adtPeek} />, a set was described by what you can do with it, and how its values are stored was hidden. Java follows the same idea with two parts, an <b>interface</b> and <b>classes</b>.</p>
-      <div class="sticky">
-        <p class="note-label">Think of a job posting for a cashier</p>
-        <p>A store posts a job for a cashier. The posting lists the tasks that a cashier must do, which are taking orders, receiving payment, and giving change. It does not say who the cashier is, or how each task must be done.</p>
-        <p>The store hires three cashiers. Each one can do all three tasks, but each one does them in their own way. For example, each one receives payment differently.</p>
-      </div>
-      <figure class="fig illus-fig illus"><Fragment set:html={cashierJob()} /><figcaption>The posting only says what a cashier must do. Rosa, Dan, and Carla each do all three tasks, in their own way.</figcaption></figure>
-      <p>In Java, the job posting is like an <b>interface</b>, and the cashiers are like <b>classes</b>.</p>
+      <p>In <Peek label="Part 1" title="From Part 1" html={adtPeek} />, a set was described by what you can do with it, like asking at the store window. How its values are stored was hidden, like the shelves inside the store. Java follows the same idea with two parts, an <b>interface</b> and <b>classes</b>.</p>
       <div class="def">
         <p class="note-label">Interface</p>
         <p>An <b>interface</b> is a <span class="hl-mark">list of methods that a class must have</span>. It gives only the method names, with no code inside.</p>
         <p>When a class has every method that the interface lists, and writes the code for each one, we say that the class <b>implements</b> the interface.</p>
       </div>
       <p>You met <Peek label="classes" title="Class (from the Linked lists lesson)" html={classPeek} /> in the Linked lists lesson. A class holds the real code for its methods, and you make objects from it with <code>new</code>.</p>
-      <p>For sets, Java has the <code>Set</code> interface. It lists the methods that every set must have, such as <code>add</code>, <code>remove</code>, <code>contains</code>, and <code>size</code>. The classes <code>HashSet</code>, <code>LinkedHashSet</code>, and <code>TreeSet</code> implement <code>Set</code>. Each one has the code for all of those methods, but each one is built in its own way, like the cashiers.</p>
-      <p>Here is a simplified <code>Set</code> interface in Java. It only lists the method names. None of the methods has any code.</p>
+      <p>For sets, Java has one interface and three main classes:</p>
+      <div class="two-col">
+        <div class="paper flow">
+          <p class="note-label">The interface</p>
+          <p><code>Set</code> lists the methods that every set must have, such as <code>add</code>, <code>remove</code>, <code>contains</code>, and <code>size</code>.</p>
+        </div>
+        <div class="paper flow">
+          <p class="note-label">The classes</p>
+          <p><code>HashSet</code>, <code>LinkedHashSet</code>, and <code>TreeSet</code> <b>implement</b> <code>Set</code>. Each one has <span class="hl-mark">its own code</span> for the methods, because each one stores its values in its own way.</p>
+        </div>
+      </div>
+      <div class="remember">
+        <p class="note-label">Same call, same result</p>
+        <p>Every class must do what the interface says. So in all three classes, <code>add("Ana")</code> on a set that already has Ana does nothing and returns <code>false</code>.</p>
+        <p>The classes differ in only two things you can notice:</p>
+        <ul>
+          <li>how fast they are, and</li>
+          <li>the order of the values when you loop through the set.</li>
+        </ul>
+        <p>This is like the <Peek label="sari-sari stores" title="From Part 1" html={storePeek} /> in Part 1. Each store keeps its drinks in its own way, but every store answers "Do you have Coke?" in the same way.</p>
+      </div>
+      <p>Here is a simplified <code>Set</code> interface in Java. It only lists the method names. None of the methods has any code, because each class writes that code for itself.</p>
       <pre class="code"><code set:html={hi(ifaceCode)} /></pre>
-      <p>Now compare the <code>add</code> method in the interface and in a class. In the class, the curly braces <code>&#123; &#125;</code> hold the code.</p>
-      <pre class="code"><code set:html={hi(compareCode)} /></pre>
       <p>This table shows how each class is built.</p>
       <div class="scroll-x"><table class="tbl">
         <thead><tr><th>Class</th><th>Built with</th><th>Order when you loop through it</th></tr></thead>
@@ -463,7 +483,7 @@ const practicePeek = '<table class="tbl"><tbody>' + practice.map((p, i) => `<tr>
       <TryIt cls="Attendance" />
 
       <h3>Set operations in Java</h3>
-      <p>In <Peek label="Part 2" title="From Part 2" html={opsTablePeek} />, you did union, intersection, and difference by hand. Java has no method named "union" or "intersection". Instead, it has three methods, which are <code>addAll</code>, <code>retainAll</code>, and <code>removeAll</code>.</p>
+      <p>In <Peek label="Part 2" title="From Part 2" html={opsTablePeek} />, you did union, intersection, and difference by hand. Java has no method named "union" or "intersection". Instead, it has three methods: <code>addAll</code>, <code>retainAll</code>, and <code>removeAll</code>.</p>
       <p>Each method is called on one set, x, and is given another set, y. The method <span class="hl-mark">changes x</span>. It does not make a new set. This table shows what each method does to x.</p>
       <div class="scroll-x"><table class="tbl">
         <thead><tr><th>Method</th><th>What it does to <code>x</code></th><th>Set operation</th></tr></thead>
@@ -614,7 +634,7 @@ const practicePeek = '<table class="tbl"><tbody>' + practice.map((p, i) => `<tr>
           <li>(Extra) A ⊆ B when every value of A is in B. In Java, write <code>b.containsAll(a)</code>, with the bigger set first.</li>
         </ol>
       </div>
-      <p><b>Next lesson.</b> In <a href={base + '/itc120/maps/'}>Maps and hashing</a>, you will see how a HashSet and a HashMap find things so fast.</p>
+      <p><b>Next lesson.</b> In <a href={base + '/itc120/maps/'}>Maps</a>, you will store values under keys, with the same interface and classes idea as sets.</p>
       <div class="refs small muted">
         <p class="note-label">References</p>
         <ol>

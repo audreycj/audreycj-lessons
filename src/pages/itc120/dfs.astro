@@ -290,7 +290,7 @@ const quiz = [
   <section class="chapter wrap" id="idea">
     <div class="chapter-head">
       <p class="chapter-num">Part 1 · The idea</p>
-      <h2>What DFS is and where it is used</h2>
+      <h2>What is DFS, and where is it used?</h2>
     </div>
     <div class="flow">
       <h3>What is DFS?</h3>
@@ -335,7 +335,7 @@ const quiz = [
       <h3>Recall the stack</h3>
       <p>Remember that a <b>stack</b> is also a behavior that can be built using an array or a linked list. This behavior is that whatever gets in last is the first one to get out, or the <b>LIFO</b> rule (last in, first out). Think of a stack of plates at the canteen. A clean plate is always put on top, and the next person takes the plate on top.</p>
       <figure class="fig illus-fig illus"><Fragment set:html={canteenStack()} /><figcaption>Plate 5 was put on last, so it is taken first (<b>pop</b>). A new plate always goes on top (<b>push</b>).</figcaption></figure>
-      <h3>Why DFS uses a stack</h3>
+      <h3>Why does DFS use a stack?</h3>
       <p>In DFS, the stack holds the <b>path you are on</b>. The <b>top</b> of the stack is the vertex where you are now. Only two things happen to it.</p>
       <ul class="push-pop">
         <li><b class="pp-push">Push.</b> When you move to a new neighbor, you put it on top of the stack. It becomes the new top, so that is where you are now.</li>
@@ -562,7 +562,7 @@ const quiz = [
           <li>BFS is broad, uses a queue, and finds the fewest edges. DFS is deep, uses a stack, and follows one path to its end before it tries another.</li>
         </ol>
       </div>
-      <p><b>Next unit:</b> <a href={base + '/itc120/sets/'}>Sets in Java</a>.</p>
+      <p><b>Next unit:</b> <a href={base + '/itc120/sets/'}>Sets</a>.</p>
       <div class="refs small muted">
         <p class="note-label">References</p>
         <ol>
