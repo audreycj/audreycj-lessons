@@ -150,7 +150,7 @@ const hidden = path.includes('/itc120/') && itc120LessonAt(path)?.status === 'so
       try {
         var KEY = 'lx:pos:' + location.pathname, nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-        var marks = function () { return Array.prototype.filter.call(document.querySelectorAll('main [id]'), function (el) { return el.offsetParent !== null; }); };
+        var marks = function () { return Array.prototype.filter.call(document.querySelectorAll('main [id]'), function (el) { return !(el instanceof SVGElement) && el.offsetParent !== null; }); };
         function save() {
           var y = scrollY, list = marks(), best = null;
           for (var i = 0; i < list.length; i++) { if (list[i].getBoundingClientRect().top <= 1) best = list[i]; else break; }

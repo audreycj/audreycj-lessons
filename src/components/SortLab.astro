@@ -24,6 +24,13 @@ const { id } = Astro.props;
     <button type="button" class="btn" data-mode="insertion" aria-pressed="false">Insertion sort</button>
   </div>
   <div class="so-pic"></div>
+  <div class="legend">
+    <span><i class="so-l-cmp"></i> comparing now</span>
+    <span><i class="so-l-swap"></i> just moved</span>
+    <span><i class="so-l-min"></i> smallest so far</span>
+    <span><i class="so-l-done"></i> in the sorted part</span>
+    <span><i class="so-l-gap"></i> gap</span>
+  </div>
   <p class="so-say" aria-live="polite"></p>
   <div class="so-cmp small"></div>
   <div class="btn-row so-nav">
@@ -31,13 +38,6 @@ const { id } = Astro.props;
     <span class="so-count mono small">Step 0 of 0</span>
     <button type="button" class="btn primary" data-go="next">Next step →</button>
     <button type="button" class="btn" data-go="end">Skip to end</button>
-  </div>
-  <div class="legend">
-    <span><i class="so-l-cmp"></i> comparing now</span>
-    <span><i class="so-l-swap"></i> just moved</span>
-    <span><i class="so-l-min"></i> smallest so far</span>
-    <span><i class="so-l-done"></i> in sorted part</span>
-    <span><i class="so-l-gap"></i> gap</span>
   </div>
 </figure>
 

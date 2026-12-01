@@ -2311,3 +2311,23 @@ body.subgap:not(.theme-it110) .chapter > .flow > * + [data-toc]:not(.ex-q) { mar
 
 /* Blank practice rows keep the same height as filled rows (chat 70) */
 .tbl td:empty::after { content: "\00a0"; }
+
+/* Basic sorting rework (chat 71): lab legend like the search lab, eq boxes in the lab text, story pictures */
+.solab .legend { justify-content: center; margin: 0.4rem 0 0.8rem; }
+.solab .legend i { width: 1rem; height: 1rem; border: 1.2px solid #b9c3c1 !important; border-radius: 3px; vertical-align: -3px; margin-right: 0.3rem; }
+.solab .legend .so-l-gap { background: #eef1f0; border-style: dashed !important; border-color: #a3adac !important; }
+.solab .so-modes .btn[aria-pressed="true"] { background: #e6f2f0; color: #0b544e; border-color: #0e6b63; }
+.so-say .eq { font-family: 'IBM Plex Mono', monospace; font-size: 0.92em; background: #f4f1ea; border: 1px solid #e2dccd; border-radius: 6px; padding: 0.08em 0.45em; white-space: nowrap; }
+svg.objbox.sort-pic { max-width: 30rem; }
+
+/* chat 71 (her feedback): code text was small next to the body text. Bigger code on tablets and computers;
+   phones keep 0.82rem so long lines need less sideways scrolling. Peek cards keep their own smaller size. */
+@media (min-width: 48rem) {
+  pre.code { font-size: 0.95rem; }
+  .peek-card pre.code { font-size: 0.82rem; }
+}
+
+/* chat 71: amber callout card (a Java reading tip), so it does not look like the teal 'remember' boxes */
+.remember.tip-card { background: #fdf3d8; border-left-color: var(--amber, #f0a93b); }
+.remember.tip-card .note-label { color: #8a5a00; }
+.flow > .remember.tip-card { margin-top: 2.2rem; margin-bottom: 2.2rem; }
