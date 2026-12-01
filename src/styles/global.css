@@ -977,20 +977,21 @@ li > * + :is(pre, .scroll-x, .tbl-wrap, table, figure, .fig), li > :is(pre, .scr
 .srlab .sr-ctl { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
 .srlab .sr-lab { font-weight: 800; display: flex; gap: 0.5rem; align-items: center; }
 .srlab .sr-t { width: 5rem; font: inherit; font-family: var(--font-mono); padding: 0.45rem 0.6rem; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--card); color: var(--ink); }
-.srlab .sr-modes .btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.srlab .sr-modes .btn[aria-pressed="true"] { background: #e6f2f0; color: #0b544e; border-color: #0e6b63; }
 .srlab .sr-try { margin-top: 0.6rem; color: var(--ink-soft); }
-.srlab .sr-chip { font: inherit; font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 0.15rem 0.6rem; margin: 0.15rem 0.1rem; cursor: pointer; appearance: none; }
+.srlab .sr-chip { font: inherit; font-size: 0.9rem; color: var(--ink); background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 0.15rem 0.6rem; margin: 0.15rem 0.1rem; cursor: pointer; appearance: none; }
 .srlab .sr-err { color: var(--red-pen); min-height: 1.3em; margin-top: 0.3rem; }
 .srlab .sr-pic svg { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto; }
 .srlab .sr-say { min-height: 4.8em; margin-top: 0.4rem; }
-.srlab .sr-cmp { min-height: 2.8em; color: var(--teal-ink); margin-top: 0.3rem; }
+.srlab .sr-cmp { min-height: 2.8em; color: var(--ink); margin-top: 0.6rem; }
 .srlab .sr-nav { align-items: center; justify-content: center; gap: 0.6rem; margin-top: 0.5rem; flex-wrap: nowrap; }
 .srlab .sr-nav .btn { white-space: nowrap; }
-.srlab .legend i { display: inline-block; width: 0.9rem; height: 0.9rem; border: 2px solid var(--ink); vertical-align: -2px; margin-right: 0.25rem; }
-.srlab .legend .sr-l-cur { background: #e8662e; border-color: #b4461a; }
-.srlab .legend .sr-l-chk { background: #d7ece9; border-color: #0e6b63; }
-.srlab .legend .sr-l-out { background: #eef2f2; border: 2px dashed #9aa8aa; }
-.srlab .legend .sr-l-found { background: #2e7d4f; border-color: #1f5a38; }
+.srlab .legend { justify-content: center; margin: 0.4rem 0 0.8rem; }
+.srlab .legend i { display: inline-block; width: 1rem; height: 1rem; border: 1.2px solid #b9c3c1; border-radius: 3px; vertical-align: -3px; margin-right: 0.3rem; }
+.srlab .legend .sr-l-cur { background: #e8662e; }
+.srlab .legend .sr-l-chk { background: #d7ece9; }
+.srlab .legend .sr-l-out { background: #eef1f0; }
+.srlab .legend .sr-l-found { background: #2e7d4f; }
 svg.objbox.search-pic { max-width: 26rem; }
 
 /* ---------- Sort lab + sorting pictures (chat 21) ---------- */
@@ -2296,3 +2297,17 @@ svg.objbox.stack-row-pic { max-width: 34rem; }
    (2.4rem, higher specificity), so this one is written to win. Pages with "subgap" in their theme: BFS, DFS. */
 body.subgap:not(.theme-it110) .chapter > .flow > * + h3:not(.blk-h):not(.cat-h) { margin-top: 4.6rem; }
 body.subgap:not(.theme-it110) .chapter > .flow > * + [data-toc]:not(.ex-q) { margin-top: 4.2rem; }
+
+/* Searching stepper + lab: numbered sub-steps and equation boxes (chat 70) */
+.sr-say ol.say-steps { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.45rem; }
+.cw-say .eq, .sr-say .eq { font-family: 'IBM Plex Mono', monospace; font-size: 0.92em; background: #f4f1ea; border: 1px solid #e2dccd; border-radius: 6px; padding: 0.08em 0.45em; white-space: nowrap; }
+.cw-say .eq b, .sr-say .eq b { color: #b4461a; }
+.cw-say .eq-note, .sr-say .eq-note { color: #55605f; font-size: 0.9em; }
+
+/* Searching walkthroughs (chat 70): stacked, and the wide array picture full width above its explanation */
+.cw.is-stack#cw-linear .cw-step, .cw.is-stack#cw-binary .cw-step { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+.cw.is-stack#cw-linear .cw-pic, .cw.is-stack#cw-binary .cw-pic { grid-row: auto; max-width: 30rem; width: 100%; margin: 0 auto; }
+.cw.is-stack#cw-linear .cw-vars, .cw.is-stack#cw-linear .cw-say, .cw.is-stack#cw-binary .cw-vars, .cw.is-stack#cw-binary .cw-say { grid-column: 1; }
+
+/* Blank practice rows keep the same height as filled rows (chat 70) */
+.tbl td:empty::after { content: "\00a0"; }

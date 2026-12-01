@@ -64,7 +64,7 @@ export const terms = [
         { title: 'Maps', href: '/itc120/maps/', status: 'live', kind: ['adt'], blurb: 'Key-value pairs with put, get, and remove. The Map interface, and choosing HashMap, LinkedHashMap, or TreeMap.' },
       ] },
       { name: 'Searching algorithms', icon: 'list', lessons: [
-        { title: 'Linear and binary search', href: '/itc120/searching/', status: FIN, kind: ['algo'], blurb: 'Check one by one, or halve the search each time. Both in Java, and how many checks each one needs.' },
+        { title: 'Linear and binary search', href: '/itc120/searching/', status: 'live', kind: ['algo'], blurb: 'Check one by one, or halve the search each time. Both in Java, and how many checks each one needs.' },
       ] },
       { name: 'Sorting algorithms', icon: 'list', lessons: [
         { title: 'Basic sorting', href: '/itc120/sorting-basic/', status: FIN, kind: ['algo'], blurb: 'Bubble sort, selection sort, and insertion sort, step by step, and how much work each one does.' },

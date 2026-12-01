@@ -13,21 +13,21 @@ const { id } = Astro.props;
       <button type="button" class="btn" data-mode="binary" aria-pressed="false">Binary search</button>
     </div>
   </div>
-  <p class="sr-try small">Quick tries: <button type="button" class="sr-chip" data-t="71">71</button> <button type="button" class="sr-chip" data-t="4">4 (first)</button> <button type="button" class="sr-chip" data-t="88">88 (last)</button> <button type="button" class="sr-chip" data-t="20">20 (not there)</button></p>
+  <p class="sr-try small">Quick tries: <button type="button" class="sr-chip" data-t="71">71</button> <button type="button" class="sr-chip" data-t="4">4, the first value</button> <button type="button" class="sr-chip" data-t="88">88, the last value</button> <button type="button" class="sr-chip" data-t="20">20, not in the list</button></p>
   <p class="sr-err small" aria-live="polite"></p>
   <div class="sr-pic"></div>
-  <p class="sr-say" aria-live="polite"></p>
-  <p class="sr-cmp small"></p>
-  <div class="btn-row sr-nav">
-    <button type="button" class="btn" data-go="back">← Back</button>
-    <span class="sr-count mono small">Step 1 of 1</span>
-    <button type="button" class="btn primary" data-go="next">Next step →</button>
-  </div>
   <div class="legend">
     <span><i class="sr-l-cur"></i> checking now</span>
     <span><i class="sr-l-chk"></i> checked, not it</span>
     <span><i class="sr-l-out"></i> ruled out</span>
     <span><i class="sr-l-found"></i> found</span>
+  </div>
+  <div class="sr-say" aria-live="polite"></div>
+  <p class="sr-cmp"></p>
+  <div class="btn-row sr-nav">
+    <button type="button" class="btn" data-go="back">← Back</button>
+    <span class="sr-count mono small">Step 1 of 1</span>
+    <button type="button" class="btn primary" data-go="next">Next step →</button>
   </div>
 </figure>
 
@@ -52,7 +52,7 @@ const { id } = Astro.props;
       say.innerHTML = st.say;
       count.textContent = `Step ${k + 1} of ${steps.length}`;
       back.disabled = k === 0; next.disabled = k === steps.length - 1;
-      cmp.innerHTML = k === steps.length - 1 ? `For ${target}: linear search needs <b>${checksFor('linear', target)}</b> check${checksFor('linear', target) === 1 ? '' : 's'}; binary search needs <b>${checksFor('binary', target)}</b>.` : '';
+      cmp.innerHTML = k === steps.length - 1 ? `For ${target}, linear search needs <b>${checksFor('linear', target)}</b> check${checksFor('linear', target) === 1 ? '' : 's'}, and binary search needs <b>${checksFor('binary', target)}</b> check${checksFor('binary', target) === 1 ? '' : 's'}.` : '';
     }
     function run(m: string) {
       const t = Number(input.value.trim());

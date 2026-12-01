@@ -27,7 +27,7 @@ const p11 = openSteps(P5, 11, 'linear');
 const slotLine = (slots) => slots.map((v, i) => `${i}: ${v ?? '-'}`).join('\n');
 
 const defBox = (t, b) => `<div class="def"><p class="note-label">${t}</p><p>${b}</p></div>`;
-const searchPeek = defBox('Linear and binary search (from the Searching lesson)', 'Linear search checks the values one by one, so it may need <b>n</b> checks for n values. Binary search keeps halving a <b>sorted</b> array: about 20 checks for 1,000,000 values.');
+const searchPeek = defBox('Linear and binary search (from the Searching lesson)', 'Linear search checks the values one by one, so it may need <b>n</b> checks for n values. Binary search keeps halving a <b>sorted</b> array, so it needs only about 20 checks for 1,000,000 values.');
 const n = (x) => x.toLocaleString('en-US');
 const worked = hashSteps('DOG');
 const aa = hashSteps('Aa').hash, bb = hashSteps('BB').hash;
