@@ -60,8 +60,8 @@ export const terms = [
         { title: 'Depth-first search (DFS)', href: '/itc120/dfs/', status: 'live', kind: ['algo'], blurb: 'Go deep with a stack written as one row, and backtrack at dead ends. Directed and disconnected graphs, and how DFS compares with BFS.' },
       ] },
       { name: 'Sets and maps', icon: 'venn', lessons: [
-        { title: 'Sets', href: '/itc120/sets/', status: FIN, kind: ['adt'], blurb: 'Unique, unordered collections. Union, intersection, difference, and symmetric difference on a Venn diagram, then in Java.' },
-        { title: 'Maps', href: '/itc120/maps/', status: FIN, kind: ['adt'], blurb: 'Key-value pairs with put, get, and remove. The Map interface, and choosing HashMap, LinkedHashMap, or TreeMap.' },
+        { title: 'Sets', href: '/itc120/sets/', status: 'live', kind: ['adt'], blurb: 'Unique, unordered collections. Union, intersection, difference, and symmetric difference on a Venn diagram, then in Java.' },
+        { title: 'Maps', href: '/itc120/maps/', status: 'live', kind: ['adt'], blurb: 'Key-value pairs with put, get, and remove. The Map interface, and choosing HashMap, LinkedHashMap, or TreeMap.' },
       ] },
       { name: 'Searching algorithms', icon: 'list', lessons: [
         { title: 'Linear and binary search', href: '/itc120/searching/', status: FIN, kind: ['algo'], blurb: 'Check one by one, or halve the search each time. Both in Java, and how many checks each one needs.' },
