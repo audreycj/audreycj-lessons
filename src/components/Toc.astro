@@ -65,6 +65,12 @@ const { course, lesson } = Astro.props;
   .toc-subs a { display: block; padding: 0.2rem 0.4rem; border-left: 2px solid var(--line); color: var(--ink-soft); text-decoration: none; font-size: 0.8rem; }
   .toc-subs a:hover { color: var(--ink); }
   .toc-subs a.is-here { color: var(--ink); font-weight: 800; border-left-color: var(--orange); }
+  /* chat 79: key concepts nested under their section */
+  .toc-kids { list-style: none; padding: 0.1rem 0 0.25rem 0.85rem; margin: 0; display: grid; gap: 0.05rem; }
+  .toc-subs .toc-kids a { font-size: 0.75rem; padding: 0.15rem 0.4rem; border-left: 2px dotted var(--line); }
+  .toc-subs .toc-kids a.is-here { border-left: 2px solid var(--orange); }
+  .toc-subs li.toc-sec > a { color: var(--ink); font-weight: 700; }
+  .toc-subs li.toc-sub2 > a { color: var(--ink); font-weight: 600; border-left: 2px solid var(--line); }
 
   .toc-fab {
     position: fixed; z-index: 36;
@@ -125,7 +131,9 @@ const { course, lesson } = Astro.props;
       var ul = document.createElement('ol'); ul.className = 'toc-subs';
       // Pages with the notebook look (body.nb, IT 110) also list every section heading and any element with data-toc (key concepts).
       var nb = document.body.classList.contains('nb') || document.body.classList.contains('theme-tocall');
-      sec.querySelectorAll(nb ? '.sub > h3, .flow > h3, [data-toc]' : '.sub > h3').forEach(function (h3, k) {
+      // chat 79 (her request): hierarchy. A key concept (data-toc box) is listed under the section heading (h3) it belongs to.
+      var lastHead = null, lastSub = null;
+      sec.querySelectorAll(nb ? '.sub > h3, .flow > h3, .flow > h4, [data-toc]' : '.sub > h3').forEach(function (h3, k) {
         var box = h3.parentElement && h3.parentElement.classList.contains('sub') ? h3.parentElement : h3;
         if (!box.id) box.id = sec.id + '-' + (k + 1);
         box.style.scrollMarginTop = '1rem';
@@ -135,9 +143,24 @@ const { course, lesson } = Astro.props;
         var nEl = h3.querySelector('.blk-n'), nn = null, mm;
         if (nEl) { nn = nEl.textContent.trim(); tt = tt.slice(nn.length).trim(); }
         else if ((mm = tt.match(/^(\d+)[.)]\s+(.+)$/))) { nn = mm[1]; tt = mm[2]; }
-        if (nn) { sa.className = 'has-n'; var nb = document.createElement('span'); nb.className = 'toc-n'; nb.textContent = nn; var nt = document.createElement('span'); nt.textContent = tt; sa.appendChild(nb); sa.appendChild(nt); }
+        if (nn) { sa.className = 'has-n'; var nbx = document.createElement('span'); nbx.className = 'toc-n'; nbx.textContent = nn; var nt = document.createElement('span'); nt.textContent = tt; sa.appendChild(nbx); sa.appendChild(nt); }
         else sa.textContent = tt;
-        sl.appendChild(sa); ul.appendChild(sl); subs.push({ el: box, a: sa });
+        sl.appendChild(sa); subs.push({ el: box, a: sa });
+        // chat 79: three levels. h3 (and takeaway boxes) = section; h4 = subsection under the last h3; data-toc box = key concept under the last h4 or h3.
+        var tag = h3.tagName, isTop = tag === 'H3' || h3.classList.contains('remember'), isSub = tag === 'H4';
+        var kidsOf = function (host) { var k2 = host.querySelector(':scope > ol.toc-kids'); if (!k2) { k2 = document.createElement('ol'); k2.className = 'toc-kids'; host.appendChild(k2); } return k2; };
+        if (!nb || isTop) { ul.appendChild(sl); if (isTop) { lastHead = sl; lastSub = null; sl.className = 'toc-sec'; } }
+        else if (isSub && lastHead) { kidsOf(lastHead).appendChild(sl); lastSub = sl; sl.className = 'toc-sub2'; }
+        else if (lastSub || lastHead) {
+          // her rule (chat 79): skip a key concept that only repeats the heading it sits under
+          // (e.g. 'Office system' under 'What is an office system?', 'Transaction processing system (TPS)' under its own heading)
+          var host = lastSub || lastHead, ht = ' ' + host.firstChild.textContent.toLowerCase().replace(/[?.,]/g, ' ').replace(/\s+/g, ' ') + ' ';
+          var ab = (tt.match(/\(([^)]+)\)/) || [])[1], core = tt.replace(/\([^)]*\)/g, ' ').toLowerCase().replace(/\s+/g, ' ').trim();
+          var dup = ht.indexOf(' ' + core) >= 0 || (ab && ht.indexOf(' ' + ab.toLowerCase() + ' ') >= 0) || (ab && ht.indexOf('(' + ab.toLowerCase() + ')') >= 0);
+          if (dup) { sl.remove(); subs.pop(); return; }
+          sa.classList.add('toc-kc'); kidsOf(host).appendChild(sl);
+        }
+        else ul.appendChild(sl);
       });
       if (subs.length) li.appendChild(ul);
       list.appendChild(li);
