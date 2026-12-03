@@ -6,7 +6,7 @@ import ZoomPics from '../../components/ZoomPics.astro';
 import StepShow from '../../components/StepShow.astro';
 import SortTap from '../../components/SortTap.astro';
 import { course } from '../../data/it110.js';
-import { isDef, isPartsPic, levelsPic, analystPic, teamPic, sdlcCyclePic, canteenStep, conversionPic, phoenixPic, approachesPic, scrumStep, devopsPic } from '../../lib/it110-is-pics.js';
+import { isDef, isPartsPic, levelsPic, analystPic, teamPic, sdlcCyclePic, canteenStep, conversionPic, phoenixPic, approachesPic, scrumStep, devopsPic, versionControlPic } from '../../lib/it110-is-pics.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const L1 = base + '/it110/info-systems/';
 
@@ -23,7 +23,7 @@ const quizP1 = [
   { q: 'Why should users be part of the development team?', opts: ['They write most of the code.', 'They are in charge of the network.', 'They know the daily work that the system must support.'], a: 2, why: 'Users know the work best, so they explain what the system must do and test it before it is used.' },
 ];
 // Parts 2 to 4 (were Parts 5 to 7 before the split)
-const teamPeek = '<p>From Part 1: the team that builds the canteen pre-order system has a project manager, a systems analyst, software developers, a UX (user experience) designer, a QA (quality assurance) tester, and the users.</p>' + teamPic();
+const teamPeek = '<p>From Part 1: the team that builds the canteen pre-order system has a project manager, a systems analyst, software developers, a UX (user experience) designer, a database administrator (DBA), a QA (quality assurance) tester, network and security specialists, and the users.</p>' + teamPic();
 const outsourcePeek = '<p>From Part 1: when an organization hires an outside company to build or run a system for it, this is called <b>outsourcing</b>.</p>';
 const analystPeek = '<p>From Part 1: a <b>systems analyst</b> studies how an organization works and plans an information system that meets the needs of its users. The analyst is the link between the users and the developers.</p>' + analystPic();
 const sdlcPeek = '<p>From Part 2: the system development life cycle (SDLC) has six stages. They are preliminary investigation, system analysis, system design, system acquisition, system implementation, and system maintenance.</p>' + sdlcCyclePic();
@@ -33,27 +33,28 @@ const patchPeek = '<p>From <b>Malware, scams, and staying safe</b>, Part 1: many
 const aiPeek = '<p>From <b>Information systems</b>, Part 3: an AI chatbot can give an answer that sounds correct but is wrong. People should check important answers with an official source.</p>';
 // chat 77
 const canteenImplPeek = '<p>From the canteen project: the developers finish the code, the QA (quality assurance) tester tests every part, and the canteen staff learn how to use the tablet. Then one class uses the app for one week, before the whole university starts using it.</p>' + canteenStep(4);
+const canteenDesignPeek = '<p>From the canteen project: the UX (user experience) designer sketches the screens, and the database administrator plans the tables for the meals, the orders, and the students. This is <b>system design</b>. Its result is the <b>design specifications</b>, which describe the new system in detail.</p>' + canteenStep(2);
 const openPeek = '<p>From <b>Application software</b>, Part 2: <b>open source</b> software is software whose code anyone can read, change, and share, under its license. LibreOffice and Firefox are examples.</p>';
 const convPeek = '<p>From Part 2: the four conversion methods are direct, parallel, phased, and pilot conversion. In <b>phased conversion</b>, the new system replaces the old one part by part. In <b>pilot conversion</b>, one group uses the new system first, and the others follow later.</p>' + conversionPic();
 const reviewPeek = '<p>From the Sprint of the canteen app: at the <b>Sprint Review</b>, the students asked for a way to see when a meal is sold out, so the Product Owner added this to the Product Backlog.</p>' + scrumStep(3);
 
 // Part 2: the canteen project through the six stages (StepShow)
 const canteenSteps = [0, 1, 2, 3, 4, 5].map((i) => ({ pic: canteenStep(i), say: [
-  'The canteen manager asks the IT department for help, because the lunch lines are too long. The systems analyst meets the manager to understand the problem. Then the team checks whether a new system is possible, affordable, and useful. This is the <b class="term">preliminary investigation</b>. Its result is a short <b class="term">feasibility report</b>. The university president reads the report and approves the project.',
-  'The systems analyst studies how the canteen works now. She watches the lunch line, interviews the staff, and asks students to answer a short online survey. This is <b class="term">system analysis</b>. Its result is the <b class="term">requirements</b>, which are the list of things that the new system must do.',
-  'The team plans how the new system will work. The UX (user experience) designer sketches the screens, and the database administrator plans the tables for the meals, the orders, and the students. This is <b class="term">system design</b>. Its result is the <b class="term">design specifications</b>, which describe the new system in detail.',
-  'The team decides how to get the software and the hardware. It could buy a ready-made app, pay for an online service, or build its own app. The app must work with the student numbers of the university, so the team decides to build its own. It also buys a tablet for the canteen counter. This is <b class="term">system acquisition</b>.',
-  'The developers finish the code, and the QA (quality assurance) tester tests every part. The canteen staff learn how to use the tablet. Then one class uses the app for one week, so that problems are found before everyone uses it. After that, the whole university starts using it. This is <b class="term">system implementation</b>.',
-  'The app is now used every day. The IT staff fix the errors that users find, install security updates, and add new features, such as paying with an e-wallet. This is <b class="term">system maintenance</b>. When the app becomes too old or no longer meets the needs of its users, a new cycle starts with a new preliminary investigation.',
+  'The canteen manager asks the IT department for help, because the lunch lines are too long. The systems analyst meets the manager to understand the problem. Then the team checks whether a new system is possible, affordable, and useful. This is the preliminary investigation. Its result is a short <b class="term">feasibility report</b>. The university president reads the report and approves the project.',
+  'The systems analyst studies how the canteen works now. She watches the lunch line, interviews the staff, and asks students to answer a short online survey. This is system analysis. Its result is the <b class="term">requirements</b>, which are the list of things that the new system must do.',
+  'The team plans how the new system will work. The UX (user experience) designer sketches the screens, and the database administrator plans the tables for the meals, the orders, and the students. This is system design. Its result is the <b class="term">design specifications</b>, which describe the new system in detail.',
+  'The team decides how to get the software and the hardware. It could buy a ready-made app, pay for an online service, or build its own app. The app must work with the student numbers of the university, so the team decides to build its own. It also buys a tablet for the canteen counter. This is system acquisition.',
+  'The developers finish the code, and the QA (quality assurance) tester tests every part. The canteen staff learn how to use the tablet. Then one class uses the app for one week, so that problems are found before everyone uses it. After that, the whole university starts using it. This is system implementation.',
+  'The app is now used every day. The IT staff fix the errors that users find, install security updates, and add new features, such as paying with an e-wallet. This is system maintenance. When the app becomes too old or no longer meets the needs of its users, a new cycle starts with a new preliminary investigation.',
 ][i] }));
 
 // Part 3: one Sprint of the canteen app (StepShow)
 const scrumSteps = [0, 1, 2, 3, 4].map((i) => ({ pic: scrumStep(i), say: [
-  'The <b class="term">Product Owner</b> keeps the <b class="term">Product Backlog</b>. It is the list of everything that the canteen app may need, with the most important items at the top.',
-  'At <b class="term">Sprint Planning</b>, the whole team chooses the top items that it can finish in this <b class="term">Sprint</b>. For the first two-week Sprint, it chooses the menu screen and ordering.',
-  'Every day of the Sprint, the <b class="term">Developers</b> meet for 15 minutes. This meeting is called the <b class="term">Daily Scrum</b>. They check their progress and plan the work for the next day.',
-  'At the end of the Sprint, the team shows the working menu and ordering screens to the canteen staff and some students. This meeting is called the <b class="term">Sprint Review</b>. The working piece of the product is called an <b class="term">Increment</b>. The students ask for a way to see when a meal is sold out, so the <b class="term">Product Owner</b> adds this to the <b class="term">Product Backlog</b>.',
-  'Last, the team talks about how it worked and what it can do better. This meeting is called the <b class="term">Sprint Retrospective</b>. Then the next Sprint starts right away, with the next items from the <b class="term">Product Backlog</b>.',
+  'The Product Owner keeps the <b class="term">Product Backlog</b>. It is the list of everything that the canteen app may need, with the most important items at the top.',
+  'At <b class="term">Sprint Planning</b>, the whole team chooses the top items that it can finish in this Sprint. For the first two-week Sprint, it chooses the menu screen and ordering.',
+  'Every day of the Sprint, the Developers meet for 15 minutes. This meeting is called the <b class="term">Daily Scrum</b>. They check their progress and plan the work for the next day.',
+  'At the end of the Sprint, the team shows the working menu and ordering screens to the canteen staff and some students. This meeting is called the <b class="term">Sprint Review</b>. The working piece of the product is called an <b class="term">Increment</b>. The students ask for a way to see when a meal is sold out, so the Product Owner adds this to the Product Backlog.',
+  'Last, the team talks about how it worked and what it can do better. This meeting is called the <b class="term">Sprint Retrospective</b>. Then the next Sprint starts right away, with the next items from the Product Backlog.',
 ][i] }));
 
 const quizP2 = [
@@ -143,14 +144,14 @@ const final = [
   <section class="chapter wrap" id="people">
     <div class="chapter-head">
       <p class="chapter-num">Part 1 · People in system development</p>
-      <h2>Who develops information systems?</h2>
+      <h2>The people who develop information systems</h2>
     </div>
     <div class="flow">
       <p>In <a href={L1}>Information systems</a>, you learned what an <Peek label="information system (IS)" title="From Information systems" html={partsPeek} /> is, who uses it at each level, and the common types. This lesson is about how a team builds one.</p>
       <p>An information system is built by a team, not by one person. Most of the team members are <b class="term">computing professionals</b>, and many of these jobs are open to BSIT graduates. The <Peek label="users" title="From Information systems" html={levelsPeek} /> help too, because they know the work that the system must support.</p>
       <p>To make the roles concrete, this part follows one project. The university wants a <b>canteen pre-order system</b>, so that students can order lunch on their phones and pick it up at a set time.</p>
 
-      <h3 id="it-dept">Where do these professionals work?</h3>
+      <h3 id="it-dept">The IT department and outside companies</h3>
       <div class="def" id="itdept-def" data-toc="IT department"><p class="note-label">IT department</p><p>The <b class="term">information technology (IT) department</b> is the part of an organization that <span class="hl-mark">builds, runs, and protects its information systems</span>.</p><p>Some organizations call it the information systems (IS) department.</p></div>
       <p>The leader of the IT department is often called the <b class="term">chief information officer (CIO)</b>. The CIO is an <Peek label="executive manager" title="From Information systems" html={levelsPeek} /> who decides how technology will help the whole organization reach its goals. The CIO also supervises the IT staff and the outside companies that work for the department. Some companies also have a <b class="term">chief technology officer (CTO)</b>. The CIO usually focuses on the systems that the organization uses for its own work. The CTO usually focuses on new technology and on the technology in the products that the company sells. Who reports to whom is different from company to company.</p>
       <p>Not every system is built inside the organization. Some organizations hire an outside company to build or run a system for them. This is called <b class="term">outsourcing</b>.</p>
@@ -159,9 +160,9 @@ const final = [
         <p>Many Filipinos work in the <b>information technology and business process management (IT-BPM)</b> industry, which does outsourced work for companies in other countries. The industry includes software development as well as contact centers. In September 2026, the IT and Business Process Association of the Philippines (IBPAP) said that it expects the industry to have about 1.94 million workers this year.</p>
       </aside>
 
-      <h3 id="analyst">What does a systems analyst do?</h3>
+      <h3 id="analyst">The work of a systems analyst</h3>
       <div class="def has-pic" id="analyst-def" data-toc="Systems analyst"><p class="note-label">Systems analyst</p><p>A <b class="term">systems analyst</b> studies how an organization works and <span class="hl-mark">plans an information system that meets the needs of its users</span>.</p><p>The systems analyst is the link between the users and the developers who build the system.</p><Fragment set:html={isDef('analyst')} /></div>
-      <p>The users know their problem, but they often do not know how a computer system could solve it. The developers know how to build systems, but they do not know the daily work of the users. The <b class="term">systems analyst</b> understands both sides.</p>
+      <p>The users know their problem, but they often do not know how a computer system could solve it. The developers know how to build systems, but they do not know the daily work of the users. The systems analyst understands both sides.</p>
       <figure class="fig illus-fig illus big"><Fragment set:html={analystPic()} /><figcaption>In the canteen project, the systems analyst turns the problem of the users into a list of what the system must do.</figcaption></figure>
       <p>The main duties of a systems analyst are these:</p>
       <ul>
@@ -171,9 +172,9 @@ const final = [
         <li>Check that the finished system works as expected.</li>
         <li>Write user guides and train the users.</li>
       </ul>
-      <p>Most systems analysts also do some programming. In many companies today, a similar job is called <b class="term">business analyst</b>. A business analyst also studies what the users and the organization need, so the two job titles often overlap.</p>
+      <p>Some systems analysts also write programs. They are often called programmer analysts. In many companies today, a similar job is called <b class="term">business analyst</b>. A business analyst also studies what the users and the organization need, so the two job titles often overlap.</p>
 
-      <h3 id="team">Who else is on the development team?</h3>
+      <h3 id="team">Other members of the development team</h3>
       <p>Besides the systems analyst, a development team usually has several other professionals. The picture shows the team for the canteen pre-order system, and the table explains each role.</p>
       <figure class="fig illus-fig illus big"><Fragment set:html={teamPic()} /><figcaption>The team that builds the canteen pre-order system. The users are part of the team too.</figcaption></figure>
       <div class="scroll-x"><table class="tbl">
@@ -181,7 +182,7 @@ const final = [
         <thead><tr><th>Role</th><th>What they do</th><th>In the canteen project</th></tr></thead>
         <tbody>
           <tr><td><b class="term">IT project manager</b></td><td>Plans the schedule, the budget, and the work of each team member, and keeps the project on track.</td><td>Sets the deadline before the next semester and checks the progress every week.</td></tr>
-          <tr><td><b class="term">Systems analyst</b></td><td>Finds out what the users need and plans the system.</td><td>Interviews the canteen staff and some students.</td></tr>
+          <tr><td>Systems analyst</td><td>Finds out what the users need and plans the system.</td><td>Interviews the canteen staff and some students.</td></tr>
           <tr><td><b class="term">Software developer</b>, also called a programmer</td><td>Designs and writes the programs.</td><td>Writes the code of the ordering app and of the screen that the staff use.</td></tr>
           <tr><td><b class="term">User experience (UX) designer</b></td><td>Designs the screens so that the system is easy to use.</td><td>Sketches the menu, pickup, and payment screens and tries them with students.</td></tr>
           <tr><td><b class="term">Database administrator (DBA)</b></td><td>Designs the database, keeps the data safe, and makes backups.</td><td>Sets up the tables for the meals, the orders, and the students.</td></tr>
@@ -191,8 +192,17 @@ const final = [
         </tbody>
       </table></div>
       <p>In a small company, one person may do several of these jobs. For example, a developer may also test the program and set up the database.</p>
-      <p>When several developers work on the same program, they keep the code in a <b class="term">version control system</b>. A <b class="term">version control system</b> saves every change to the code, records who made it, and lets the team go back to an older version if a change breaks something. A common one is <b>Git</b>, which is free and <Peek label="open source" title="From Application software" html={openPeek} />. Many teams keep their code on websites such as GitHub or GitLab.</p>
-      <aside class="dyk" id="jobs" data-toc="Common IT jobs in 2026">
+      <h4 id="version-control">Version control</h4>
+      <p>When several developers work on the same program, they keep the code in a version control system. A <b class="term">version control system</b> is one of the main tools that a development team uses every day. It does three things:</p>
+      <ul>
+        <li>It saves every change to the code.</li>
+        <li>It records who made each change, and when.</li>
+        <li>It lets the team go back to an older version if a change breaks something.</li>
+      </ul>
+      <p>Each saved change is called a <b class="term">commit</b>. Every commit comes with a short note that says what was changed, such as "Add e-wallet payment".</p>
+      <p>A common version control system is <b>Git</b>, which is free and <Peek label="open source" title="From Application software" html={openPeek} />. Many teams keep their code on websites such as <b>GitHub</b> or <b>GitLab</b>. The picture shows how such a website looks for the canteen pre-order app.</p>
+      <figure class="fig illus-fig illus big fig-wide"><Fragment set:html={versionControlPic()} /><figcaption>A made-up code-hosting website, similar to GitHub or GitLab, with the commit history of the canteen pre-order app. The newest commit broke the payment, so the team can revert it. Reverting a commit undoes its changes, so the code goes back to how it was in the last working commit.</figcaption></figure>
+      <aside class="dyk" id="jobs">
         <p class="note-label">Did you know?</p>
         <p>Many of the roles in this part are jobs that BSIT graduates can apply for. A 2026 career guide from Bossjob, a job site in the Philippines, lists many common IT jobs, such as software developer, IT support specialist, systems administrator, network administrator, data analyst, cybersecurity analyst, IT project manager, business analyst, QA tester, cloud engineer, and DevOps engineer. Jobstreet also reported in 2026 that the demand for AI engineers and data analysts is rising.</p>
       </aside>
@@ -208,15 +218,15 @@ const final = [
   <section class="chapter wrap" id="sdlc">
     <div class="chapter-head">
       <p class="chapter-num">Part 2 · System development life cycle</p>
-      <h2>What is the system development life cycle (SDLC)?</h2>
+      <h2>The system development life cycle (SDLC)</h2>
     </div>
     <div class="flow">
       <p>In Part 1, you met the <Peek label="team" title="From Part 1" html={teamPeek} /> that builds the canteen pre-order system. The team cannot start writing code on the first day. First, it must understand the problem. Then it plans the system, and only then does it build the system. Most teams follow a series of stages to do this work in the right order.</p>
       <div class="def has-pic" id="sdlc-def" data-toc="System development life cycle (SDLC)"><p class="note-label">System development life cycle (SDLC)</p><p>The <b class="term">system development life cycle (SDLC)</b> is the <span class="hl-mark">series of stages that a team follows to plan, build, and maintain an information system</span>.</p><p>It is called a life cycle because the stages repeat. When a system becomes too old, a new cycle starts to replace it.</p><Fragment set:html={isDef('sdlc')} /></div>
-      <p class="bridge">The <b class="term">system development life cycle (SDLC)</b> is a process, not a type of system. It describes how the <Peek label="professionals" title="From Part 1" html={teamPeek} /> from Part 1 work together, from the first idea to the day the system is replaced.</p>
+      <p class="bridge">The system development life cycle (SDLC) is a process, not a type of system. It describes how the <Peek label="professionals" title="From Part 1" html={teamPeek} /> from Part 1 work together, from the first idea to the day the system is replaced.</p>
 
-      <h3 id="stages">What are the six stages of the SDLC?</h3>
-      <p>The course textbook divides the <b class="term">system development life cycle (SDLC)</b> into six stages:</p>
+      <h3 id="stages">The six stages of the SDLC</h3>
+      <p>The course textbook divides the system development life cycle (SDLC) into six stages:</p>
       <ol>
         <li><b class="term">Preliminary investigation</b>, where the team defines the problem and decides whether the project is worth doing.</li>
         <li><b class="term">System analysis</b>, where the team studies the current situation and lists what the new system must do.</li>
@@ -228,11 +238,14 @@ const final = [
       <figure class="fig illus-fig illus big"><Fragment set:html={sdlcCyclePic()} /><figcaption>The six stages of the system development life cycle (SDLC). After stage 6, a new cycle can start.</figcaption></figure>
       <p>Other books may use other names, or they may split the stages in a different way. For example, some books have a separate stage for testing. The order of the work is still the same.</p>
 
-      <h3 id="canteen-sdlc">How does the canteen project go through the six stages?</h3>
+      <h3 id="canteen-sdlc">The canteen project through the six stages</h3>
       <p>Follow the canteen pre-order project from the first meeting to the day the app is used by everyone. Each step is one stage of the SDLC.</p>
       <StepShow id="canteen-steps" steps={canteenSteps} cap="The canteen pre-order project through the six stages of the SDLC" hint="Tap Next to move to the next stage." />
 
-      <h3 id="feasibility">What does the team check in a feasibility study?</h3>
+      <h3 id="stage-tasks">Main tasks in the SDLC stages</h3>
+      <p class="bridge">This section explains the main tasks inside the stages of the system development life cycle (SDLC), in the order of the stages. The stage number in each heading shows which stage the task belongs to. Stage 5 has two headings, because testing and system conversion are both part of system implementation.</p>
+
+      <h4 id="feasibility">Stage 1: Feasibility study</h4>
       <div class="def" id="feas-def" data-toc="Feasibility study"><p class="note-label">Feasibility study</p><p>A <b class="term">feasibility study</b> checks whether a proposed system is <span class="hl-mark">possible and worth building</span>, before the organization spends a lot of money on it.</p><p>It is done in the preliminary investigation, and its result is the feasibility report.</p></div>
       <p>A feasibility study usually looks at five kinds of feasibility. Some books call them TELOS, from the first letters of technical, economic, legal, operational, and schedule. The table shows the question that each kind answers, and the answer in the canteen project.</p>
       <div class="scroll-x"><table class="tbl">
@@ -248,7 +261,7 @@ const final = [
       </table></div>
       <p>If the answers are good, management approves the project, and the team moves on to system analysis. If not, the project stops here, before much money is spent.</p>
 
-      <h3 id="requirements">How does the systems analyst find the requirements?</h3>
+      <h4 id="requirements">Stage 2: Finding the requirements</h4>
       <p>In system analysis, the <Peek label="systems analyst" title="From Part 1" html={analystPeek} /> collects facts about the current work. Four common ways are these:</p>
       <ul>
         <li><b>Interviews</b>, which are meetings with managers and users to ask about their work and their problems.</li>
@@ -256,10 +269,21 @@ const final = [
         <li><b>Observation</b>, which means watching how people do the work now, such as watching the lunch line at noon.</li>
         <li><b>Reading documents</b>, such as the forms, receipts, and reports that the current system uses.</li>
       </ul>
-      <p>From these facts, the analyst writes the <b class="term">requirements</b>. The analyst may also draw diagrams, such as a <b class="term">data flow diagram (DFD)</b>, which shows how data moves from one part of the system to another.</p>
+      <p>From these facts, the analyst writes the requirements. The analyst may also draw diagrams, such as a <b class="term">data flow diagram (DFD)</b>, which shows how data moves from one part of the system to another.</p>
 
-      <h3 id="acquire">Should the team build the system or buy it?</h3>
-      <p>In system acquisition, the team decides how to get the software. An organization has four main choices:</p>
+      <h4 id="design">Stage 3: Designing the system</h4>
+      <p>In system design, the team turns the requirements into a plan for the new system. The requirements say <b>what</b> the system must do. The design says <b>how</b> the system will do it. You can see this step in the <Peek label="design stage of the canteen project" title="From the canteen project" html={canteenDesignPeek} />.</p>
+      <p>A system design usually plans four things:</p>
+      <ul>
+        <li>The <b>screens and reports</b> that users will see. The UX (user experience) designer often draws simple sketches of the screens, called <b class="term">wireframes</b>. A wireframe shows where each button, box, and label will go, without the final colors and pictures.</li>
+        <li>The <b>database</b>, which is the set of tables that will store the data, such as tables for the meals, the orders, and the students.</li>
+        <li>The <b>hardware and network</b> that the system needs, such as a tablet at the canteen counter and a Wi-Fi connection.</li>
+        <li>The <b>security controls</b>, such as who can log in and what each type of user is allowed to see or change.</li>
+      </ul>
+      <p>The result of this stage is the design specifications, which describe the new system in enough detail that developers can build it, or that the team can compare it with ready-made products in the next stage.</p>
+
+      <h4 id="acquire">Stage 4: Building or buying the system</h4>
+      <p>In system acquisition, the team decides how to get the software and the hardware. For the software, an organization has four main choices:</p>
       <ul>
         <li>It can <b>build</b> the software with its own developers. This takes more time, but the software fits its needs exactly.</li>
         <li>It can <b>buy</b> ready-made software and change some settings to fit its needs.</li>
@@ -268,7 +292,7 @@ const final = [
       </ul>
       <p>To compare offers from different sellers, large organizations often send out a <b class="term">request for proposal (RFP)</b>. An RFP is a document that describes what the system must do and asks companies to offer a solution and a price.</p>
 
-      <h3 id="testing">How is a new system tested?</h3>
+      <h4 id="testing">Stage 5: Testing the new system</h4>
       <p>Testing is part of system implementation. Before people use the new system, the team usually tests it in three ways:</p>
       <ul>
         <li><b class="term">Unit testing</b> checks each small part of the program by itself, such as the part that computes the total price.</li>
@@ -277,7 +301,7 @@ const final = [
       </ul>
       <p>The team also trains the users and moves the old data into the new system, such as the list of meals and their prices.</p>
 
-      <h3 id="conversion">How does an organization switch to the new system?</h3>
+      <h4 id="conversion">Stage 5: System conversion</h4>
       <div class="def has-pic" id="conv-def" data-toc="System conversion"><p class="note-label">System conversion</p><p><b class="term">System conversion</b> is the way an organization <span class="hl-mark">switches from the old system to the new system</span>.</p><p>It happens at the end of system implementation.</p><Fragment set:html={isDef('conv')} /></div>
       <p>There are four common conversion methods. The picture shows each one on a time line, and the table compares them.</p>
       <figure class="fig illus-fig illus big"><Fragment set:html={conversionPic()} /><figcaption>The four conversion methods. Gray is the old system, and blue is the new system.</figcaption></figure>
@@ -291,7 +315,7 @@ const final = [
           <tr><td><b class="term">Pilot conversion</b></td><td>One group, such as one branch or one class, uses the new system first. The others follow later.</td><td>Problems are found by a small group.</td><td>For a while, two groups use two different systems.</td></tr>
         </tbody>
       </table></div>
-      <p>The canteen project used <b class="term">pilot conversion</b>. In the <Peek label="implementation stage" title="From the canteen project" html={canteenImplPeek} />, one class used the app for one week before the whole university did. The next case shows what can happen when a large organization skips these safety steps.</p>
+      <p>The canteen project used pilot conversion. In the <Peek label="implementation stage" title="From the canteen project" html={canteenImplPeek} />, one class used the app for one week before the whole university did. The next case shows what can happen when a large organization skips these safety steps.</p>
 
       <aside class="case" aria-label="Featured case: Canada's Phoenix pay system" data-toc="Phoenix pay system (featured case)">
         <p class="case-tag">Featured case</p>
@@ -312,8 +336,8 @@ const final = [
         <p>The lesson of Phoenix is that system implementation needs enough time. A pilot or a parallel run costs more at the start, but it can find the problems before they reach thousands of people.</p>
       </aside>
 
-      <h3 id="maintenance">What happens after the system is in use?</h3>
-      <p>After the system starts, it enters <b class="term">system maintenance</b>. This stage can last for many years, as long as the system is used. During maintenance, the IT staff do four kinds of work:</p>
+      <h4 id="maintenance">Stage 6: System maintenance</h4>
+      <p>After the system starts, it enters system maintenance. This stage can last for many years, as long as the system is used. During maintenance, the IT staff do four kinds of work:</p>
       <ul>
         <li>They fix the errors that users find.</li>
         <li>They change the system when something outside it changes, such as a new law, a new tax rate, or a new version of the phone's operating system.</li>
@@ -322,16 +346,16 @@ const final = [
       </ul>
       <p>A few months after the launch, the team also checks whether the system meets the goals from the preliminary investigation. For the canteen, the question is whether the lunch lines are now shorter. When a system costs too much to maintain, or can no longer meet the needs of its users, the organization starts a new preliminary investigation, and the cycle begins again. Canada's move from Phoenix to Dayforce is an example.</p>
 
-      <h3 id="security-stages">How do teams protect data and security in every stage?</h3>
+      <h3 id="security-stages">Security and privacy in every stage</h3>
       <p>A team plans for security and privacy from the first stage, not only after the system is built. This is how it happens in each stage, with the canteen project as the example:</p>
       <ul>
-        <li>In the <b class="term">preliminary investigation</b>, the team checks which laws apply, such as the <Peek label="Data Privacy Act of 2012" title="From Malware, scams, and staying safe" html={privacyPeek} />.</li>
-        <li>In <b class="term">system analysis</b> and <b class="term">system design</b>, the team lists only the personal data that the app really needs, such as the student number, and decides who may see it.</li>
-        <li>In <b class="term">system acquisition</b>, the team checks how a ready-made app or online service would protect personal data, before it chooses one. The canteen team builds its own app, so it plans this protection itself.</li>
-        <li>In <b class="term">system implementation</b>, the testers also check that no one can see the orders or payments of other students.</li>
-        <li>In <b class="term">system maintenance</b>, the IT staff install security <Peek label="updates" title="From Malware, scams, and staying safe" html={patchPeek} />.</li>
+        <li>In the preliminary investigation, the team checks which laws apply, such as the <Peek label="Data Privacy Act of 2012" title="From Malware, scams, and staying safe" html={privacyPeek} />.</li>
+        <li>In system analysis and system design, the team lists only the personal data that the app really needs, such as the student number, and decides who may see it.</li>
+        <li>In system acquisition, the team checks how a ready-made app or online service would protect personal data, before it chooses one. The canteen team builds its own app, so it plans this protection itself.</li>
+        <li>In system implementation, the testers also check that no one can see the orders or payments of other students.</li>
+        <li>In system maintenance, the IT staff install security <Peek label="updates" title="From Malware, scams, and staying safe" html={patchPeek} />.</li>
       </ul>
-      <p>In the Philippines, the National Privacy Commission (NPC) advises organizations to do a <b class="term">privacy impact assessment (PIA)</b> before they start using a new system that processes personal data. A <b class="term">privacy impact assessment (PIA)</b> is a study of the privacy risks of a system and of the ways to reduce them.</p>
+      <p>In the Philippines, the National Privacy Commission (NPC) advises organizations to do a privacy impact assessment (PIA) before they start using a new system that processes personal data. A <b class="term">privacy impact assessment (PIA)</b> is a study of the privacy risks of a system and of the ways to reduce them.</p>
 
       <div class="sub">
         <h3>Quick check for Part 2</h3>
@@ -344,7 +368,7 @@ const final = [
   <section class="chapter wrap" id="approaches">
     <div class="chapter-head">
       <p class="chapter-num">Part 3 · Approaches to system development</p>
-      <h2>What are the common approaches to system development?</h2>
+      <h2>Common approaches to system development</h2>
     </div>
     <div class="flow">
       <p>The <Peek label="six stages of the SDLC" title="From Part 2" html={sdlcPeek} /> describe <b>what</b> work must be done. An <b class="term">approach to system development</b> describes <b>how</b> a team moves through that work, such as in one long line or in many short rounds. Each approach in this part is a way of doing the SDLC, not a replacement for it.</p>
@@ -358,25 +382,25 @@ const final = [
         <li><b class="term">DevOps</b>.</li>
       </ul>
 
-      <h3 id="waterfall">What is the traditional (waterfall) approach?</h3>
+      <h3 id="waterfall">Traditional (waterfall) approach</h3>
       <div class="def has-pic" id="waterfall-def" data-toc="Traditional (waterfall) approach"><p class="note-label">Traditional (waterfall) approach</p><p>In the <b class="term">traditional approach</b>, the team <span class="hl-mark">finishes each stage of the SDLC completely before it starts the next stage</span>.</p><p>It is also called the <b class="term">waterfall approach</b>, because the work flows down from one stage to the next, like water down a series of steps.</p><Fragment set:html={isDef('waterfall')} /></div>
       <p>The traditional approach works well when the requirements are clear and will not change much, such as a payroll system that must follow fixed rules. Its weak point is that users see the working system only near the end. If the users want a change at that point, the change costs a lot of time and money.</p>
 
-      <h3 id="iterative">What is the iterative approach?</h3>
+      <h3 id="iterative">Iterative approach</h3>
       <div class="def" id="iter-def" data-toc="Iterative approach"><p class="note-label">Iterative approach</p><p>In the <b class="term">iterative approach</b>, the team <span class="hl-mark">builds the system in several rounds</span>, called <b class="term">iterations</b>. Each round goes through analysis, design, building, and testing, and adds more of the system.</p></div>
       <p>For the canteen app, the first round could build the menu and ordering. The second round could add pickup times, and the third round could add payment. After each round, users try the system and give comments, so mistakes are found early.</p>
 
-      <h3 id="prototyping">What is prototyping?</h3>
+      <h3 id="prototyping">Prototyping</h3>
       <div class="def has-pic" id="proto-def" data-toc="Prototyping"><p class="note-label">Prototyping</p><p>A <b class="term">prototype</b> is an <span class="hl-mark">early, simple model of a system</span> that users can see and try.</p><p>In <b class="term">prototyping</b>, the team builds a prototype quickly, shows it to the users, and improves it based on what they say.</p><Fragment set:html={isDef('proto')} /></div>
       <p>A prototype can be as simple as screens drawn on paper, or clickable screens made in a design tool such as Figma, with no real data behind them. In the canteen project, the UX designer showed paper screens to some students. They asked for a photo of each meal and bigger buttons for the pickup times.</p>
-      <p class="bridge"><b class="term">Prototyping</b> is often used inside system analysis and system design. Users often find it hard to describe what they want, but they can easily say what they like or dislike when they see a model.</p>
+      <p class="bridge">Prototyping is often used inside system analysis and system design. Users often find it hard to describe what they want, but they can easily say what they like or dislike when they see a model.</p>
 
-      <h3 id="end-user">What is end-user development?</h3>
+      <h3 id="end-user">End-user development</h3>
       <div class="def" id="eud-def" data-toc="End-user development"><p class="note-label">End-user development</p><p>In <b class="term">end-user development</b>, the <span class="hl-mark">users themselves build a small system</span> for their own work, instead of asking the IT department to build it.</p></div>
       <p>Today, many people use <b class="term">low-code and no-code tools</b>. These tools let people build apps with visual blocks that they drag and drop, with little or no code. For example, a teacher can make an attendance system with Google Forms and Google Sheets.</p>
       <p>End-user systems are quick and cheap. But they may not be tested well, and they may not protect personal data. If a small system stores important or personal data, the IT department should check it.</p>
 
-      <h3 id="agile">What is Agile development?</h3>
+      <h3 id="agile">Agile development</h3>
       <div class="def has-pic" id="agile-def" data-toc="Agile development"><p class="note-label">Agile development</p><p><b class="term">Agile development</b> is an approach in which a team <span class="hl-mark">builds a system in short rounds, delivers working software often, and changes the plan when the needs of the users change</span>.</p><p>It grew from the iterative approach.</p><Fragment set:html={isDef('agile')} /></div>
       <p>In 2001, a group of software developers wrote the <b>Manifesto for Agile Software Development</b>, which lists four values. Each value says that Agile teams care about one thing more than another:</p>
       <div class="scroll-x"><table class="tbl">
@@ -392,7 +416,7 @@ const final = [
       <p>The manifesto also says that the things in the second column still have value, but the things in the first column have more. The picture compares how the canteen app would reach the users in each approach.</p>
       <figure class="fig illus-fig illus big"><Fragment set:html={approachesPic()} /><figcaption>In the traditional approach, users get the whole app at the end. In Agile development, users get a working part after every short round.</figcaption></figure>
 
-      <h3 id="scrum">What is Scrum?</h3>
+      <h4 id="scrum">Scrum</h4>
       <div class="def" id="scrum-def" data-toc="Scrum"><p class="note-label">Scrum</p><p><b class="term">Scrum</b> is the <span class="hl-mark">most widely used framework for Agile development</span>. A <b class="term">framework</b> is a set of roles, meetings, and rules that a team follows.</p><p>In Scrum, a team works in <b class="term">Sprints</b>, which are fixed periods of one month or less. At the end of each Sprint, the team delivers a working piece of the product.</p></div>
       <p>A Scrum Team is small, usually 10 people or fewer. Scrum gives the team three roles, which the official Scrum Guide calls accountabilities:</p>
       <div class="scroll-x"><table class="tbl">
@@ -404,22 +428,23 @@ const final = [
           <tr><td><b class="term">Developers</b></td><td>Do the work of building the product in each Sprint.</td><td>The software developers, the UX (user experience) designer, and the QA (quality assurance) tester from <Peek label="Part 1" title="From Part 1" html={teamPeek} />.</td></tr>
         </tbody>
       </table></div>
-      <p>In Scrum, the word <b class="term">Developers</b> means everyone who builds the product, not only the people who write code. Tap Next to follow one Sprint of the canteen app.</p>
+      <p>In Scrum, the word Developers means everyone who builds the product, not only the people who write code. Tap Next to follow one Sprint of the canteen app.</p>
       <StepShow id="scrum-steps" steps={scrumSteps} cap="One two-week Sprint of the canteen app" hint="Tap Next to follow the Sprint." />
-      <p>Many teams write each item in the <b class="term">Product Backlog</b> as a <b class="term">user story</b>. A <b class="term">user story</b> is a short description of a feature, written from the point of view of the user. It often follows this form: "As a [type of user], I want [something], so that [a reason]." For example, the <Peek label="request from the Sprint Review" title="From the Sprint" html={reviewPeek} /> can be written as "As a student, I want to see when a meal is sold out, so that I do not order a meal that I cannot get."</p>
+      <p>Many teams write each item in the Product Backlog as a user story. A <b class="term">user story</b> is a short description of a feature, written from the point of view of the user. It often follows this form: "As a [type of user], I want [something], so that [a reason]." For example, the <Peek label="request from the Sprint Review" title="From the Sprint" html={reviewPeek} /> can be written as "As a student, I want to see when a meal is sold out, so that I do not order a meal that I cannot get."</p>
+      <h4 id="kanban">Kanban</h4>
       <p>Another common Agile method is <b class="term">Kanban</b>. In Kanban, the team shows its work as cards on a board, with columns such as To Do, In Progress, and Done. Each card is one piece of work, and the team moves the card to the next column as the work goes on. Many teams use Kanban boards together with Scrum.</p>
 
-      <h3 id="devops">What is DevOps?</h3>
+      <h3 id="devops">DevOps</h3>
       <div class="def has-pic" id="devops-def" data-toc="DevOps"><p class="note-label">DevOps</p><p><b class="term">DevOps</b> is an approach in which the people who build a system and the people who run it <span class="hl-mark">work together as one team, and use automated tools to release small updates quickly and often</span>.</p><p>The name comes from the words <b>development</b> and <b>operations</b>.</p><Fragment set:html={isDef('devops')} /></div>
       <p>In the older way of working, the developers finished the code and passed it to a separate operations team, which installed it and kept it running. In DevOps, the two groups share the work, and much of the testing and releasing is done automatically. This lets a team release smaller updates more often. A small update is less risky, and when something goes wrong, it is easier to find the change that caused the problem.</p>
       <figure class="fig illus-fig illus big"><Fragment set:html={devopsPic()} /><figcaption>The DevOps loop. The work of building and the work of running the system go on without end.</figcaption></figure>
-      <p class="bridge"><b class="term">DevOps</b> often works together with <b class="term">Agile development</b>. Agile describes how the team plans and builds the system in short rounds. DevOps describes how each finished piece is released to users and kept running.</p>
+      <p class="bridge">DevOps often works together with Agile development. Agile describes how the team plans and builds the system in short rounds. DevOps describes how each finished piece is released to users and kept running.</p>
 
-      <h3 id="ai-dev">How is AI changing system development?</h3>
+      <h3 id="ai-dev">AI in system development</h3>
       <p>Many developers now use AI tools that suggest code, write tests, and explain errors. More than 30,000 people answered the 2026 Stack Overflow Developer Survey. Of the people who use AI coding tools, 73% said that they use them every day.</p>
-      <p>Using AI every day does not mean trusting it. In the same 2026 survey, 48% of the developers said that they trust AI only when they can easily check its answers, and 93% said that an AI answer must show where its information came from before they can trust it. Like the <Peek label="AI chatbots" title="From Information systems" html={aiPeek} /> in the Information systems lesson, AI coding tools can give answers that look correct but are wrong. So teams still need systems analysts to understand the users, and developers and testers to check every line that an AI tool suggests.</p>
+      <p>Using AI every day does not mean trusting it. In the same 2026 survey, 48% of the developers said that they trust AI only when they can easily check its answers, and 79% said that it is important to know where an AI answer got its information when they decide whether to trust it. Like the <Peek label="AI chatbots" title="From Information systems" html={aiPeek} /> in the Information systems lesson, AI coding tools can give answers that look correct but are wrong. So teams still need systems analysts to understand the users, and developers and testers to check every line that an AI tool suggests.</p>
 
-      <h3 id="compare-approaches">How do the approaches compare?</h3>
+      <h3 id="compare-approaches">Comparison of the approaches</h3>
       <p>This table puts the approaches side by side:</p>
       <div class="scroll-x"><table class="tbl">
         <colgroup><col style="width: 22%" /><col style="width: 30%" /><col style="width: 26%" /><col style="width: 22%" /></colgroup>
@@ -427,10 +452,10 @@ const final = [
         <tbody>
           <tr><td><b class="term">Traditional (waterfall)</b></td><td>One stage after another, in one long line.</td><td>It fits when the requirements are clear and will not change.</td><td>Users see the system only near the end.</td></tr>
           <tr><td><b class="term">Iterative</b></td><td>Several rounds, and each round adds more.</td><td>It fits when the system is big and can be built in parts.</td><td>The project can grow with too many rounds.</td></tr>
-          <tr><td><b class="term">Prototyping</b></td><td>A quick model is shown to users and improved.</td><td>It fits when users are not sure what they want.</td><td>Users may think the model is the finished system.</td></tr>
-          <tr><td><b class="term">End-user development</b></td><td>Users build their own small system.</td><td>It fits when the system is small and serves one office.</td><td>It may not be tested well or keep data safe.</td></tr>
+          <tr><td>Prototyping</td><td>A quick model is shown to users and improved.</td><td>It fits when users are not sure what they want.</td><td>Users may think the model is the finished system.</td></tr>
+          <tr><td>End-user development</td><td>Users build their own small system.</td><td>It fits when the system is small and serves one office.</td><td>It may not be tested well or keep data safe.</td></tr>
           <tr><td><b class="term">Agile (Scrum)</b></td><td>Short Sprints, each ending with working software.</td><td>It fits when the needs of the users change often.</td><td>It needs users who can give feedback often.</td></tr>
-          <tr><td><b class="term">DevOps</b></td><td>One team builds and runs the system, with automated releases.</td><td>It fits when the system must be updated often.</td><td>It needs good automated tests and tools.</td></tr>
+          <tr><td>DevOps</td><td>One team builds and runs the system, with automated releases.</td><td>It fits when the system must be updated often.</td><td>It needs good automated tests and tools.</td></tr>
         </tbody>
       </table></div>
       <p>Many teams mix these approaches. For example, an Agile team may show prototypes in its early Sprints and use DevOps tools to release each finished piece.</p>
@@ -446,45 +471,45 @@ const final = [
   <section class="chapter wrap" id="review">
     <div class="chapter-head">
       <p class="chapter-num">Part 4 · Practice and review</p>
-      <h2>How can you practice what you learned in this lesson?</h2>
+      <h2>Practice activities for this lesson</h2>
     </div>
     <div class="flow">
       <p>Use this part to practice what you learned, then go back to any part that you missed. All of these are for self-study, not for grading.</p>
 
-      <h3 id="confuse">Which terms are easy to confuse?</h3>
+      <h3 id="confuse">Terms that are easy to confuse</h3>
       <p>These pairs are often mixed up. The right column explains the difference.</p>
       <div class="scroll-x"><table class="tbl">
         <colgroup><col style="width: 32%" /><col style="width: 68%" /></colgroup>
         <thead><tr><th>These two</th><th>How they are different</th></tr></thead>
         <tbody>
-          <tr><td><b class="term">Systems analyst</b> and <b class="term">software developer</b></td><td>The <b class="term">systems analyst</b> finds out what the system must do. The <b class="term">software developer</b> writes the programs that do it.</td></tr>
-          <tr><td><b class="term">System analysis</b> and <b class="term">system design</b></td><td><b class="term">System analysis</b> finds what the new system must do. <b class="term">System design</b> plans how it will do it.</td></tr>
-          <tr><td><b class="term">Parallel conversion</b> and <b class="term">pilot conversion</b></td><td>In <b class="term">parallel conversion</b>, everyone uses both systems for a while. In <b class="term">pilot conversion</b>, one group uses the new system first.</td></tr>
-          <tr><td><b class="term">Phased conversion</b> and <b class="term">pilot conversion</b></td><td><b class="term">Phased conversion</b> changes one part of the system at a time. <b class="term">Pilot conversion</b> changes the whole system for one group first.</td></tr>
-          <tr><td><b class="term">Agile development</b> and <b class="term">Scrum</b></td><td><b class="term">Agile development</b> is a set of values for building software in short rounds. <b class="term">Scrum</b> is one <b class="term">framework</b>, with roles and meetings, that puts those values into practice.</td></tr>
-          <tr><td><b class="term">Agile development</b> and <b class="term">DevOps</b></td><td><b class="term">Agile development</b> is about how the team plans and builds in short rounds. <b class="term">DevOps</b> is about how each finished piece is released and kept running.</td></tr>
+          <tr><td>Systems analyst and software developer</td><td>The systems analyst finds out what the system must do. The software developer writes the programs that do it.</td></tr>
+          <tr><td>System analysis and system design</td><td>System analysis finds what the new system must do. System design plans how it will do it.</td></tr>
+          <tr><td>Parallel conversion and pilot conversion</td><td>In parallel conversion, everyone uses both systems for a while. In pilot conversion, one group uses the new system first.</td></tr>
+          <tr><td>Phased conversion and pilot conversion</td><td>Phased conversion changes one part of the system at a time. Pilot conversion changes the whole system for one group first.</td></tr>
+          <tr><td>Agile development and Scrum</td><td>Agile development is a set of values for building software in short rounds. Scrum is one framework, with roles and meetings, that puts those values into practice.</td></tr>
+          <tr><td>Agile development and DevOps</td><td>Agile development is about how the team plans and builds in short rounds. DevOps is about how each finished piece is released and kept running.</td></tr>
         </tbody>
       </table></div>
 
       <div class="sub">
-        <h3 id="sort-order">In what order do the SDLC stages happen?</h3>
+        <h3 id="sort-order">Putting the SDLC stages in order</h3>
         <p>Each card describes one stage of a new library system, but the cards are mixed up. Tap the position of each stage, from 1st to 6th.</p>
         <SortTap id="sort-order-tap" cats={['1st', '2nd', '3rd', '4th', '5th', '6th']} items={orderSort} />
       </div>
 
       <div class="sub">
-        <h3 id="sort-stages">Which stage of the SDLC is it?</h3>
+        <h3 id="sort-stages">Matching situations to SDLC stages</h3>
         <p>Read each situation and tap the stage of the system development life cycle (SDLC). The buttons use short names for the six stages.</p>
         <SortTap id="sort-stages-tap" cats={['Investigation', 'Analysis', 'Design', 'Acquisition', 'Implementation', 'Maintenance']} items={stageSort} />
       </div>
 
       <div class="sub">
-        <h3 id="sort-conv">Which conversion method is it?</h3>
+        <h3 id="sort-conv">Matching situations to conversion methods</h3>
         <p>Read each situation and tap the conversion method. If you need to see the methods again, here is the <Peek label="time line of the four methods" title="From Part 2" html={pilotPeek} />.</p>
         <SortTap id="sort-conv-tap" cats={['Direct', 'Parallel', 'Phased', 'Pilot']} items={convSort} />
       </div>
 
-      <h3 id="scenarios">How would you analyze these system development scenarios?</h3>
+      <h3 id="scenarios">System development scenarios</h3>
       <div class="sticky has-story">
         <p class="note-label">Scenario 1</p>
         <p>The city of San Roque, a made-up city, builds an online system for renewing business permits. The developers test it with ten staff members, and it works well. The city closes all the permit counters and starts the online system on January 2, the busiest day of the renewal season. That morning, thousands of business owners log in at the same time. The system becomes very slow and then stops, and there are no counters to go back to.</p>
@@ -503,10 +528,10 @@ const final = [
       <div class="remember" data-toc="Key takeaways">
         <p class="note-label">Key takeaways</p>
         <ol>
-          <li>Information systems are built by teams. The <b class="term">systems analyst</b> links the users and the developers. Other roles are the <b class="term">IT project manager</b>, the <b class="term">software developer</b>, the <b class="term">user experience (UX) designer</b>, the <b class="term">database administrator (DBA)</b>, the <b class="term">quality assurance (QA) tester</b>, <b class="term">network and security specialists</b>, and the users.</li>
-          <li>The <b class="term">system development life cycle (SDLC)</b> has six stages. They are <b class="term">preliminary investigation</b>, <b class="term">system analysis</b>, <b class="term">system design</b>, <b class="term">system acquisition</b>, <b class="term">system implementation</b>, and <b class="term">system maintenance</b>.</li>
-          <li>The four methods of <b class="term">system conversion</b> are <b class="term">direct conversion</b>, <b class="term">parallel conversion</b>, <b class="term">phased conversion</b>, and <b class="term">pilot conversion</b>. Canada's Phoenix pay system shows the cost of cutting the testing, cancelling the pilot, and not following the advice to run the old and the new systems in parallel.</li>
-          <li>The common approaches are the <b class="term">traditional (waterfall) approach</b>, the <b class="term">iterative approach</b>, <b class="term">prototyping</b>, <b class="term">end-user development</b>, <b class="term">Agile development</b> such as <b class="term">Scrum</b> and <b class="term">Kanban</b>, and <b class="term">DevOps</b>. Each one is a way of doing the SDLC. Security and privacy are planned in every stage.</li>
+          <li>Information systems are built by teams. The systems analyst links the users and the developers. Other roles are the IT project manager, the software developer, the user experience (UX) designer, the database administrator (DBA), the quality assurance (QA) tester, network and security specialists, and the users.</li>
+          <li>The system development life cycle (SDLC) has six stages. They are preliminary investigation, system analysis, system design, system acquisition, system implementation, and system maintenance.</li>
+          <li>The four methods of system conversion are direct conversion, parallel conversion, phased conversion, and pilot conversion. Canada's Phoenix pay system shows the cost of cutting the testing, cancelling the pilot, and not following the advice to run the old and the new systems in parallel.</li>
+          <li>The common approaches are the traditional (waterfall) approach, the iterative approach, prototyping, end-user development, Agile development such as Scrum and Kanban, and DevOps. Each one is a way of doing the SDLC. Security and privacy are planned in every stage.</li>
         </ol>
       </div>
       <p><b>Next:</b> Databases and database management systems is coming soon. Missed something from Lesson 1? <a href={L1}>Go back to Lesson 1: information systems</a>. <a href={base + course.href}>Back to the IT 110 lessons</a>.</p>

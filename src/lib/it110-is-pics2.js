@@ -718,32 +718,102 @@ export function cadPic() {
   return wrap(600, 380, 'Two steps. 1, design it with CAD: an engineering student at a desk draws a metal bracket that is 60 millimeters long in a CAD program, on a dark grid. 2, make it with CAM: the same design file goes to a 3D printer, which prints the same bracket. A note says the machine follows the same design file, so the part comes out the same as the drawing.', b);
 }
 
-/** Two AI systems on phones: a recommendation system and a chatbot (600 x 430). */
+/** Two AI systems on phones: a recommendation system and a chatbot (600 x 430). Redrawn chat 82. */
 export function aiPic() {
   let b = R(0, 0, 600, 430, { r: 16, f: WASH });
-  b += phone(70, 14, 196, 360, (x, y, w) => {
-    let g = R(x, y, w, 28, { r: 6, f: ORANGE }) + T(x + 10, y + 19, 'ShopKo', { size: 13, w: 800, c: '#fff' }) + T(x + w - 10, y + 19, 'Cart (1)', { size: 10, w: 600, c: '#fff', a: 'end' });
-    g += T(x + 4, y + 50, 'You bought', { size: 11, w: 700, c: SOFT }) + R(x, y + 58, w, 50, { r: 8, f: '#fff', s: LINE, sw: 1 }) + riceSack(x + 8, y + 62, 0.68) + T(x + 50, y + 80, 'Rice, 5 kg', { size: 12, w: 800 }) + T(x + 50, y + 97, '₱320 · delivered', { size: 10, w: 500, c: MUTED });
-    g += R(x, y + 120, w, 24, { r: 6, f: ORANGEW }) + T(x + 8, y + 136, 'Recommended for you', { size: 11, w: 800, c: ORANGEI });
-    const items = [['Soy sauce', '₱38'], ['Eggs, 12 pcs', '₱96'], ['Cooking oil', '₱145']];
-    items.forEach(([n, p], k) => { const ix = x + k * (w / 3); g += R(ix + 2, y + 152, w / 3 - 4, 112, { r: 7, f: '#fff', s: LINE, sw: 1 }) + R(ix + 8, y + 158, w / 3 - 16, 50, { r: 5, f: ['#efe5d8', '#f6efe2', '#fbf1d3'][k] });
-      g += k === 0 ? R(ix + 24, y + 164, 14, 40, { r: 3, f: '#5a2e1c', s: INK, sw: 1 }) + R(ix + 27, y + 159, 8, 6, { r: 1, f: RED }) : k === 1 ? [0, 1, 2].map((j) => E(ix + 18 + j * 11, y + 186, 5, 7, '#fbf3e4', INK, 1)).join('') + R(ix + 10, y + 190, 40, 10, { r: 2, f: '#d8c3a5', s: INK, sw: 1 }) : R(ix + 25, y + 168, 14, 36, { r: 3, f: '#f2c14e', s: INK, sw: 1 }) + R(ix + 28, y + 162, 8, 6, { r: 1, f: GREEN });
-      g += T(ix + 8, y + 226, n, { size: 9, w: 700 }) + T(ix + 8, y + 244, p, { size: 10, w: 800, c: ORANGEI }) + R(ix + w / 3 - 26, y + 236, 18, 14, { r: 4, f: ORANGE }) + T(ix + w / 3 - 17, y + 246.5, '+', { size: 11, w: 800, c: '#fff', a: 'middle' }); });
-    g += T(x + w / 2, y + 290, 'Shoppers who bought rice', { size: 10, w: 600, c: MUTED, a: 'middle' }) + T(x + w / 2, y + 304, 'often bought these too.', { size: 10, w: 600, c: MUTED, a: 'middle' });
-    return g;
+  const PW = 214, PH = 372, PY = 10;
+  const screen = (id, px, body) => clip(id, px + 3.5, PY + 3.5, PW - 7, PH - 7, PW * 0.12, body);
+  /* ---------- LEFT: ShopKo, a recommendation system ---------- */
+  const lx = 50, sx = lx + 3.5, sw = PW - 7, pad = 12, y0 = PY;
+  let L1 = R(sx, y0 + 20, sw, 34, { f: ORANGE });
+  L1 += T(sx + pad + 2, y0 + 42, 'ShopKo', { size: 13.5, w: 800, c: '#fff' });
+  // cart icon with a count
+  const cx = sx + sw - 30, cy = y0 + 30;
+  L1 += P(`M${cx - 6} ${cy} L${cx - 2} ${cy} L${cx + 1} ${cy + 11} L${cx + 11} ${cy + 11} L${cx + 13} ${cy + 4} L${cx - 1} ${cy + 4}`, 'none', '#fff', 1.6) + C(cx + 2.5, cy + 14.5, 1.6, '#fff') + C(cx + 9.5, cy + 14.5, 1.6, '#fff');
+  L1 += C(cx + 15, cy - 1, 6, '#fff') + T(cx + 15, cy + 2.3, '1', { size: 8, w: 800, c: ORANGEI, a: 'middle' });
+  // what the shopper bought
+  L1 += T(sx + pad, y0 + 74, 'Your last order', { size: 10, w: 700, c: SOFT });
+  L1 += R(sx + pad, y0 + 82, sw - 2 * pad, 54, { r: 9, f: '#fff', s: LINE, sw: 1.1 });
+  L1 += riceSack(sx + pad + 10, y0 + 87, 0.72);
+  L1 += T(sx + pad + 54, y0 + 104, 'Rice, 5 kg', { size: 12, w: 800 }) + T(sx + pad + 54, y0 + 121, '₱320', { size: 10, w: 600, c: SOFT });
+  L1 += C(sx + pad + 93, y0 + 117.5, 5.5, '#e3f3e8') + P(`M${sx + pad + 90.5} ${y0 + 117.5} l2 2 l3.5 -4`, 'none', GREEN, 1.3) + T(sx + pad + 102, y0 + 121, 'Delivered', { size: 9.5, w: 600, c: GREEN });
+  // recommendations
+  L1 += T(sx + pad, y0 + 160, 'Recommended for you', { size: 11.5, w: 800, c: ORANGEI });
+  L1 += T(sx + pad, y0 + 174, 'Shoppers who bought rice often', { size: 9, w: 500, c: MUTED }) + T(sx + pad, y0 + 186, 'bought these too.', { size: 9, w: 500, c: MUTED });
+  const cw = (sw - 20 - 10) / 3, ctop = y0 + 194, ch = 120;
+  const items = [['Soy sauce', '1 liter', '₱58', '#f1e7da'], ['Eggs', '12 pieces', '₱96', '#f6efe2'], ['Cooking oil', '1 liter', '₱145', '#fbf2d6']];
+  items.forEach(([n, size, price, bg], k) => {
+    const ix = sx + 10 + k * (cw + 5), mid = ix + cw / 2;
+    L1 += R(ix, ctop, cw, ch, { r: 8, f: '#fff', s: LINE, sw: 1.1 }) + R(ix + 5, ctop + 5, cw - 10, 54, { r: 6, f: bg });
+    const by = ctop + 5;
+    if (k === 0) { // soy sauce bottle: neck, red cap, label
+      L1 += P(`M${mid - 3} ${by + 9} L${mid + 3} ${by + 9} L${mid + 3} ${by + 17} Q${mid + 9} ${by + 21} ${mid + 9} ${by + 28} L${mid + 9} ${by + 48} Q${mid + 9} ${by + 51} ${mid + 6} ${by + 51} L${mid - 6} ${by + 51} Q${mid - 9} ${by + 51} ${mid - 9} ${by + 48} L${mid - 9} ${by + 28} Q${mid - 9} ${by + 21} ${mid - 3} ${by + 17} Z`, '#4a2416', INK, 1.1);
+      L1 += R(mid - 4, by + 4, 8, 6, { r: 1.5, f: RED, s: INK, sw: 0.9 }) + R(mid - 8, by + 31, 16, 12, { r: 1.5, f: '#f7efe3', s: INK, sw: 0.7 }) + L(mid - 5, by + 35.5, mid + 5, by + 35.5, '#b0362b', 1.3) + L(mid - 4, by + 39.5, mid + 4, by + 39.5, '#8a7a66', 0.8);
+    } else if (k === 1) { // open egg tray, 2 rows of 3 eggs
+      L1 += P(`M${mid - 21} ${by + 30} L${mid + 21} ${by + 30} L${mid + 18} ${by + 46} L${mid - 18} ${by + 46} Z`, '#d9c4a3', INK, 1.1);
+      L1 += [0, 1, 2].map((j) => E(mid - 12 + j * 12, by + 25, 5.4, 6.8, '#fbf4e6', INK, 1)).join('');
+      L1 += [0, 1, 2].map((j) => E(mid - 12 + j * 12, by + 33, 5.6, 7, '#fff8ec', INK, 1)).join('');
+      L1 += P(`M${mid - 21} ${by + 30} L${mid + 21} ${by + 30}`, 'none', INK, 1.1) + [0, 1].map((j) => L(mid - 6 + j * 12, by + 34, mid - 6 + j * 12, by + 45, '#b79f7c', 0.8)).join('');
+    } else { // plastic oil bottle with a handle, green cap, label
+      L1 += P(`M${mid - 3} ${by + 10} L${mid + 4} ${by + 10} L${mid + 4} ${by + 15} Q${mid + 11} ${by + 18} ${mid + 11} ${by + 25} L${mid + 11} ${by + 48} Q${mid + 11} ${by + 51} ${mid + 8} ${by + 51} L${mid - 8} ${by + 51} Q${mid - 11} ${by + 51} ${mid - 11} ${by + 48} L${mid - 11} ${by + 25} Q${mid - 11} ${by + 18} ${mid - 3} ${by + 15} Z`, '#f2c14e', INK, 1.1);
+      L1 += P(`M${mid + 4} ${by + 17} Q${mid + 9} ${by + 19} ${mid + 7} ${by + 25}`, 'none', '#c9971f', 1);
+      L1 += R(mid - 4, by + 5, 9, 6, { r: 1.5, f: GREEN, s: INK, sw: 0.9 }) + R(mid - 9, by + 30, 18, 12, { r: 1.5, f: '#fffaf0', s: INK, sw: 0.7 }) + L(mid - 6, by + 34.5, mid + 6, by + 34.5, GREEN, 1.3) + L(mid - 5, by + 38.5, mid + 5, by + 38.5, '#8a7a66', 0.8);
+      L1 += P(`M${mid - 9} ${by + 46} L${mid + 9} ${by + 46}`, 'none', '#e0ad33', 1);
+    }
+    L1 += T(ix + 6, ctop + 75, n, { size: 9.2, w: 700 }) + T(ix + 6, ctop + 87, size, { size: 8.5, w: 500, c: MUTED });
+    L1 += T(ix + 6, ctop + 101, price, { size: 10, w: 800, c: INK });
+    L1 += R(ix + 5, ctop + 104, cw - 10, 12, { r: 6, f: ORANGEW, s: ORANGE, sw: 0.8 }) + T(mid, ctop + 113, '+ Add', { size: 8, w: 800, c: ORANGEI, a: 'middle' });
   });
-  b += phone(334, 14, 196, 360, (x, y, w) => {
-    let g = R(x, y, w, 28, { r: 6, f: '#2f4f7d' }) + T(x + 10, y + 19, 'Campus Helper', { size: 13, w: 800, c: '#fff' }) + badge(x + w - 34, y + 6, 'AI', '#4f88c8');
-    const bub = (yy, lines, me) => { const bw = 150, bx = me ? x + w - bw : x, bh = 12 + lines.length * 15; return R(bx, yy, bw, bh, { r: 10, f: me ? BLUE : '#fff', s: me ? 'none' : LINE, sw: 1 }) + lines.map((t, k) => T(bx + 10, yy + 18 + k * 15, t, { size: 10.5, w: me ? 700 : 500, c: me ? '#fff' : INK })).join(''); };
-    g += bub(y + 44, ['When is the last day', 'to drop a subject?'], true);
-    g += bub(y + 100, ['The last day to drop', 'a subject is October 10.', 'Do you want the', 'drop form?'], false);
-    g += R(x + w - 70, y + 188, 70, 26, { r: 13, f: '#fff', s: BLUE, sw: 1.3 }) + T(x + w - 35, y + 205, 'Yes, please', { size: 10, w: 700, c: BLUE, a: 'middle' });
-    g += T(x + 4, y + 240, 'AI answers can be wrong.', { size: 9.5, w: 600, c: ORANGEI }) + T(x + 4, y + 254, 'Check important dates.', { size: 9.5, w: 600, c: ORANGEI });
-    g += R(x, y + 296, w, 30, { r: 15, f: '#fff', s: LINE, sw: 1.2 }) + T(x + 12, y + 315, 'Type a question...', { size: 10.5, w: 500, c: MUTED }) + C(x + w - 15, y + 311, 10, BLUE) + P(`M${x + w - 19} ${y + 311} L${x + w - 11} ${y + 311} M${x + w - 15} ${y + 307} L${x + w - 11} ${y + 311} L${x + w - 15} ${y + 315}`, 'none', '#fff', 1.6);
-    return g;
+  // bottom tab bar
+  const ny = y0 + PH - 46;
+  L1 += L(sx, ny, sx + sw, ny, LINE, 1);
+  const tabs = ['Home', 'Orders', 'Account'];
+  tabs.forEach((t, k) => {
+    const tx = sx + sw * (k + 0.5) / 3, on = k === 0, c = on ? ORANGE : '#9aa3af';
+    if (k === 0) L1 += P(`M${tx - 6} ${ny + 15} L${tx} ${ny + 9} L${tx + 6} ${ny + 15} L${tx + 6} ${ny + 21} L${tx - 6} ${ny + 21} Z`, 'none', c, 1.4);
+    if (k === 1) L1 += R(tx - 5, ny + 8, 10, 13, { r: 1.5, f: 'none', s: c, sw: 1.3 }) + L(tx - 2.5, ny + 12, tx + 2.5, ny + 12, c, 1.1) + L(tx - 2.5, ny + 15.5, tx + 2.5, ny + 15.5, c, 1.1);
+    if (k === 2) L1 += C(tx, ny + 11.5, 3.2, 'none', c, 1.3) + P(`M${tx - 6} ${ny + 21} Q${tx} ${ny + 13} ${tx + 6} ${ny + 21}`, 'none', c, 1.3);
+    L1 += T(tx, ny + 31, t, { size: 7.5, w: on ? 700 : 500, c, a: 'middle' });
   });
-  b += T(168, 408, 'Recommendation system', { size: 14, w: 800, a: 'middle' }) + T(432, 408, 'AI chatbot', { size: 14, w: 800, a: 'middle' });
-  return wrap(600, 430, 'Two phones. Left, a recommendation system: in the ShopKo shopping app, a shopper bought a 5-kilogram bag of rice, and the app recommends soy sauce, eggs, and cooking oil, because shoppers who bought rice often bought these too. Right, an AI chatbot: in the Campus Helper app, a student asks when the last day to drop a subject is. The chatbot answers October 10 and offers the drop form. A note says AI answers can be wrong, so check important dates.', b);
+  b += phone(lx, PY, PW, PH) + screen('aiL', lx, L1);
+
+  /* ---------- RIGHT: Campus Helper, an AI chatbot ---------- */
+  const rx = 336, tx0 = rx + 3.5, tw = PW - 7, BLUEC = '#2f5d9e', BOTB = '#eef1f5';
+  let R1 = R(tx0, y0 + 20, tw, 40, { f: '#24416b' });
+  R1 += C(tx0 + 24, y0 + 40, 11, '#4f88c8') + P(`M${tx0 + 24} ${y0 + 33} L${tx0 + 26} ${y0 + 38} L${tx0 + 31} ${y0 + 40} L${tx0 + 26} ${y0 + 42} L${tx0 + 24} ${y0 + 47} L${tx0 + 22} ${y0 + 42} L${tx0 + 17} ${y0 + 40} L${tx0 + 22} ${y0 + 38} Z`, '#fff');
+  R1 += T(tx0 + 42, y0 + 38, 'Campus Helper', { size: 12.5, w: 800, c: '#fff' }) + T(tx0 + 42, y0 + 51, 'AI assistant', { size: 8.5, w: 500, c: '#b9cbe6' });
+  const lineH = 13.5, fs = 10;
+  const bubble = (yy, lines, me, extraH = 0, fixW = 0) => {
+    const bw = fixW || Math.max(...lines.map((t) => t.length)) * 5.55 + 22, bh = 12 + lines.length * lineH + extraH;
+    const bx = me ? tx0 + tw - pad - bw : tx0 + pad + 22;
+    let g = R(bx, yy, bw, bh, { r: 11, f: me ? BLUEC : BOTB });
+    g += me ? R(bx + bw - 11, yy + bh - 11, 11, 11, { r: 3, f: BLUEC }) : R(bx, yy + bh - 11, 11, 11, { r: 3, f: BOTB });
+    if (!me) g += C(tx0 + pad + 8, yy + bh - 8, 8, '#4f88c8') + P(`M${tx0 + pad + 8} ${yy + bh - 13} L${tx0 + pad + 9.4} ${yy + bh - 9.4} L${tx0 + pad + 13} ${yy + bh - 8} L${tx0 + pad + 9.4} ${yy + bh - 6.6} L${tx0 + pad + 8} ${yy + bh - 3} L${tx0 + pad + 6.6} ${yy + bh - 6.6} L${tx0 + pad + 3} ${yy + bh - 8} L${tx0 + pad + 6.6} ${yy + bh - 9.4} Z`, '#fff');
+    g += lines.map((t, k) => T(bx + 11, yy + 18.5 + k * lineH, t, { size: fs, w: me ? 600 : 500, c: me ? '#fff' : INK })).join('');
+    return { g, bx, bw, bh };
+  };
+  let yy = y0 + 70;
+  let m = bubble(yy, ['When is the last day', 'to drop a subject?'], true); R1 += m.g; yy += m.bh + 8;
+  m = bubble(yy, ['The last day to drop a', 'subject is October 10.', 'Do you want the form?'], false); R1 += m.g; yy += m.bh + 8;
+  m = bubble(yy, ['Yes, please.'], true); R1 += m.g; yy += m.bh + 8;
+  m = bubble(yy, ['Here is the drop form.'], false, 38, 148);
+  R1 += m.g;
+  const fx = m.bx + 8, fy = yy + 27, fw = m.bw - 16;
+  R1 += R(fx, fy, fw, 30, { r: 7, f: '#fff', s: LINE, sw: 1 });
+  R1 += P(`M${fx + 8} ${fy + 5} L${fx + 18} ${fy + 5} L${fx + 23} ${fy + 10} L${fx + 23} ${fy + 25} L${fx + 8} ${fy + 25} Z`, '#fff', '#c0392b', 1.1) + R(fx + 6, fy + 14, 15, 7, { r: 1.5, f: '#c0392b' }) + T(fx + 13.5, fy + 19.6, 'PDF', { size: 5, w: 800, c: '#fff', a: 'middle' });
+  R1 += T(fx + 30, fy + 13, 'Drop-form.pdf', { size: 9, w: 700 }) + T(fx + 30, fy + 24, '1 page · 120 KB', { size: 7.5, w: 500, c: MUTED });
+  yy += m.bh + 12;
+  // disclaimer + input
+  const iy = y0 + PH - 52;
+  const ix0 = tx0 + pad + 6, iyy = iy - 25;
+  R1 += C(ix0, iyy, 5, 'none', ORANGEI, 1.1) + L(ix0, iyy - 1, ix0, iyy + 2.5, ORANGEI, 1.2) + C(ix0, iyy - 2.8, 0.7, ORANGEI);
+  R1 += T(ix0 + 11, iyy + 3, 'AI answers can be wrong. Check', { size: 8.5, w: 600, c: ORANGEI }) + T(ix0 + 11, iyy + 14, 'important dates with the registrar.', { size: 8.5, w: 600, c: ORANGEI });
+  R1 += R(tx0 + pad, iy, tw - 2 * pad, 30, { r: 15, f: '#fff', s: LINE, sw: 1.2 }) + T(tx0 + pad + 13, iy + 19, 'Type a question...', { size: 10, w: 500, c: MUTED });
+  R1 += C(tx0 + tw - pad - 15, iy + 15, 10.5, BLUEC) + P(`M${tx0 + tw - pad - 19.5} ${iy + 15} L${tx0 + tw - pad - 10.5} ${iy + 15} M${tx0 + tw - pad - 14.5} ${iy + 10.5} L${tx0 + tw - pad - 10.5} ${iy + 15} L${tx0 + tw - pad - 14.5} ${iy + 19.5}`, 'none', '#fff', 1.6);
+  b += phone(rx, PY, PW, PH) + screen('aiR', rx, R1);
+
+  b += T(lx + PW / 2, 410, 'Recommendation system', { size: 14, w: 800, a: 'middle' }) + T(rx + PW / 2, 410, 'AI chatbot', { size: 14, w: 800, a: 'middle' });
+  return wrap(600, 430, 'Two phones. Left, a recommendation system: in the ShopKo shopping app, a shopper\'s last order was a 5-kilogram bag of rice, delivered. Under Recommended for you, the app shows soy sauce, eggs, and cooking oil with prices and Add buttons, because shoppers who bought rice often bought these too. Right, an AI chatbot: in the Campus Helper app, a student asks when the last day to drop a subject is. The chatbot answers October 10 and asks if the student wants the form. The student answers Yes, please, in the same blue color, and the chatbot sends the drop form as a PDF file. A note above the message box says AI answers can be wrong, so check important dates with the registrar.', b);
 }
 
 /* ================= PART 4 ================= */
@@ -981,12 +1051,13 @@ export function canteenStep(i) {
     b += L(86, 207, 132, 198, '#5a4632', 2.6);
     b += T(229, floor + 22, 'The app must use the student', { size: 11.5, w: 700, c: SOFT, a: 'middle' }) + T(229, floor + 37, 'numbers of the university.', { size: 11.5, w: 700, c: SOFT, a: 'middle' });
     b += docCard(RX, SY, RW, SH, 'Bought for the canteen');
-    b += tabletD(RX + 34, SY + 66, 160, 108, (x, y, w, h) => R(x, y, w, 16, { f: ORANGE }) + T(x + 6, y + 11.5, 'Canteen orders', { size: 9, w: 800, c: '#fff' }) + [0, 1, 2].map((k) => R(x + 5, y + 22 + k * 22, w - 10, 18, { r: 3, f: '#fff', s: LINE, sw: 1 }) + T(x + 10, y + 34 + k * 22, ['#1042 · Adobo rice', '#1043 · Pancit', '#1044 · Tapsilog'][k], { size: 8.5, w: 600 }) + badge(x + w - 56, y + 23.5 + k * 22, k === 0 ? 'Ready' : 'New', k === 0 ? GREEN : BLUE2)).join(''));
+    b += tabletD(RX + 34, SY + 66, 160, 108, (x, y, w, h) => R(x, y, w, 16, { f: ORANGE }) + T(x + 6, y + 11.5, 'Canteen orders', { size: 9, w: 800, c: '#fff' }) + [0, 1, 2].map((k) => R(x + 5, y + 22 + k * 22, w - 10, 18, { r: 3, f: '#fff', s: LINE, sw: 1 }) + T(x + 10, y + 34 + k * 22, ['#1042 · Adobo rice', '#1043 · Pancit', '#1044 · Tapsilog'][k], { size: 8.5, w: 600 }) + ((t, f, ry) => { const pw = t.length * 4.1 + 10; return R(x + w - 9 - pw, ry + 4, pw, 10, { r: 5, f }) + T(x + w - 9 - pw / 2, ry + 11.4, t, { size: 6.6, w: 700, c: '#fff', a: 'middle' }); })(k === 0 ? 'Ready' : 'New', k === 0 ? GREEN : BLUE2, y + 22 + k * 22)).join(''));
     b += T(RX + RW / 2, SY + 200, 'A tablet for the counter,', { size: 12.5, w: 700, c: SOFT, a: 'middle' }) + T(RX + RW / 2, SY + 218, 'where the staff see', { size: 12.5, w: 700, c: SOFT, a: 'middle' }) + T(RX + RW / 2, SY + 236, 'the orders', { size: 12.5, w: 700, c: SOFT, a: 'middle' });
   } else if (i === 4) {
-    const cols = [[22, 'Test'], [134, 'Train'], [246, 'One class first']];
-    cols.forEach(([x, t]) => { b += T(x + 54, SY + 24, t, { size: 13, w: 800, c: BLUE, a: 'middle' }); });
-    b += ARR(120, SY + 20, 134, SY + 20, SOFT, 1.8) + ARR(232, SY + 20, 246, SY + 20, SOFT, 1.8);
+    const cols = [[22, ['Test']], [134, ['Train']], [246, ['One class', 'first']]];
+    // one-line labels sit at the middle of the two-line label, so all three line up with the arrows
+    cols.forEach(([x, ls]) => { ls.forEach((t, k) => { b += T(x + 54, SY + (ls.length === 1 ? 24 : 16.5 + k * 15), t, { size: 13, w: 800, c: BLUE, a: 'middle' }); }); });
+    b += ARR(122, SY + 20, 140, SY + 20, SOFT, 1.8) + ARR(227.5, SY + 20, 245.5, SY + 20, SOFT, 1.8); // each arrow centered in the gap between labels
     // QA tester with a checklist on a laptop
     b += who(76, 130, 0.46, { shirt: '#3f8a5a', top: 'polo', hairStyle: 'bun', glasses: true }) + counter(26, 206, 104, floor - 206, { panels: 1, f: '#9fb0c4', top: '#dfe5ec' });
     b += laptop(50, 160, 52, (x, y, w) => [0, 1, 2].map((k) => checkMark(x + 6, y + 6 + k * 9, 3.2) + L(x + 12, y + 6 + k * 9, x + w - 6, y + 6 + k * 9, '#c9d2df', 2)).join(''));
@@ -1002,8 +1073,8 @@ export function canteenStep(i) {
   } else {
     // IT staff fix a reported error; the app gets a new feature
     b += who(70, 116, 0.58, { shirt: '#2b3446', top: 'polo', hairStyle: 'short', skin: '#d9a77f' }) + counter(24, 208, 214, floor - 208, { panels: 2, f: '#9fb0c4', top: '#dfe5ec' });
-    b += monitor(104, 112, 150, 82, (x, y, w) => R(x, y, w, 13, { f: '#2f4f7d' }) + T(x + 5, y + 9.5, 'Reported errors', { size: 8, w: 800, c: '#fff' }) + [['Wrong pickup time', true], ['App closes on login', true], ['Slow menu photos', false]].map(([t, ok], k) => T(x + 5, y + 28 + k * 16, t, { size: 8.5, w: 600 }) + badge(x + w - 48, y + 16 + k * 16, ok ? 'Fixed' : 'Open', ok ? GREEN : AMBER)).join(''));
-    b += phone(270, 92, 74, 142, (x, y, w) => R(x, y, w, 15, { r: 3, f: ORANGE }) + T(x + 4, y + 11, 'Canteen app', { size: 8, w: 800, c: '#fff' }) + R(x + 3, y + 22, w - 6, 40, { r: 5, f: GREENW, s: GREEN, sw: 1 }) + T(x + 8, y + 36, 'New', { size: 8, w: 800, c: GREENI }) + T(x + 8, y + 49, 'Pay with', { size: 8, w: 700 }) + T(x + 8, y + 58, 'an e-wallet', { size: 8, w: 700 }) + L(x + 4, y + 74, x + w - 6, y + 74, '#c9d2df', 2) + L(x + 4, y + 82, x + w - 16, y + 82, '#c9d2df', 2) + btn(x + 4, y + 94, w - 8, 14, 'Update', GREEN, '#fff', 7.5));
+    b += monitor(104, 112, 150, 82, (x, y, w) => R(x, y, w, 13, { f: '#2f4f7d' }) + T(x + 5, y + 9.5, 'Reported errors', { size: 8, w: 800, c: '#fff' }) + [['Wrong pickup time', true], ['App closes on login', true], ['Slow menu photos', false]].map(([t, ok], k) => T(x + 5, y + 28 + k * 16, t, { size: 8.5, w: 600 }) + ((t, f) => { const pw = t.length * 4.3 + 10; return R(x + w - 6 - pw, y + 19.5 + k * 16, pw, 11, { r: 5.5, f }) + T(x + w - 6 - pw / 2, y + 27.5 + k * 16, t, { size: 7, w: 700, c: f === AMBER ? '#4a3200' : '#fff', a: 'middle' }); })(ok ? 'Fixed' : 'Open', ok ? GREEN : AMBER)).join(''));
+    b += phone(270, 92, 74, 142, (x, y, w) => R(x, y, w, 15, { r: 3, f: ORANGE }) + T(x + 4, y + 11, 'Canteen app', { size: 8, w: 800, c: '#fff' }) + R(x + 3, y + 24, w - 6, 42, { r: 6, f: 'rgba(29,37,51,0.10)' }) + R(x + 2, y + 22, w - 4, 42, { r: 6, f: '#fff', s: '#d3d9e1', sw: 0.9 }) + R(x + 6, y + 27, 21, 9, { r: 4.5, f: GREEN }) + T(x + 16.5, y + 33.6, 'New', { size: 6.2, w: 800, c: '#fff', a: 'middle' }) + T(x + w - 6, y + 33.6, 'now', { size: 5.8, w: 600, c: MUTED, a: 'end' }) + T(x + 6, y + 48, 'Pay with', { size: 8, w: 700, c: INK }) + T(x + 6, y + 58, 'an e-wallet', { size: 8, w: 700, c: INK }) + L(x + 4, y + 77, x + w - 6, y + 77, '#c9d2df', 2) + L(x + 4, y + 85, x + w - 16, y + 85, '#c9d2df', 2) + btn(x + 4, y + 96, w - 8, 14, 'Update', GREEN, '#fff', 7.5));
     b += T(130, floor + 26, 'Errors that users find', { size: 11.5, w: 700, c: SOFT, a: 'middle' }) + T(130, floor + 40, 'are fixed.', { size: 11.5, w: 700, c: SOFT, a: 'middle' }) + T(307, floor + 26, 'Version 1.1 adds', { size: 11.5, w: 700, c: SOFT, a: 'middle' }) + T(307, floor + 40, 'e-wallet payment.', { size: 11.5, w: 700, c: SOFT, a: 'middle' });
     b += docCard(RX, SY, RW, SH, 'Updates');
     const ups = [['Version 1.0', 'August', true], ['Version 1.1', 'October', true], ['Security update', 'November', true], ['Version 1.2', 'next year', false]];
@@ -1114,74 +1185,120 @@ export function approachesPic() {
   return wrap(W, H, 'Two ways to build the canteen app. Traditional, or waterfall: analysis, design, build, and test happen one after another like steps, and users get the whole app at the end. Agile: six short Sprints along a time line. After each Sprint, users get a working app with one more part: menu, ordering, pickup, payment, photos, and e-wallet.', b);
 }
 
-/** One Scrum Sprint, step i highlighted (620 x 540). */
+/** One Scrum Sprint, step i highlighted (620 x 540). Redrawn chat 82: clockwise loop + new scenes. */
 export function scrumStep(i) {
-  const W = 620, H = 540, ACT = ORANGE, ACTW = '#fdf1e8', OFF = '#c9d2df', OFFT = MUTED;
+  const W = 620, H = 540, ACT = ORANGE, ACTW = '#fdf1e8', OFF = '#c9d2df', OFFT = MUTED, LINEC = '#9aa6b8';
   const on = (k) => (Array.isArray(k) ? k.includes(i) : k === i);
   const box = (x, y, w, h, k) => R(x, y, w, h, { r: 12, f: on(k) ? ACTW : '#fff', s: on(k) ? ACT : OFF, sw: on(k) ? 2.4 : 1.3 });
   const ttl = (x, y, t, k, size = 13.5) => T(x, y, t, { size, w: 800, c: on(k) ? ORANGEI : OFFT, a: 'middle' });
   const NEWI = 'Sold-out alert';
   let b = R(0, 0, W, H, { r: 16, f: WASH });
-  // product backlog
-  b += box(16, 18, 150, 254, 0) + ttl(91, 44, 'Product Backlog', 0, 13);
+  /* ---------- product backlog ---------- */
+  b += box(16, 18, 150, 254, 0) + ttl(91, 42, 'Product Backlog', 0, 13);
   const items = ['Menu screen', 'Ordering', 'Pickup time', 'Payment', 'E-wallet'];
   if (i >= 3) items.splice(2, 0, NEWI);
-  items.forEach((t, k) => { const y = 58 + k * 33, top = k < 2 && i >= 1, isNew = t === NEWI; b += R(28, y, 126, 26, { r: 5, f: top ? GREENW : isNew ? '#fff4d6' : '#f6f8fb', s: isNew ? ACT : top ? GREEN : '#d5dbe4', sw: isNew ? 1.8 : 1 }) + T(38, y + 17.5, (k + 1) + '. ' + t, { size: 11.5, w: 700, c: on(0) || isNew ? INK : SOFT }); });
-  // sprint planning
-  b += ARR(168, 140, 190, 140, OFFT, 2) + box(192, 106, 104, 68, 1) + ttl(244, 136, 'Sprint', 1) + ttl(244, 154, 'Planning', 1);
-  // the Sprint loop
-  const cx = 398, cy = 140, r = 70;
-  b += ARR(298, 140, 324, 140, OFFT, 2);
+  items.forEach((t, k) => {
+    const gap = 168 / items.length, y = 54 + k * gap, top = k < 2 && i >= 1, isNew = t === NEWI;
+    b += R(28, y, 126, 24, { r: 5, f: top ? GREENW : isNew ? '#fff4d6' : '#f6f8fb', s: isNew ? ACT : top ? GREEN : '#d5dbe4', sw: isNew ? 1.8 : 1 }) + T(37, y + 16.3, (k + 1) + '. ' + t, { size: 11, w: 700, c: on(0) || isNew || top ? INK : SOFT });
+  });
+  // priority note at the bottom of the box
+  const ny = 236;
+  b += ARR(34, ny + 24, 34, ny, on(0) ? ORANGEI : LINEC, 1.6) + T(44, ny + 9, 'Most important', { size: 9.5, w: 700, c: on(0) ? ORANGEI : OFFT }) + T(44, ny + 21, 'at the top', { size: 9.5, w: 700, c: on(0) ? ORANGEI : OFFT });
+  /* ---------- top row: planning -> sprint -> increment ---------- */
+  const RY = 112;
+  b += ARR(168, RY, 192, RY, LINEC, 2) + box(194, RY - 32, 104, 64, 1) + ttl(246, RY - 3, 'Sprint', 1) + ttl(246, RY + 15, 'Planning', 1);
+  const cx = 398, cy = RY, r = 56;
+  b += ARR(300, RY, 338, RY, LINEC, 2);
   b += C(cx, cy, r, on(2) ? ACTW : '#fff', on(2) ? ACT : OFF, on(2) ? 2.4 : 1.4);
-  const arc = []; for (let d = 130; d <= 410; d += 4) arc.push(ellP(cx, cy, r - 12, r - 12, d));
+  const arc = []; for (let d = 130; d <= 410; d += 4) arc.push(ellP(cx, cy, r - 11, r - 11, d));
   b += P(poly(arc), 'none', on(2) ? ACT : '#b7c0cd', 2.2) + ARR(...arc[arc.length - 2], ...arc[arc.length - 1], on(2) ? ACT : '#b7c0cd', 2.2);
-  b += T(cx, cy + 2, 'Sprint', { size: 15, w: 800, c: on(2) ? ORANGEI : SOFT, a: 'middle' }) + T(cx, cy + 20, '2 weeks', { size: 12, w: 700, c: on(2) ? ORANGEI : OFFT, a: 'middle' });
-  b += C(cx, cy - r, 22, on(2) ? ACT : '#e7ebf1', on(2) ? '#fff' : OFF, 2) + T(cx, cy - r - 2, 'Daily', { size: 10, w: 800, c: on(2) ? '#fff' : SOFT, a: 'middle' }) + T(cx, cy - r + 10, 'Scrum', { size: 10, w: 800, c: on(2) ? '#fff' : SOFT, a: 'middle' });
-  // increment
-  b += ARR(470, 140, 496, 140, OFFT, 2) + appPhone(506, 82, 60, 112, i >= 3 ? 2 : 0, GREEN) + T(536, 214, 'Increment', { size: 13, w: 800, c: on(3) ? ORANGEI : OFFT, a: 'middle' });
-  // review + retrospective
-  b += box(192, 232, 196, 40, 3) + ttl(290, 257, 'Sprint Review', 3);
-  b += box(402, 232, 202, 40, 4) + ttl(503, 257, 'Sprint Retrospective', 4);
-  b += L(cx - 38, cy + 60, 320, 230, '#b7c0cd', 1.6) + L(cx + 34, cy + 62, 470, 230, '#b7c0cd', 1.6);
-  // the real-life scene
+  b += T(cx, cy + 2, 'Sprint', { size: 15, w: 800, c: on(2) ? ORANGEI : SOFT, a: 'middle' }) + T(cx, cy + 19, '2 weeks', { size: 11.5, w: 700, c: on(2) ? ORANGEI : OFFT, a: 'middle' });
+  b += C(cx, cy - r, 21, on(2) ? ACT : '#e7ebf1', on(2) ? '#fff' : OFF, 2) + T(cx, cy - r - 2, 'Daily', { size: 9.5, w: 800, c: on(2) ? '#fff' : SOFT, a: 'middle' }) + T(cx, cy - r + 9.5, 'Scrum', { size: 9.5, w: 800, c: on(2) ? '#fff' : SOFT, a: 'middle' });
+  // increment: a phone with the working canteen screens (grey until it is shown at the review)
+  b += ARR(456, RY, 486, RY, LINEC, 2);
+  const px = 498, py = 54, pw = 60, ph = 108, built = i >= 3, fc = built ? ORANGE : '#c3cad5';
+  b += R(px, py, pw, ph, { r: 10, f: '#1d2533', s: INK, sw: 1.5 }) + R(px + 3, py + 3, pw - 6, ph - 6, { r: 8, f: '#fff' }) + R(px + pw / 2 - 8, py + 6, 16, 3.5, { r: 1.8, f: '#1d2533' });
+  b += R(px + 7, py + 14, pw - 14, 11, { r: 2.5, f: fc }) + T(px + 11, py + 22.4, 'Menu', { size: 6.5, w: 800, c: '#fff' });
+  [0, 1, 2].forEach((k) => { const yy = py + 31 + k * 17; b += R(px + 7, yy, pw - 14, 13, { r: 3, f: built ? '#fff' : '#f3f5f8', s: built ? '#d5dbe4' : '#e3e7ec', sw: 0.8 }) + C(px + 13, yy + 6.5, 3.4, built ? ['#e0a458', '#c9b27c', '#d98b4a'][k] : '#dde2e9') + R(px + 20, yy + 4.5, 18 - (k % 2) * 5, 4, { r: 2, f: built ? '#9aa6b8' : '#dde2e9' }); });
+  b += R(px + 7, py + 84, pw - 14, 11, { r: 5.5, f: built ? GREEN : '#dde2e9' }) + T(px + pw / 2, py + 92, 'Order', { size: 6.5, w: 800, c: '#fff', a: 'middle' });
+  b += T(px + pw / 2, py + ph + 17, 'Increment', { size: 12.5, w: 800, c: on(3) ? ORANGEI : OFFT, a: 'middle' });
+  /* ---------- bottom row (right to left): review -> retrospective -> next sprint ---------- */
+  const BY = 216, BH = 44, bm = BY + BH / 2;
+  b += ARR(528, py + ph + 24, 528, BY - 3, LINEC, 2);
+  b += box(436, BY, 168, BH, 3) + ttl(520, bm + 5, 'Sprint Review', 3);
+  b += ARR(434, bm, 408, bm, LINEC, 2);
+  b += box(238, BY, 168, BH, 4) + ttl(322, bm + 5, 'Sprint Retrospective', 4, 13);
+  b += ARR(235, bm, 170, bm, on(4) ? ORANGEI : LINEC, 2) + T(203, bm - 7, 'Next Sprint', { size: 9.5, w: 800, c: on(4) ? ORANGEI : OFFT, a: 'middle' });
+  /* ---------- the real-life scene ---------- */
   const SY = 286, SH = 196;
   b += scenePanel(16, SY, 588, SH, 40);
   const fl = SY + SH - 40, name = (x, t, c = SOFT) => T(x, fl + 26, t, { size: 12, w: 700, c, a: 'middle' });
-  const board = (x, y, w, h) => R(x, y, w, h, { r: 4, f: '#fff', s: INK, sw: 1.5 }) + R(x - 4, y + h, w + 8, 5, { r: 2, f: '#c3cad5', s: INK, sw: 1 });
+  const wallBoard = (x, y, w, h) => R(x + 2, y + 3, w, h, { r: 3, f: 'rgba(24,35,58,0.07)' }) + R(x, y, w, h, { r: 3, f: '#fff', s: '#aeb7c4', sw: 3.2 }) + R(x + 2.5, y + 2.5, w - 5, h - 5, { r: 1.5, f: 'none', s: '#e6eaf0', sw: 1 })
+    + R(x + 4, y + h + 1.5, w - 8, 5, { r: 1.5, f: '#d3d9e1', s: '#8a94a3', sw: 0.9 }) + R(x + w - 46, y + h - 1, 16, 3.6, { r: 1.5, f: '#2f5d9e' }) + R(x + w - 26, y + h - 1, 16, 3.6, { r: 1.5, f: '#b0362b' });
   const S = 0.44;
+  const DEV = [
+    { shirt: '#2b3446', top: 'tee', hairStyle: 'short', skin: '#d9a77f', pants: '#3a4456' },
+    { shirt: '#6e3f5a', top: 'tee', hairStyle: 'long', pants: '#2f3747' },
+    { shirt: '#3f8a5a', top: 'polo', hairStyle: 'bun', glasses: true, pants: '#3a4456' },
+    { shirt: '#b8473f', top: 'collar', hairStyle: 'side', pants: '#2f3747' },
+  ];
   if (i === 0) {
-    b += stander(92, fl - 112, S, { ...MANAGER, arms: 'side' }) + name(92, 'Product Owner', ORANGEI);
-    b += board(160, SY + 22, 236, 112) + ['1. Menu screen', '2. Ordering', '3. Pickup time', '4. Payment'].map((t, k) => stickyN(172 + (k % 2) * 112, SY + 34 + Math.floor(k / 2) * 46, 100, 34, t, k < 2 ? '#fbe7a1' : '#fdf3cf', 10.5)).join('');
-    b += T(500, SY + 72, 'The most important', { size: 12.5, w: 700, c: SOFT, a: 'middle' }) + T(500, SY + 90, 'items go on top.', { size: 12.5, w: 700, c: SOFT, a: 'middle' });
+    // the Product Owner and a wall board with the items in order, most important on top
+    b += stander(166, fl - 112, S, { ...MANAGER, arms: 'side' }) + name(166, 'Product Owner', ORANGEI);
+    b += wallBoard(206, SY + 16, 220, 122);
+    ['1. Menu screen', '2. Ordering', '3. Pickup time', '4. Payment'].forEach((t, k) => { b += stickyN(238, SY + 26 + k * 27, 170, 22, t, ['#f9dd85', '#fbe6a3', '#fcefc4', '#fdf6dd'][k], 10.5); });
+    b += ARR(222, SY + 128, 222, SY + 30, '#b0362b', 1.8);
+    b += T(450, SY + 42, 'Most important', { size: 12, w: 800, c: ORANGEI }) + T(450, SY + 124, 'Less important', { size: 12, w: 700, c: MUTED });
+    b += ARR(444, SY + 38, 432, SY + 38, ORANGEI, 1.4) + ARR(444, SY + 120, 432, SY + 120, MUTED, 1.4);
   } else if (i === 1) {
-    b += board(44, SY + 22, 170, 112) + stickyN(56, SY + 34, 110, 32, 'Menu screen', GREENW) + stickyN(56, SY + 78, 110, 32, 'Ordering', GREENW) + T(200, SY + 126, 'This Sprint, 2 weeks', { size: 11, w: 800, c: ORANGEI, a: 'end' });
-    [[270, MANAGER], [340, { ...STUDENTS[0], top: 'collar' }], [410, { shirt: '#2b3446', top: 'tee', hairStyle: 'short', skin: '#d9a77f', pants: '#3a4456' }], [480, { shirt: '#6e3f5a', top: 'tee', hairStyle: 'long', pants: '#2f3747' }], [550, { shirt: '#3f8a5a', top: 'polo', hairStyle: 'bun', glasses: true, pants: '#3a4456' }]].forEach(([x, o]) => { b += stander(x, fl - 112, S, { ...o, arms: 'side' }); });
-    b += name(410, 'The whole Scrum Team');
+    // a board with two columns: the backlog and this Sprint; the whole team
+    b += wallBoard(32, SY + 16, 270, 128);
+    b += T(44, SY + 36, 'Product Backlog', { size: 10.5, w: 800, c: SOFT }) + T(184, SY + 36, 'This Sprint', { size: 10.5, w: 800, c: ORANGEI }) + L(172, SY + 24, 172, SY + 136, '#d5dbe4', 1.4);
+    ['Pickup time', 'Payment', 'E-wallet'].forEach((t, k) => { b += stickyN(44, SY + 46 + k * 30, 116, 22, t, '#fdf3cf', 10); });
+    ['Menu screen', 'Ordering'].forEach((t, k) => { b += stickyN(184, SY + 46 + k * 30, 106, 22, t, GREENW, 10); });
+    b += T(237, SY + 126, '2 weeks', { size: 10, w: 700, c: ORANGEI, a: 'middle' });
+    [[350, MANAGER], ...DEV.map((o, k) => [406 + k * 52, o])].forEach(([x, o]) => { b += stander(x, fl - 112, 0.42, { ...o, arms: 'side' }); });
+    b += name(454, 'The whole Scrum Team');
   } else if (i === 2) {
-    [[150, { shirt: '#2b3446', top: 'tee', hairStyle: 'short', skin: '#d9a77f', pants: '#3a4456' }], [220, { shirt: '#6e3f5a', top: 'tee', hairStyle: 'long', pants: '#2f3747' }], [290, { shirt: '#3f8a5a', top: 'polo', hairStyle: 'bun', glasses: true, pants: '#3a4456' }], [360, { shirt: '#b8473f', top: 'collar', hairStyle: 'side', pants: '#2f3747' }]].forEach(([x, o]) => { b += stander(x, fl - 112, S, { ...o, arms: 'side' }); });
-    b += name(255, 'Developers') + wallClock(490, SY + 76, 34, 9, 3) + T(490, SY + 132, '15 minutes', { size: 12.5, w: 800, c: ORANGEI, a: 'middle' });
+    // the Developers stand at the task board for a short daily meeting
+    const BX0 = 162;
+    b += wallBoard(BX0, SY + 16, 220, 116);
+    ['To Do', 'In Progress', 'Done'].forEach((t, k) => { const cx2 = BX0 + 36 + k * 73; b += T(cx2, SY + 34, t, { size: 10, w: 800, c: SOFT, a: 'middle' }); if (k) b += L(BX0 + k * 73, SY + 24, BX0 + k * 73, SY + 124, '#e3e7ec', 1.2); });
+    [[0, 0], [0, 1], [1, 0], [2, 0], [2, 1], [2, 2]].forEach(([c, r2]) => { const nx = BX0 + 10 + c * 73, ny = SY + 44 + r2 * 26; b += stickyN(nx, ny, 53, 20, '', c === 2 ? GREENW : c === 1 ? '#fbe6a3' : '#fdf3cf') + L(nx + 6, ny + 8, nx + 40, ny + 8, '#b9a77e', 1.4) + L(nx + 6, ny + 13, nx + 30, ny + 13, '#cdbd97', 1.2); });
+    [[62, DEV[0]], [118, DEV[1]], [424, DEV[2]], [480, DEV[3]]].forEach(([x, o]) => { b += stander(x, fl - 112, S, { ...o, arms: 'side' }); });
+    b += name(272, 'Developers');
+    b += wallClock(560, SY + 44, 20, 9, 3) + T(560, SY + 82, '15 minutes', { size: 10.5, w: 800, c: ORANGEI, a: 'middle' });
   } else if (i === 3) {
-    b += stander(80, fl - 112, S, { shirt: '#2b3446', top: 'tee', hairStyle: 'short', skin: '#d9a77f', pants: '#3a4456', arms: 'hold' }) + stander(146, fl - 112, S, { shirt: '#6e3f5a', top: 'tee', hairStyle: 'long', pants: '#2f3747', arms: 'hold' });
-    b += tabletD(168, fl - 78, 64, 44, (x, y, w) => R(x, y, w, 6, { f: GREEN }) + L(x + 3, y + 12, x + w - 4, y + 12, '#9fd0b0', 2.4) + L(x + 3, y + 19, x + w - 12, y + 19, '#9fd0b0', 2.4));
-    b += name(113, 'Scrum Team');
-    [[352, MANAGER], [416, { ...STUDENTS[1] }], [480, { ...STUDENTS[0] }]].forEach(([x, o]) => { b += stander(x, fl - 112, S, { ...o, arms: 'side' }); });
-    b += speech(352, SY + 8, 246, ['Can we see when a meal is sold out?'], 466) + name(416, 'Canteen staff and students');
+    // the team shows the working app on a monitor; users react
+    b += stander(70, fl - 112, S, { ...DEV[0], arms: 'side' }) + stander(128, fl - 112, S, { ...DEV[1], arms: 'side' });
+    b += counter(170, fl - 52, 130, 52, { panels: 1, f: '#9fb0c4', top: '#dfe5ec' });
+    b += monitor(178, fl - 134, 114, 74, (x, y, w) => R(x, y, w, 12, { f: ORANGE }) + T(x + 5, y + 9, 'Canteen app', { size: 7, w: 800, c: '#fff' }) + [['Adobo rice', '₱60'], ['Pancit', '₱45'], ['Tapsilog', '₱65']].map(([n, p], k) => T(x + 6, y + 25 + k * 12, n, { size: 7.5, w: 600 }) + T(x + w - 6, y + 25 + k * 12, p, { size: 7.5, w: 700, c: SOFT, a: 'end' })).join(''));
+    b += name(110, 'Scrum Team');
+    [[382, MANAGER], [440, STUDENTS[1]], [498, STUDENTS[0]]].forEach(([x, o]) => { b += stander(x, fl - 112, S, { ...o, arms: 'side' }); });
+    b += speech(330, SY + 8, 268, ['Can we see when a meal is sold out?'], 498) + name(440, 'Canteen staff and students');
   } else {
-    [[180, { shirt: '#2b3446', top: 'tee', hairStyle: 'short', skin: '#d9a77f' }], [252, { shirt: '#6e3f5a', top: 'tee', hairStyle: 'long' }], [324, { shirt: '#3f8a5a', top: 'polo', hairStyle: 'bun', glasses: true }], [396, MANAGER]].forEach(([x, o]) => { b += who(x, SY + 50, 0.48, { ...o, arms: 'desk' }); });
-    b += counter(140, SY + 108, 300, fl - SY - 108, { panels: 3, f: '#9fb0c4', top: '#dfe5ec' });
-    b += speech(450, SY + 22, 146, ['What can we do', 'better next time?'], 452) + name(290, 'The whole Scrum Team');
+    // the team sits together; a board shows what went well and what to do better
+    b += wallBoard(34, SY + 18, 170, 112);
+    b += T(76, SY + 36, 'Went well', { size: 10, w: 800, c: GREENI, a: 'middle' }) + T(162, SY + 36, 'Do better', { size: 10, w: 800, c: ORANGEI, a: 'middle' }) + L(119, SY + 26, 119, SY + 124, '#e3e7ec', 1.2);
+    [0, 1, 2].forEach((k) => { b += stickyN(46, SY + 46 + k * 26, 62, 20, '', GREENW) + L(52, SY + 55 + k * 26, 96, SY + 55 + k * 26, '#8fbf9f', 1.4); });
+    [0, 1].forEach((k) => { b += stickyN(130, SY + 46 + k * 26, 62, 20, '', '#fbe6a3') + L(136, SY + 55 + k * 26, 180, SY + 55 + k * 26, '#cdb36f', 1.4); });
+    [[262, DEV[0]], [324, DEV[1]], [386, DEV[2]], [448, MANAGER]].forEach(([x, o]) => { b += who(x, SY + 50, 0.48, { ...o, arms: 'desk' }); });
+    b += counter(228, SY + 108, 256, fl - SY - 108, { panels: 3, f: '#9fb0c4', top: '#dfe5ec' });
+    b += speech(470, SY + 14, 128, ['What can we do', 'better next time?'], 470) + name(356, 'The whole Scrum Team');
   }
   const notes = ['The Product Owner keeps the ordered list of work.', 'The team picks the top items for this Sprint.', 'The Developers meet for 15 minutes every day.', 'Users see the working part and ask for a sold-out alert.', 'The team talks about how to work better.'];
   b += strip(16, 492, 588, notes[i], 'warn');
+  const loop = 'A Scrum diagram drawn as a clockwise loop: Product Backlog, then Sprint Planning, then the two-week Sprint with a Daily Scrum, then the Increment (a phone with the canteen app), then the Sprint Review, then the Sprint Retrospective, and an arrow labeled Next Sprint back to the Product Backlog. ';
   const alts = [
-    'A Scrum diagram with the Product Backlog highlighted. It lists menu screen, ordering, pickup time, payment, and e-wallet, with the most important items at the top. Below, the Product Owner, the canteen manager in an apron, stands next to a board with the most important items on top.',
-    'Sprint Planning is highlighted. The top two backlog items, menu screen and ordering, are picked for the two-week Sprint. Below, the whole Scrum Team stands next to a board with these two items.',
-    'The Sprint circle and the Daily Scrum are highlighted. Below, four developers stand together for a short meeting, next to a clock, because the meeting lasts 15 minutes.',
-    'The Sprint Review is highlighted, and a phone shows the working menu and ordering screens, the Increment. Below, the Scrum Team shows the app on a tablet to the canteen staff and students, and a student asks whether they can see when a meal is sold out. A new item, sold-out alert, is added to the Product Backlog.',
-    'The Sprint Retrospective is highlighted. Below, the whole Scrum Team sits at a table and asks what they can do better next time. Then the next Sprint starts.',
+    loop + 'The Product Backlog is highlighted. It lists menu screen, ordering, pickup time, payment, and e-wallet, with the most important items at the top. Below, the Product Owner, the canteen manager in an apron, stands next to a wall board with four notes in order, from most important at the top to less important at the bottom.',
+    loop + 'Sprint Planning is highlighted. The top two backlog items, menu screen and ordering, are picked for the two-week Sprint. Below, a wall board has two columns, Product Backlog and This Sprint; menu screen and ordering are in This Sprint. The whole Scrum Team of five stands beside it.',
+    loop + 'The Sprint circle and the Daily Scrum are highlighted. Below, four developers stand at a task board with the columns To Do, In Progress, and Done, next to a clock, because the meeting lasts 15 minutes.',
+    loop + 'The Sprint Review and the Increment are highlighted; the phone now shows the working menu and order button. A new item, sold-out alert, is in the Product Backlog. Below, two team members show the canteen app on a monitor to the canteen manager and two students, and a student asks whether they can see when a meal is sold out.',
+    loop + 'The Sprint Retrospective is highlighted, and the Next Sprint arrow leads back to the Product Backlog. Below, the whole Scrum Team sits at a table next to a board with the columns Went well and Do better, and someone asks what they can do better next time.',
   ];
   return wrap(W, H, alts[i], b);
 }
+
 
 /** The DevOps loop and one team (620 x 530). */
 export function devopsPic() {
@@ -1232,7 +1349,7 @@ const DEFD3 = {
   },
   waterfall: () => {
     let b = R(4, 8, 192, 138, { r: 10, f: '#eef3f9' });
-    ['Analysis', 'Design', 'Build', 'Test'].forEach((t, k) => { const x = 12 + k * 42, y = 18 + k * 28; b += R(x, y, 62, 22, { r: 5, f: k === 3 ? GREENW : BLUEW, s: k === 3 ? GREEN : BLUE2, sw: 1.3 }) + T(x + 31, y + 15, t, { size: 9.5, w: 700, c: k === 3 ? GREENI : BLUE, a: 'middle' }); if (k < 3) b += P(`M${x + 62} ${y + 11} Q${x + 72} ${y + 11} ${x + 72} ${y + 22}`, 'none', BLUE2, 1.8) + ARR(x + 72, y + 22, x + 72, y + 28, BLUE2, 1.8); });
+    ['Analysis', 'Design', 'Build', 'Test'].forEach((t, k) => { const x = 12 + k * 38, y = 18 + k * 28; b += R(x, y, 56, 22, { r: 5, f: k === 3 ? GREENW : BLUEW, s: k === 3 ? GREEN : BLUE2, sw: 1.3 }) + T(x + 28, y + 15, t, { size: 9.5, w: 700, c: k === 3 ? GREENI : BLUE, a: 'middle' }); if (k < 3) b += P(`M${x + 56} ${y + 11} Q${x + 66} ${y + 11} ${x + 66} ${y + 22}`, 'none', BLUE2, 1.8) + ARR(x + 66, y + 22, x + 66, y + 28, BLUE2, 1.8); });
     return [b, 'Four boxes like steps going down from left to right, analysis, design, build, and test, with arrows flowing down from each step to the next, like water.'];
   },
   proto: () => {
@@ -1260,3 +1377,125 @@ const DEFD3 = {
 };
 Object.assign(DEFD, DEFD3);
 export const DET_KINDS = Object.keys(DEFD);
+
+/* ================= LESSON 2, Part 1 (chat 81): version control, DARK MODE (her request: less amateur) ================= */
+/** A made-up code-hosting site in dark mode with the commit history of the canteen app (780 x ~650; shown full column width via figure class fig-wide). */
+export function versionControlPic() {
+  const X = 12, Y = 8, W = 756, H = 506;
+  const BG = '#16191f', BG2 = '#1c2027', BG3 = '#232830', BD = '#30363f', TX = '#e6e9ee', TM = '#9aa3af', TL = '#6e7783';
+  const BL = '#6cb0ff', AMB = '#f0b429', GR = '#3fb950', GRB = '#12301c', RD = '#f85149', RDB = '#3a1a1d';
+  const mono = (x, y, s, c = TX, size = 11, w = 500, a = 'start') => T(x, y, s, { size, w, c, a, mono: true });
+  const byline = (x, y, who, rest) => `<text x="${x}" y="${y}" font-family="${FONT}" font-size="10.5" xml:space="preserve"><tspan font-weight="700" fill="#c3cad3">${who}</tspan><tspan font-weight="500" fill="${TM}"> ${rest}</tspan></text>`;
+  const mark = (x, y, n) => C(x, y, 9.5, AMB, '#ffffff', 2) + T(x, y + 4, String(n), { size: 11, w: 800, c: '#1a1d22', a: 'middle' });
+  let g = shadow(X, Y, W, H, 12) + R(X, Y, W, H, { r: 12, f: BG, s: '#0b0d10', sw: 1.2 });
+  const body = (() => {
+    let b = '';
+    // title bar + address bar
+    b += R(X, Y, W, 40, { f: BG3 }) + L(X, Y + 40, X + W, Y + 40, '#0f1216', 1);
+    b += [0, 1, 2].map((k) => C(X + 20 + k * 14, Y + 20, 4.5, ['#ec6a5e', '#f4bf4f', '#61c554'][k])).join('');
+    b += R(X + 70, Y + 9, W - 86, 22, { r: 11, f: BG, s: BD, sw: 1 });
+    b += P(`M${X + 84} ${Y + 20} l0 -2.5 a3 3 0 0 1 6 0 l0 2.5`, 'none', TM, 1.2) + R(X + 82.5, Y + 19, 9, 6.5, { r: 1.5, f: TM });
+    b += T(X + 98, Y + 24.5, 'code.univ.edu.ph/it-dept/canteen-preorder', { size: 11, w: 500, c: TM });
+    // repository header
+    const hy = Y + 40;
+    b += R(X, hy, W, 78, { f: BG2 }) + L(X, hy + 78, X + W, hy + 78, BD, 1);
+    b += R(X + 18, hy + 13, 13, 16, { r: 2, f: 'none', s: TM, sw: 1.3 }) + L(X + 21, hy + 13, X + 21, hy + 29, TM, 1.3);
+    b += T(X + 40, hy + 26, 'it-dept', { size: 13, w: 500, c: BL }) + T(X + 88, hy + 26, '/', { size: 13, w: 500, c: TL }) + T(X + 99, hy + 26, 'canteen-preorder', { size: 13, w: 800, c: BL });
+    b += R(X + 224, hy + 13, 52, 18, { r: 9, f: 'none', s: BD, sw: 1 }) + T(X + 250, hy + 25.5, 'Private', { size: 9.5, w: 600, c: TM, a: 'middle' });
+    const tabs = [['Code', 0, null], ['Issues', 1, '3'], ['Pull requests', 2, '1'], ['Commits', 3, null]];
+    let tx = X + 18;
+    tabs.forEach(([t, k, n]) => {
+      const on = k === 3, cw = t.length * 6.25, tw = cw + (n ? 24 : 0);
+      b += T(tx, hy + 60, t, { size: 11.5, w: on ? 700 : 500, c: on ? TX : TM });
+      if (n) b += R(tx + cw + 6, hy + 49, 17, 15, { r: 7.5, f: BG3 }) + T(tx + cw + 14.5, hy + 60, n, { size: 9.5, w: 700, c: TM, a: 'middle' });
+      if (on) b += R(tx - 6, hy + 74, tw + 12, 3, { r: 1.5, f: '#f0883e' });
+      tx += tw + 28;
+    });
+    // toolbar
+    const ty = hy + 78;
+    b += R(X + 18, ty + 9, 86, 22, { r: 6, f: BG3, s: BD, sw: 1 });
+    b += C(X + 30, ty + 15, 2.2, 'none', TM, 1.2) + C(X + 30, ty + 25, 2.2, 'none', TM, 1.2) + C(X + 38, ty + 17, 2.2, 'none', TM, 1.2) + L(X + 30, ty + 17.2, X + 30, ty + 22.8, TM, 1.2) + P(`M${X + 38} ${ty + 19.2} Q${X + 38} ${ty + 23} ${X + 31.6} ${ty + 24}`, 'none', TM, 1.2);
+    b += T(X + 46, ty + 24, 'main', { size: 11, w: 700, c: TX }) + P(`M${X + 88} ${ty + 18} l3.5 3.5 l3.5 -3.5`, 'none', TM, 1.3);
+    b += T(X + W - 18, ty + 24, '128 commits', { size: 11, w: 600, c: TM, a: 'end' });
+    b += L(X, ty + 40, X + W, ty + 40, BD, 1);
+    // LEFT: commit list, grouped by date
+    const top = ty + 40, LW = 372;
+    b += L(X + LW, top, X + LW, Y + H, BD, 1);
+    const people = { 'joy-reyes': '#c7743c', 'mia-santos': '#7b68c8', 'ben-cruz': '#3d8a5a' };
+    const groups = [
+      ['Commits on Dec 2, 2026', [['Add e-wallet payment', 'joy-reyes', '10:42 AM', 'a3f9c21', false, true]]],
+      ['Commits on Dec 1, 2026', [['Show sold-out meals', 'mia-santos', '4:15 PM', '7b2e0d4', true], ['Fix pickup time on receipt', 'ben-cruz', '9:30 AM', '1c88a5f', true]]],
+      ['Commits on Nov 28, 2026', [['Add the order screen', 'mia-santos', '2:05 PM', '9e41b37', true]]],
+    ];
+    let yy = top;
+    groups.forEach(([hd, rows]) => {
+      b += C(X + 22, yy + 17, 3.5, 'none', TL, 1.4) + T(X + 32, yy + 21, hd, { size: 10.5, w: 600, c: TM });
+      yy += 32;
+      rows.forEach(([msg, who, at, id, ok, sel]) => {
+        if (sel) b += R(X + 1, yy, LW - 1, 60, { f: '#1d2a3a' }) + R(X + 1, yy, 3, 60, { f: '#4493f8' });
+        b += T(X + 20, yy + 25, msg, { size: 12.5, w: 700, c: TX });
+        b += C(X + 27, yy + 43, 7, people[who]) + T(X + 27, yy + 46.2, who[0].toUpperCase(), { size: 8.5, w: 800, c: '#fff', a: 'middle' });
+        b += byline(X + 40, yy + 47, who, 'committed ' + at);
+        b += R(X + LW - 80, yy + 12, 60, 19, { r: 5, f: BG3, s: BD, sw: 1 }) + mono(X + LW - 50, yy + 25.5, id, TM, 10, 500, 'middle');
+        b += ok ? P(`M${X + LW - 41} ${yy + 43} l3.5 3.5 l7 -7`, 'none', GR, 2) : (L(X + LW - 40, yy + 39, X + LW - 33, yy + 46, RD, 2) + L(X + LW - 33, yy + 39, X + LW - 40, yy + 46, RD, 2));
+        yy += 60;
+        b += L(X + 1, yy, X + LW - 1, yy, '#262b33', 1);
+      });
+    });
+    // RIGHT: the selected commit
+    const rx = X + LW + 24, rw = W - LW - 48;
+    let ry = top + 28;
+    b += T(rx, ry, 'Add e-wallet payment', { size: 14, w: 800, c: TX });
+    b += C(rx + 7, ry + 17, 7, people['joy-reyes']) + T(rx + 7, ry + 20.2, 'J', { size: 8.5, w: 800, c: '#fff', a: 'middle' }) + byline(rx + 20, ry + 21, 'joy-reyes', 'committed today at 10:42 AM');
+    b += T(rx, ry + 42, '1 file changed', { size: 10.5, w: 600, c: TM }) + T(rx + 86, ry + 42, '+1', { size: 10.5, w: 800, c: GR }) + T(rx + 104, ry + 42, '−1', { size: 10.5, w: 800, c: RD });
+    // diff box
+    const dy = ry + 60, dh = 150;
+    b += R(rx, dy, rw, dh, { r: 7, f: BG, s: BD, sw: 1 });
+    b += clip('vcd', rx, dy, rw, dh, 7,
+      R(rx, dy, rw, 28, { f: BG2 }) + L(rx, dy + 28, rx + rw, dy + 28, BD, 1) +
+      mono(rx + 12, dy + 18.5, 'order-page.js', TX, 11, 600) + T(rx + rw - 30, dy + 18.5, '+1', { size: 10, w: 800, c: GR, a: 'end' }) + T(rx + rw - 12, dy + 18.5, '−1', { size: 10, w: 800, c: RD, a: 'end' }) +
+      R(rx, dy + 28, rw, 22, { f: '#172235' }) + mono(rx + 12, dy + 43, '@@ -12,4 +12,4 @@', '#79a6d6', 10) +
+      [
+        ['12', '12', ' ', [['total', TX], [' = ', '#ff7b72'], ['price', TX], [' * ', '#ff7b72'], ['quantity', TX]], null],
+        ['13', '', '−', [['pay', '#d2a8ff'], ['(total, ', TX], ['"cash"', '#a5d6ff'], [')', TX]], 'del'],
+        ['', '13', '+', [['pay', '#d2a8ff'], ['(total, wallet)', TX]], 'add'],
+        ['14', '14', ' ', [['showReceipt', '#d2a8ff'], ['(total)', TX]], null],
+      ].map(([o, n, sg, toks, kind], k) => {
+        const ly = dy + 50 + k * 25;
+        let s = kind ? R(rx, ly, rw, 25, { f: kind === 'del' ? RDB : GRB }) : '';
+        s += mono(rx + 22, ly + 17, o, TL, 10.5, 500, 'end') + mono(rx + 48, ly + 17, n, TL, 10.5, 500, 'end');
+        s += mono(rx + 60, ly + 17, sg, kind === 'del' ? RD : kind === 'add' ? GR : TL, 11, 700);
+        let cx = rx + 76;
+        toks.forEach(([t, c]) => { s += `<text x="${cx}" y="${ly + 17}" font-family="IBM Plex Mono, Menlo, monospace" font-size="11" font-weight="500" fill="${c}" xml:space="preserve">${esc(t)}</text>`; cx += t.length * 6.6; });
+        return s;
+      }).join(''));
+    // failed check + revert
+    const cy = dy + dh + 18;
+    b += R(rx, cy, rw, 82, { r: 7, f: RDB, s: '#6e2a2c', sw: 1 });
+    b += C(rx + 16, cy + 17, 6.5, 'none', RD, 1.6) + L(rx + 13.5, cy + 14.5, rx + 18.5, cy + 19.5, RD, 1.5) + L(rx + 18.5, cy + 14.5, rx + 13.5, cy + 19.5, RD, 1.5);
+    b += T(rx + 30, cy + 21, '1 check failed', { size: 11, w: 700, c: '#ffa198' });
+    b += T(rx + 30, cy + 37, 'Tests failed. Orders cannot be paid.', { size: 10.5, w: 500, c: '#d5d9de' });
+    b += R(rx + 30, cy + 50, 146, 24, { r: 6, f: BG3, s: '#4a525d', sw: 1 });
+    b += P(`M${rx + 47} ${cy + 58} l-4 3.5 l4 3.5 M${rx + 43} ${cy + 61.5} l7 0 q4 0 4 4 l0 1`, 'none', TX, 1.4);
+    b += T(rx + 60, cy + 66, 'Revert this commit', { size: 11, w: 700, c: TX });
+    return b;
+  })();
+  g += clip('vcwin', X, Y, W, H, 12, body) + R(X, Y, W, H, { r: 12, f: 'none', s: '#0b0d10', sw: 1.2 });
+  // markers at the edges (they do not cover the screen)
+  const top = Y + 158;
+  g += mark(X, top + 32 + 30, 1);                  // the selected commit row
+  g += mark(X + 226, top + 32 + 43, 2);           // who + when
+  g += mark(X + W - 24, top + 28 + 60 + 87, 3);    // the diff
+  g += mark(X + 372 + 24, top + 28 + 60 + 150 + 18 + 62, 4); // revert
+  // legend
+  const ly = Y + H + 32;
+  const leg = [
+    'Each row is a commit, which is one saved change to the code with a short note.',
+    'The system records who made each change, and when.',
+    'Red lines show the code that was removed. Green lines show the new code.',
+    'The newest commit broke the app, so the team can revert (undo) it.',
+  ];
+  leg.forEach((t, k) => { const y2 = ly + k * 30; g += mark(X + 12, y2 - 4, k + 1) + T(X + 30, y2, t, { size: 13, w: 500, c: INK }); });
+  const ALT = 'A made-up code-hosting website in dark mode, showing the commit history of the canteen pre-order app on the main branch. Commits are grouped by date: Add e-wallet payment by joy-reyes on Dec 2 (its check failed); Show sold-out meals by mia-santos and Fix pickup time on receipt by ben-cruz on Dec 1; Add the order screen by mia-santos on Nov 28. The selected commit shows one changed file, order-page.js, with the line pay(total, "cash") removed in red and pay(total, wallet) added in green. A red box says 1 check failed because orders cannot be paid, with a Revert this commit button.';
+  return wrap(780, ly + 3 * 30 + 16, ALT, g);
+}

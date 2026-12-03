@@ -89,7 +89,7 @@ export function isDef(kind) {
 
 /* ================= PART 1 + PART 2 + Part 3 screens: detailed pictures (chat 79) live in it110-is-pics2.js ================= */
 import { isDefDet, isDefDet2, DET_KINDS } from './it110-is-pics2.js';
-export { dataInfoPic, enrollStoryPic, isPartsPic, levelsPic, saleStep, dssPic, officeMock, tpsMock, misMock, eisMock, erpMock, typesLevelsPic, erpStoryPic, cadPic, aiPic, analystPic, teamPic, sdlcCyclePic, canteenStep, conversionPic, phoenixPic, approachesPic, scrumStep, devopsPic } from './it110-is-pics2.js';
+export { dataInfoPic, enrollStoryPic, isPartsPic, levelsPic, saleStep, dssPic, officeMock, tpsMock, misMock, eisMock, erpMock, typesLevelsPic, erpStoryPic, cadPic, aiPic, analystPic, teamPic, sdlcCyclePic, canteenStep, conversionPic, phoenixPic, approachesPic, scrumStep, devopsPic, versionControlPic } from './it110-is-pics2.js';
 
 /* ================= PART 3 AND PART 4 (chat 74) ================= */
 // a receipt with a zigzag bottom edge (x, y top-left)

@@ -43,7 +43,7 @@ const realFirewall = real('firewall', 'either', [
   [['Hardware firewall', 'A <b>box</b> with network cables. The Internet cable goes into one side and the office network comes out the other, so every message must pass through it.', 'hw'], ['Software firewall', 'A <b>program</b> on one computer. It checks the connections that come in to that computer. The Windows firewall can also control which apps may connect out to the Internet.', 'sw']],
   [['Hardware firewall', 'In a company\'s server room, between its network and the Internet, and inside most home routers.', 'hw'], ['Software firewall', 'Built into Windows and macOS. It protects that one computer wherever it goes, even on public Wi-Fi.', 'sw']],
   [['Hardware firewall', 'The IT team writes the rules for a company firewall. A home router\'s firewall is already on when you get it.', 'hw'], ['Software firewall', 'The Windows firewall is already on, so leave it on. On a Mac it starts off, so turn it on in System Settings, under Network, then Firewall.', 'sw']],
-], 'Three real firewalls. Two are hardware firewalls, a box in a company server rack and the one inside a home router. The third is a software firewall built into a computer.', 'A firewall can be <b>either</b> a device (a <b class="term">hardware firewall</b>) or a program (a <b class="term">software firewall</b>). They are two kinds of firewall, not two parts of one. Many homes and offices use both, as two layers.');
+], 'Three real firewalls. Two are hardware firewalls, a box in a company server rack and the one inside a home router. The third is a software firewall built into a computer.', 'A firewall can be <b>either</b> a device (a hardware firewall) or a program (a software firewall). They are two kinds of firewall, not two parts of one. Many homes and offices use both, as two layers.');
 const realIps = real('ips', 'sw', [
   [['All in one box', 'The IPS software runs inside the firewall device itself. Firewalls that can do this are called <b class="term">next-generation firewalls</b>. An IPS is one of their main features, next to the firewall rules.'], ['Two separate boxes', 'The IPS software runs on its own device, placed right behind the firewall (see the cable drawing below the card).']],
   'In companies, schools, banks, and Internet service providers. Homes usually do not have a separate one, but some home routers include a basic version.',
@@ -112,22 +112,22 @@ const mfaSteps = [0, 1, 2, 3].map((i) => ({ pic: mfaPic(i), say: [
 ][i] }));
 const symSteps = [0, 1, 2, 3].map((i) => ({ pic: symStepPic(i), say: [
   'Ben and Ana each have a <b>copy of the same secret key</b>.',
-  'Ben\'s app uses the key to <b>scramble</b> his message. The scrambling follows math rules that use the key. The readable message is the <b class="term">plaintext</b>. The scrambled result is the <b class="term">ciphertext</b>.',
+  'Ben\'s app uses the key to <b>scramble</b> his message. The scrambling follows math rules that use the key. The readable message is the plaintext. The scrambled result is the ciphertext.',
   'The ciphertext travels over the Internet. A stranger who copies it on the way sees <b>only nonsense</b>, because he does not have the key.',
-  'Ana\'s app uses the <b>same key</b> to run the math backward and get the plaintext back. This is <b class="term">decryption</b>. One key did both jobs. It locked, and it unlocked.',
+  'Ana\'s app uses the <b>same key</b> to run the math backward and get the plaintext back. This is decryption. One key did both jobs. It locked, and it unlocked.',
 ][i] }));
 const keySteps = [0, 1, 2, 3, 4].map((i) => ({ pic: keyShareStepPic(i), say: [
   'Ben\'s computer makes a <b>new secret key</b> (the blue key).',
-  'Ben\'s computer <b>keeps</b> the secret key and makes a <b>copy</b> of it. It locks the copy with Ana\'s <b class="term">public key</b>, exactly the way Ben locked his message with Ana\'s padlock earlier.',
+  'Ben\'s computer <b>keeps</b> the secret key and makes a <b>copy</b> of it. It locks the copy with Ana\'s public key, exactly the way Ben locked his message with Ana\'s padlock earlier.',
   'The locked copy travels across the Internet to Ana. A stranger can copy it, but <b>cannot unlock it</b>. Only Ana\'s private key can.',
-  'Ana\'s computer unlocks it with her <b class="term">private key</b>. Now she has the blue secret key too. It never traveled in a form anyone else could read.',
-  'Ben and Ana <b>both have the same secret key</b>. From now on, they use it for fast <b class="term">private key encryption</b>.',
+  'Ana\'s computer unlocks it with her private key. Now she has the blue secret key too. It never traveled in a form anyone else could read.',
+  'Ben and Ana <b>both have the same secret key</b>. From now on, they use it for fast private key encryption.',
 ][i] }));
 const padSteps = [0, 1, 2, 3].map((i) => ({ pic: padlockPic(i), say: [
-  'Ana wants people to be able to send her secret messages. So Ana\'s computer makes a <b>matching pair of keys</b>, called a <b class="term">public key</b> and a <b class="term">private key</b>. Her public key is like an <b>open padlock</b>. She can make as many copies of it as she likes, so that <b>anyone</b> who wants to send her a secret message can have one, even strangers. Her private key is <b>never given to anyone</b>. Ana keeps it to herself, to unlock the messages that other people lock with her padlocks. (In computer terminology, both are called "keys", even though the public one works like a padlock.)',
-  'Ben wants to send Ana a secret message. He puts his message in a box and locks it with one of Ana\'s padlocks (her <b class="term">public key</b>). Now <b>only Ana\'s private key</b> can open the box.',
-  'The locked box travels across the Internet. A stranger can see it and even copy it, but he <b>cannot open it</b>, because he does not have Ana\'s <b class="term">private key</b>.',
-  'Ana opens the box with her <b class="term">private key</b>. So in <b class="term">public key encryption</b>, the <b class="term">public key</b> locks, and only the matching <b class="term">private key</b> unlocks.',
+  'Ana wants people to be able to send her secret messages. So Ana\'s computer makes a <b>matching pair of keys</b>, called a public key and a private key. Her public key is like an <b>open padlock</b>. She can make as many copies of it as she likes, so that <b>anyone</b> who wants to send her a secret message can have one, even strangers. Her private key is <b>never given to anyone</b>. Ana keeps it to herself, to unlock the messages that other people lock with her padlocks. (In computer terminology, both are called "keys", even though the public one works like a padlock.)',
+  'Ben wants to send Ana a secret message. He puts his message in a box and locks it with one of Ana\'s padlocks (her public key). Now <b>only Ana\'s private key</b> can open the box.',
+  'The locked box travels across the Internet. A stranger can see it and even copy it, but he <b>cannot open it</b>, because he does not have Ana\'s private key.',
+  'Ana opens the box with her private key. So in <b class="term">public key encryption</b>, the public key locks, and only the matching private key unlocks.',
 ][i] }));
 
 const part1 = [
@@ -283,7 +283,7 @@ const final = [
         <p><b>Access</b> is about getting <b>in</b> without permission. <b>Use</b> is about <b>what you do</b> once you are in. A person can commit unauthorized use without any unauthorized access, like the clerk. Both can be done by outsiders or insiders.</p>
       </div>
       <p>To make the rules clear, schools and companies write a <b class="term">code of conduct</b>, also called an <b class="term">acceptable use policy</b>. It says what their computers and networks may and may not be used for. Your school's computer lab rules are one example.</p>
-      <p class="bridge">Unauthorized use, like the clerk's, needs no break-in, because the person is already allowed in. So the rest of this part is about <b class="term">unauthorized access</b>, and how intruders <b>get in</b>. There are three main ways. <b>Way 1 is hacking</b>, which means breaking into a computer system. <b>Way 2 is war driving and Wi-Fi piggybacking</b>, which means getting onto someone's Wi-Fi. <b>Way 3 is interception</b>, which means capturing data while it travels.</p>
+      <p class="bridge">Unauthorized use, like the clerk's, needs no break-in, because the person is already allowed in. So the rest of this part is about unauthorized access, and how intruders <b>get in</b>. There are three main ways. <b>Way 1 is hacking</b>, which means breaking into a computer system. <b>Way 2 is war driving and Wi-Fi piggybacking</b>, which means getting onto someone's Wi-Fi. <b>Way 3 is interception</b>, which means capturing data while it travels.</p>
 
       <h3 id="hacking">Hacking</h3>
       <p class="bridge"><b>Way 1 of unauthorized access.</b> Hacking is the best-known way to get in without permission.</p>
@@ -400,7 +400,7 @@ const final = [
       <p class="bridge">A passkey is a newer kind of multifactor login. It combines <b class="term">something you have</b> (your phone or computer) with <b class="term">something you are or know</b> (your fingerprint, face, or screen lock).</p>
       <div class="def has-pic"><p class="note-label">Passkey</p><p>A login key saved on your phone or computer, used instead of a password. You unlock it with your fingerprint, face, or screen lock.</p><Fragment set:html={defPic('passkey')} /></div>
       <Fragment set:html={realPasskey} />
-      <p>There is nothing to type and nothing to remember. A passkey also works only on the real website it was made for, so a fake website cannot trick you into giving it away. This is called being <b class="term">phishing-resistant</b>. <b class="term">Phishing</b> means tricking people into giving away their passwords or codes, often with a fake website that looks real (Lesson 2 covers it in detail). <Peek label="NIST" title="What NIST stands for" html={nistPeek} /> now asks websites to offer phishing-resistant options like this. Many large services already let you make a passkey in their security settings.</p>
+      <p>There is nothing to type and nothing to remember. A passkey also works only on the real website it was made for, so a fake website cannot trick you into giving it away. This is called being <b class="term">phishing-resistant</b>. Phishing means tricking people into giving away their passwords or codes, often with a fake website that looks real (Lesson 2 covers it in detail). <Peek label="NIST" title="What NIST stands for" html={nistPeek} /> now asks websites to offer phishing-resistant options like this. Many large services already let you make a passkey in their security settings.</p>
       <p>A passkey is easy to mix up with a password or with unlocking your phone by fingerprint. The difference is <b>what the website gets</b>:</p>
       <div class="scroll-x"><table class="tbl">
         <thead><tr><th></th><th>What you do</th><th>What the website receives</th><th>Can a fake website steal it?</th></tr></thead>
@@ -476,7 +476,7 @@ const final = [
         <p class="note-label">Fact check: the textbook vs. today</p>
         <p>Our textbook (2015) gives two Wi-Fi tips that are now out of date:</p>
         <ol>
-          <li><b>"Use WPA."</b> WPA is no longer enough. Today, use at least <b class="term">WPA2</b>, and <b class="term">WPA3</b> if your router has it (see the table above).</li>
+          <li><b>"Use WPA."</b> WPA is no longer enough. Today, use at least WPA2, and WPA3 if your router has it (see the table above).</li>
           <li><b>"Hide your Wi-Fi's name."</b> The name is the one you see in your phone's Wi-Fi list, also called the <b class="term">SSID</b>. Hiding it does <b>not</b> really protect you. A hidden network still sends out signals, and free apps can still find it and show its name. Microsoft itself says hiding the name is not a security feature.</li>
         </ol>
         <p>What really keeps strangers out is <b>WPA2 or WPA3, plus a long Wi-Fi password</b>.</p>
@@ -507,7 +507,7 @@ const final = [
       <p class="bridge">Firewalls try to keep intruders out. But data still travels over networks that strangers can watch. Encryption is the safeguard against <Peek label="interception" title="From Part 2" html={sniffPeek} />. Even if someone captures your data, they cannot read it.</p>
       <div class="def has-pic"><p class="note-label">Encryption</p><p>Scrambling data so that only someone with the right <b class="term">key</b> can read it. The readable data is called <b class="term">plaintext</b>. The scrambled data is called <b class="term">ciphertext</b>. Turning it back into plaintext is called <b class="term">decryption</b>.</p><Fragment set:html={defPic('encrypt')} /></div>
       <Fragment set:html={realEncrypt} />
-      <p>A <b class="term">key</b> is a value, usually a very long number, that the scrambling math uses. There are <b>two main types</b> of encryption. We will look at them one at a time, then see how they work together.</p>
+      <p>A key is a value, usually a very long number, that the scrambling math uses. There are <b>two main types</b> of encryption. We will look at them one at a time, then see how they work together.</p>
 
       <h3 id="private-key">Private key encryption</h3>
       <p class="bridge">The first type of encryption uses <b>one shared key</b>.</p>
@@ -534,7 +534,7 @@ const final = [
       </div>
 
       <h3 id="both-kinds">Using both together: hybrid encryption</h3>
-      <p class="bridge">Each type has a weakness. <b class="term">Private key encryption</b> is fast, but both sides need the same key first. <b class="term">Public key encryption</b> needs no shared secret, but it is <b>slow</b>. So computers use both, one after the other. They use public key encryption first, to share a secret key safely, then private key encryption for everything else. Using both together like this is called <b class="term">hybrid encryption</b>.</p>
+      <p class="bridge">Each type has a weakness. <b class="term">Private key encryption</b> is fast, but both sides need the same key first. Public key encryption needs no shared secret, but it is <b>slow</b>. So computers use both, one after the other. They use public key encryption first, to share a secret key safely, then private key encryption for everything else. Using both together like this is called <b class="term">hybrid encryption</b>.</p>
       <p>A secret key is just data, like a message. So it can be locked with public key encryption too. Here is how Ben and Ana get the same secret key:</p>
       <StepShow id="keyshare" steps={keySteps} cap="How Ben and Ana get the same secret key, step by step" hint="Tap Next. Watch the blue secret key." />
       <p>Your browser and a website do this every time you open an HTTPS page, in less than a second. (Websites today use a more advanced version of step 2, but the idea is the same. Both sides end up with the same secret key, and no one in between can get it.)</p>
@@ -671,7 +671,7 @@ const final = [
         <p class="note-label">Key takeaways</p>
         <ol>
           <li><b>Security matters</b> because almost everything is online, accounts are worth money, and one weak spot can hurt many people. Security protects <b class="term">confidentiality, integrity, and availability</b> (the CIA triad). Intruders can be outsiders or insiders.</li>
-          <li><b class="term">Unauthorized access</b> is getting in without permission. <b class="term">Unauthorized use</b> is doing something not approved. Ways to get in include hacking, war driving, Wi-Fi piggybacking, and interception (packet sniffing and evil twins). Skimmers copy card data at ATMs.</li>
+          <li>Unauthorized access is getting in without permission. Unauthorized use is doing something not approved. Ways to get in include hacking, war driving, Wi-Fi piggybacking, and interception (packet sniffing and evil twins). Skimmers copy card data at ATMs.</li>
           <li><b>Access control</b> means identification, then authentication, using something you <b>know</b>, <b>have</b>, or <b>are</b>. Use long, unique passwords (15+ characters), a password manager, and <b>MFA</b> or passkeys. Never share your OTP.</li>
           <li><b>Other safeguards</b> include WPA2/WPA3 Wi-Fi, firewalls and intrusion prevention, encryption (private key and public key; HTTPS is encrypted but not proof of honesty), VPNs, careful use of public Wi-Fi, least privilege for employees, and layers of protection.</li>
         </ol>

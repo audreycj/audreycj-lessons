@@ -20,10 +20,10 @@ const barcodePeek = '<p>From <b>Input devices</b>, Part 3: a <b>barcode reader</
 
 // Part 2: one sale travels up the levels (StepShow)
 const saleSteps = [0, 1, 2, 3].map((i) => ({ pic: saleStep(i), say: [
-  'At the SariMart branch in Mati, a cashier scans a 5-kilogram bag of rice with a barcode reader. The point-of-sale (POS) system shows the price, ₱320, and saves the sale in the store system. The cashier is a <b class="term">nonmanagement worker</b>. Her job is to record each transaction correctly.',
-  'At the end of the day, the store supervisor opens the daily report. The system has added up every sale of the day, including the cashier\'s sale. It also warns him that only 12 bags of rice are left. The supervisor is an <b class="term">operational manager</b>, so he makes an <b class="term">operational decision</b>, which is a short-range decision about the daily work. His decision is to order 30 more bags of rice tonight, so the rice is on the shelf tomorrow morning.',
-  'At the end of the month, the regional manager compares the rice sales of four branches. The sales of each branch are now one bar in a chart. Mati sold the most, 18% more than last month. She is a <b class="term">middle manager</b>, so she makes a <b class="term">tactical decision</b> for the coming months. Her decision is to send 200 more bags of rice to the Mati branch every month, from December to February.',
-  'The CEO (chief executive officer) looks at the company dashboard. All the sales of all 12 stores over five years are now one line on a chart, and the line keeps going up. The CEO is an <b class="term">executive manager</b>, so she makes a <b class="term">strategic decision</b> for years ahead. Her decision is to open three new stores in Davao Oriental in 2028.',
+  'At the SariMart branch in Mati, a cashier scans a 5-kilogram bag of rice with a barcode reader. The point-of-sale (POS) system shows the price, ₱320, and saves the sale in the store system. The cashier is a nonmanagement worker. Her job is to record each transaction correctly.',
+  'At the end of the day, the store supervisor opens the daily report. The system has added up every sale of the day, including the cashier\'s sale. It also warns him that only 12 bags of rice are left. The supervisor is an operational manager, so he makes an operational decision, which is a short-range decision about the daily work. His decision is to order 30 more bags of rice tonight, so the rice is on the shelf tomorrow morning.',
+  'At the end of the month, the regional manager compares the rice sales of four branches. The sales of each branch are now one bar in a chart. Mati sold the most, 18% more than last month. She is a middle manager, so she makes a tactical decision for the coming months. Her decision is to send 200 more bags of rice to the Mati branch every month, from December to February.',
+  'The CEO (chief executive officer) looks at the company dashboard. All the sales of all 12 stores over five years are now one line on a chart, and the line keeps going up. The CEO is an executive manager, so she makes a strategic decision for years ahead. Her decision is to open three new stores in Davao Oriental in 2028.',
 ][i] }));
 
 // Part 2 practice: which level is this user? (answers mixed: 3 0 2 1 0 3 1 2)
@@ -113,12 +113,12 @@ const final = [
   <section class="chapter wrap" id="what-is">
     <div class="chapter-head">
       <p class="chapter-num">Part 1 · Information systems</p>
-      <h2>What is an information system?</h2>
+      <h2>Information systems and their parts</h2>
     </div>
     <div class="flow">
       <p>In the earlier lessons, you learned about hardware, software, and networks one at a time. In a real organization, such as a school, a bank, a hospital, or a store, these parts work together with people to get a job done. This team of parts is called an <b class="term">information system</b>. It works with two things, data and information, so we start with those.</p>
 
-      <h3 id="data-info">What are data and information?</h3>
+      <h3 id="data-info">Data and information</h3>
       <div class="def has-pic" id="data" data-toc="Data"><p class="note-label">Data</p><p><b class="term">Data</b> is <span class="hl-mark">raw, unorganized facts</span>, such as numbers, words, dates, or photos.</p><p>One fact alone often does not tell you much. For example, "2026-0142" is only a student number.</p><Fragment set:html={isDef('data')} /></div>
       <div class="def has-pic" id="information" data-toc="Information"><p class="note-label">Information</p><p><b class="term">Information</b> is data that has been <span class="hl-mark">organized and processed so that it has meaning</span> and is useful to someone.</p><p>For example, "BSIT 1A has only 1 slot left" is information. It helps a student decide which section to choose.</p><Fragment set:html={isDef('info')} /></div>
       <p>Turning data into information is called <b class="term">processing</b>. A computer processes data when it sorts, counts, compares, or calculates it. The picture shows how a list of enrollment records becomes a report that a registrar can use.</p>
@@ -132,19 +132,19 @@ const final = [
       </ul>
       <p>For example, a report of open slots that arrives after enrollment has closed may be accurate, but it is not timely, so it does not help anyone.</p>
 
-      <h3 id="is">What is an information system?</h3>
+      <h3 id="is">The definition of an information system</h3>
       <div class="def has-pic" id="is-def" data-toc="Information system (IS)"><p class="note-label">Information system (IS)</p><p>An <b class="term">information system (IS)</b> uses <span class="hl-mark">people, procedures, data, hardware, software, and networks</span> together to <b>collect, process, store, and share information</b>.</p><p>Organizations use information systems to run their daily work and to make decisions.</p><Fragment set:html={isDef('is')} /></div>
-      <p class="bridge">An information system is bigger than one program. The enrollment app on your phone is only the <b>software</b> part. The whole <b class="term">information system</b> also includes the students and the registrar staff, the rules for enrolling, the student records, the school's computers and servers, and the network that connects them.</p>
+      <p class="bridge">An information system is bigger than one program. The enrollment app on your phone is only the <b>software</b> part. The whole information system also includes the students and the registrar staff, the rules for enrolling, the student records, the school's computers and servers, and the network that connects them.</p>
       <p>An information system does not always need a computer. A school that keeps its records in paper folders also has an information system, called a <b class="term">manual information system</b>. This lesson is about <b class="term">computer-based information systems</b>, which have all six parts.</p>
       <div class="sticky has-story">
         <p class="note-label">Picture this</p>
-        <p>At a university, enrollment used to be a <b class="term">manual information system</b>. Each student carried paper forms to the registrar's office, and the clerk searched folders by hand to check grades and open slots. Some students waited for hours, only to learn that their section was already full.</p>
-        <p>Now the same university uses a <b class="term">computer-based information system</b>. Students choose their sections on a phone or laptop, see the open slots right away, and get a receipt by email. The students, the registrar staff, and the enrollment rules are still part of the system. What changed is that software, servers, and the network now do the searching and checking that the clerk used to do by hand.</p>
+        <p>At a university, enrollment used to be a manual information system. Each student carried paper forms to the registrar's office, and the clerk searched folders by hand to check grades and open slots. Some students waited for hours, only to learn that their section was already full.</p>
+        <p>Now the same university uses a computer-based information system. Students choose their sections on a phone or laptop, see the open slots right away, and get a receipt by email. The students, the registrar staff, and the enrollment rules are still part of the system. What changed is that software, servers, and the network now do the searching and checking that the clerk used to do by hand.</p>
         <figure class="fig illus-fig illus big story-fig"><Fragment set:html={enrollStoryPic()} /><figcaption>The same enrollment, first as a manual information system, and then as a computer-based information system. The tags show the parts of the computer-based system.</figcaption></figure>
       </div>
 
-      <h3 id="parts">What are the parts of an information system?</h3>
-      <p>Every <b class="term">information system</b> has six parts. Some books list only five parts and leave out networks. Today, almost every information system uses a network, so this lesson counts networks as a separate part. The picture shows the six parts in a university registrar's office, and the table explains each one.</p>
+      <h3 id="parts">The six parts of an information system</h3>
+      <p>Every information system has six parts. Some books list only five parts and leave out networks. Today, almost every information system uses a network, so this lesson counts networks as a separate part. The picture shows the six parts in a university registrar's office, and the table explains each one.</p>
       <figure class="fig illus-fig illus big"><Fragment set:html={isPartsPic()} /><figcaption>The six parts of an information system in a registrar's office.</figcaption></figure>
       <div class="scroll-x"><table class="tbl">
         <colgroup><col style="width: 22%" /><col style="width: 39%" /><col style="width: 39%" /></colgroup>
@@ -160,7 +160,7 @@ const final = [
       </table></div>
       <p>People and procedures matter as much as the machines. A system with good hardware and software can still fail if its users are not trained, or if no one follows the procedures.</p>
 
-      <h3 id="why">Why do organizations need information systems?</h3>
+      <h3 id="why">Four reasons organizations use information systems</h3>
       <p>Organizations use information systems for four main reasons:</p>
       <ul>
         <li><b>To record daily work quickly and correctly.</b> Every sale, payment, and enrollment is saved once, at the moment it happens. For example, when a cashier scans a product, the system fills in the name and the price by itself. The cashier types less, so there are fewer mistakes than in writing by hand.</li>
@@ -186,12 +186,12 @@ const final = [
   <section class="chapter wrap" id="users">
     <div class="chapter-head">
       <p class="chapter-num">Part 2 · Users at each level</p>
-      <h2>Who uses information systems in an organization?</h2>
+      <h2>Users of information systems in an organization</h2>
     </div>
     <div class="flow">
-      <p>Almost everyone in an organization uses an <b class="term">information system</b>, but people at different levels need different information. The reason is that they make different kinds of decisions.</p>
+      <p>Almost everyone in an organization uses an information system, but people at different levels need different information. The reason is that they make different kinds of decisions.</p>
 
-      <h3 id="levels">What are the levels of an organization?</h3>
+      <h3 id="levels">The levels of an organization</h3>
       <div class="def" id="levels-def"><p class="note-label">Organizational levels</p><p>Most organizations have four levels of users. From the top, they are <b class="term">executive managers</b>, <b class="term">middle managers</b>, <b class="term">operational managers</b>, and <b class="term">nonmanagement workers</b>.</p><p>The higher the level, the <span class="hl-mark">fewer the people, and the further ahead their decisions look</span>.</p></div>
       <figure class="fig illus-fig illus big"><Fragment set:html={levelsPic()} /><figcaption>The four levels of an organization and the kind of decision each level makes.</figcaption></figure>
       <p>This table describes each level, using a supermarket chain as the example:</p>
@@ -199,21 +199,21 @@ const final = [
         <colgroup><col style="width: 19%" /><col style="width: 22%" /><col style="width: 30%" /><col style="width: 29%" /></colgroup>
         <thead><tr><th>Level</th><th>Who they are</th><th>Kind of decision</th><th>Information they need</th></tr></thead>
         <tbody>
-          <tr><td><b class="term">Executive managers</b></td><td>The top leaders, such as the chief executive officer (CEO) and the president.</td><td><b class="term">Strategic decisions</b>, which are long-range decisions about the future of the whole organization, often years ahead. For example, the CEO decides to open three new stores in 2028.</td><td>Summaries and trends for the whole company, often on a dashboard. They also need outside data, such as the economy and competitors.</td></tr>
-          <tr><td><b class="term">Middle managers</b></td><td>Regional managers and department heads.</td><td><b class="term">Tactical decisions</b>, which carry out the strategic plans, usually for the next few months. For example, a regional manager decides to send more rice to the busiest branch for the next three months.</td><td>Reports that compare branches, months, or products.</td></tr>
-          <tr><td><b class="term">Operational managers</b></td><td>Supervisors, such as a store supervisor or a shift leader.</td><td><b class="term">Operational decisions</b>, which are short-range decisions about the daily work. For example, a store supervisor decides to order more rice tonight, because the stock is low.</td><td>Detailed daily reports, such as today's sales, stock levels, and staff schedules.</td></tr>
-          <tr><td><b class="term">Nonmanagement workers</b></td><td>Cashiers, clerks, and other workers.</td><td>They do the daily tasks and record the transactions. They also make small decisions in their own work. For example, a cashier decides to call the supervisor when a barcode does not scan.</td><td>The data for each task, such as a product's price or a customer's record.</td></tr>
+          <tr><td>Executive managers</td><td>The top leaders, such as the chief executive officer (CEO) and the president.</td><td><b class="term">Strategic decisions</b>, which are long-range decisions about the future of the whole organization, often years ahead. For example, the CEO decides to open three new stores in 2028.</td><td>Summaries and trends for the whole company, often on a dashboard. They also need outside data, such as the economy and competitors.</td></tr>
+          <tr><td>Middle managers</td><td>Regional managers and department heads.</td><td><b class="term">Tactical decisions</b>, which carry out the strategic plans, usually for the next few months. For example, a regional manager decides to send more rice to the busiest branch for the next three months.</td><td>Reports that compare branches, months, or products.</td></tr>
+          <tr><td>Operational managers</td><td>Supervisors, such as a store supervisor or a shift leader.</td><td><b class="term">Operational decisions</b>, which are short-range decisions about the daily work. For example, a store supervisor decides to order more rice tonight, because the stock is low.</td><td>Detailed daily reports, such as today's sales, stock levels, and staff schedules.</td></tr>
+          <tr><td>Nonmanagement workers</td><td>Cashiers, clerks, and other workers.</td><td>They do the daily tasks and record the transactions. They also make small decisions in their own work. For example, a cashier decides to call the supervisor when a barcode does not scan.</td><td>The data for each task, such as a product's price or a customer's record.</td></tr>
         </tbody>
       </table></div>
 
-      <h3 id="one-sale">How does one sale reach every level?</h3>
+      <h3 id="one-sale">One sale at every level of the organization</h3>
       <p>Follow one bag of rice at SariMart, a supermarket chain made up for this lesson. At the counter, the cashier scans the rice with a <Peek label="barcode reader" title="From Input devices" html={barcodePeek} />. Then the same sale becomes part of the information at every level.</p>
       <StepShow id="sale-steps" steps={saleSteps} cap="How one sale reaches every level, step by step" hint="Tap Next to follow the sale." />
       <p>Notice the pattern. The data is recorded <b>once</b>, at the bottom. As it moves up, the system <b>summarizes</b> it more and more, so each level sees the information it needs. It goes from one sale, to one day, to one month, to several years.</p>
 
       <div class="sub">
-        <h3 id="sort-levels">Which level is this user?</h3>
-        <p>Read each situation and tap the level of the user. The buttons use short names for the four levels, which are <b class="term">executive managers</b>, <b class="term">middle managers</b>, <b class="term">operational managers</b>, and <b class="term">nonmanagement workers</b>.</p>
+        <h3 id="sort-levels">Matching users to organization levels</h3>
+        <p>Read each situation and tap the level of the user. The buttons use short names for the four levels, which are executive managers, middle managers, operational managers, and nonmanagement workers.</p>
         <SortTap id="sort-levels-tap" cats={['Executive', 'Middle', 'Operational', 'Nonmanagement']} items={levelSort} />
       </div>
 
@@ -228,10 +228,10 @@ const final = [
   <section class="chapter wrap" id="types">
     <div class="chapter-head">
       <p class="chapter-num">Part 3 · Types of information systems</p>
-      <h2>What are the common types of information systems?</h2>
+      <h2>Common types of information systems</h2>
     </div>
     <div class="flow">
-      <p>Organizations use many types of information systems. Each type in this part is a <b>kind of</b> <b class="term">information system</b>, so each one still has the <Peek label="six parts of an information system" title="From Part 1" html={partsPeek} />, which are people, procedures, data, hardware, software, and networks. What makes the types different is their main job and the people who use them most.</p>
+      <p>Organizations use many types of information systems. Each type in this part is a <b>kind of</b> information system, so each one still has the <Peek label="six parts of an information system" title="From Part 1" html={partsPeek} />, which are people, procedures, data, hardware, software, and networks. What makes the types different is their main job and the people who use them most.</p>
       <p>The common types can be put into five groups:</p>
       <ul>
         <li><b>Group 1</b> is the systems that record the daily work, such as <b class="term">office systems</b> and <b class="term">transaction processing systems (TPS)</b>.</li>
@@ -252,7 +252,7 @@ const final = [
 
       <h4 id="tps">Transaction processing systems (TPS)</h4>
       <div class="def has-pic" id="tps-def" data-toc="Transaction processing system (TPS)"><p class="note-label">Transaction processing system (TPS)</p><p>A <b class="term">transaction processing system (TPS)</b> <span class="hl-mark">records and processes the daily transactions</span> of an organization, such as sales, payments, orders, and enrollments.</p><p>A <b class="term">transaction</b> is one business event, such as one sale or one payment.</p><Fragment set:html={isDef('tps')} /></div>
-      <p class="bridge">The <b class="term">transaction processing system (TPS)</b> is the base of the other types. The data that a TPS records is the same data that the other systems in this part summarize and study. In Part 2, the SariMart cashier was using a TPS, which was the store's <Peek label="point-of-sale (POS) system" title="From Part 2" html={cashierPeek} />.</p>
+      <p class="bridge">The transaction processing system (TPS) is the base of the other types. The data that a TPS records is the same data that the other systems in this part summarize and study. In Part 2, the SariMart cashier was using a TPS, which was the store's <Peek label="point-of-sale (POS) system" title="From Part 2" html={cashierPeek} />.</p>
       <p>Other examples of a TPS are the university's enrollment system, an ATM, a fast-food ordering kiosk, and the order system of an online store such as Shopee or Lazada. Most of their users are <Peek label="nonmanagement workers" title="From Part 2" html={levelsPeek} /> and customers.</p>
       <p>Stores buy their POS software instead of building it. Two examples are Loyverse POS, which is free and runs on a phone or a tablet, and StoreHub, which many small stores and restaurants in the Philippines use. The picture shows what a POS screen usually looks like.</p>
       <figure class="fig illus-fig illus big"><Fragment set:html={tpsMock()} /><figcaption>A point-of-sale (POS) screen, which is the software part of a transaction processing system (TPS). Each sale is saved the moment it is paid. The store name is made up.</figcaption></figure>
@@ -271,7 +271,7 @@ const final = [
       <p>This group has three types of information systems, which are management information systems (MIS), decision support systems (DSS), and executive information systems (EIS). All three use the data that a transaction processing system (TPS) has recorded, but each one serves managers in a different way.</p>
       <h4 id="mis">Management information systems (MIS)</h4>
       <div class="def has-pic" id="mis-def" data-toc="Management information system (MIS)"><p class="note-label">Management information system (MIS)</p><p>A <b class="term">management information system (MIS)</b> <span class="hl-mark">turns the data from the TPS into regular reports</span> that help managers run their part of the organization.</p><p>Its main users are operational managers and middle managers.</p><Fragment set:html={isDef('mis')} /></div>
-      <p class="bridge">A <b class="term">management information system (MIS)</b> does not record the sales itself. It reads the data that the transaction processing system (TPS) has already saved, and then it counts, totals, and compares the data. The <Peek label="end-of-day report" title="From Part 2" html={supervisorPeek} /> that the SariMart supervisor read came from an MIS.</p>
+      <p class="bridge">A management information system (MIS) does not record the sales itself. It reads the data that the transaction processing system (TPS) has already saved, and then it counts, totals, and compares the data. The <Peek label="end-of-day report" title="From Part 2" html={supervisorPeek} /> that the SariMart supervisor read came from an MIS.</p>
       <p>An MIS usually gives three kinds of reports:</p>
       <ul>
         <li>A <b class="term">scheduled report</b> comes at a set time, such as a daily sales report or a weekly attendance report.</li>
@@ -283,15 +283,15 @@ const final = [
 
       <h4 id="dss">Decision support systems (DSS)</h4>
       <div class="def has-pic" id="dss-def" data-toc="Decision support system (DSS)"><p class="note-label">Decision support system (DSS)</p><p>A <b class="term">decision support system (DSS)</b> helps managers <span class="hl-mark">study data and compare choices</span> to make decisions that are not routine.</p><p>Many decision support systems let users ask <b class="term">what-if questions</b>, such as "What if we lower the price?"</p><Fragment set:html={isDef('dss')} /></div>
-      <p class="bridge">A <b class="term">decision support system (DSS)</b> differs from a management information system (MIS) in the question it answers. An MIS answers the question "What happened?" with regular reports. A DSS helps with the question "What may happen if we do this?"</p>
+      <p class="bridge">A decision support system (DSS) differs from a management information system (MIS) in the question it answers. An MIS answers the question "What happened?" with regular reports. A DSS helps with the question "What may happen if we do this?"</p>
       <p>A simple DSS can be a spreadsheet. For example, Microsoft Excel has what-if analysis tools, such as Goal Seek and Scenario Manager. Large companies also buy planning software that works with much more data.</p>
       <p>In the picture, the SariMart regional manager uses a DSS to decide on the price of rice in the Mati branch. She tries a lower price, ₱300, and the system predicts how many bags the branch may sell and how much profit it may make.</p>
       <figure class="fig illus-fig illus big"><Fragment set:html={dssPic()} /><figcaption>A what-if question in a decision support system (DSS). The system predicts, and the manager decides.</figcaption></figure>
 
       <h4 id="eis">Executive information systems (EIS)</h4>
       <div class="def has-pic" id="eis-def" data-toc="Executive information system (EIS)"><p class="note-label">Executive information system (EIS)</p><p>An <b class="term">executive information system (EIS)</b> is a kind of decision support system (DSS) made for executive managers.</p><p>It shows <span class="hl-mark">the most important numbers of the whole organization</span>, often on a dashboard, so executives can see trends quickly.</p><Fragment set:html={isDef('eis')} /></div>
-      <p class="bridge">The <Peek label="dashboard" title="From Part 2" html={ceoPeek} /> that the SariMart CEO looked at is an <b class="term">executive information system (EIS)</b>. An EIS shows a short summary first. If the CEO wants the details behind a number, she can tap the number to see them. An EIS often adds data from outside the company too, such as news about competitors and the economy.</p>
-      <p>Today, many organizations build these dashboards with <b class="term">business intelligence (BI)</b> tools, such as Microsoft Power BI or Google Looker Studio. <b class="term">Business intelligence (BI)</b> tools turn the data of an organization into charts and dashboards that managers use to make decisions.</p>
+      <p class="bridge">The <Peek label="dashboard" title="From Part 2" html={ceoPeek} /> that the SariMart CEO looked at is an executive information system (EIS). An EIS shows a short summary first. If the CEO wants the details behind a number, she can tap the number to see them. An EIS often adds data from outside the company too, such as news about competitors and the economy.</p>
+      <p>Today, many organizations build these dashboards with <b class="term">business intelligence (BI)</b> tools, such as Microsoft Power BI or Google Looker Studio. Business intelligence (BI) tools turn the data of an organization into charts and dashboards that managers use to make decisions.</p>
       <figure class="fig illus-fig illus big"><Fragment set:html={eisMock()} /><figcaption>An executive information system (EIS) dashboard. The key numbers of the whole company come first, and the box at the bottom adds data from outside the company. The company is made up.</figcaption></figure>
 
       <h4 id="by-level">The systems that each level uses</h4>
@@ -300,7 +300,7 @@ const final = [
       <p>This is the same pattern as the <Peek label="rice sale" title="From Part 2" html={ricePeek} /> in Part 2. The data is recorded once at the bottom, and each level above sees a bigger summary of it.</p>
 
       <h3 id="enterprise" class="grp-h" data-toc="Group 3. Enterprise systems"><span class="grp-n">Group 3</span> Enterprise systems</h3>
-      <p>In many organizations, each office used to have its own system and its own copy of the data. An <b class="term">enterprise system</b> is an information system that serves the <b>whole organization</b>, not only one office. The most common kind is enterprise resource planning (ERP).</p>
+      <p>In many organizations, each office used to have its own system and its own copy of the data. An enterprise system is an information system that serves the <b>whole organization</b>, not only one office. The most common kind is enterprise resource planning (ERP).</p>
       <h4 id="erp">Enterprise resource planning (ERP)</h4>
       <div class="def has-pic" id="erp-def" data-toc="Enterprise resource planning (ERP)"><p class="note-label">Enterprise resource planning (ERP)</p><p>An <b class="term">enterprise resource planning (ERP)</b> system connects the main work of all departments, such as finance, human resources (HR), sales, purchasing, and inventory, <span class="hl-mark">using one shared database</span>.</p><p>Every department enters and reads the same up-to-date data, so each fact is saved only once.</p><Fragment set:html={isDef('erp')} /></div>
       <div class="sticky has-story">
@@ -336,25 +336,25 @@ const final = [
       </aside>
       <p>Like any AI system, a chatbot can give an answer that sounds correct but is wrong. So people should check important answers, such as dates, rules, and amounts of money, with an official source.</p>
 
-      <h3 id="compare">How do the types of information systems compare?</h3>
+      <h3 id="compare">Comparison of the types of information systems</h3>
       <p>This table puts all the types side by side:</p>
       <div class="scroll-x"><table class="tbl">
         <colgroup><col style="width: 24%" /><col style="width: 30%" /><col style="width: 22%" /><col style="width: 24%" /></colgroup>
         <thead><tr><th>Type</th><th>Main job</th><th>Main users</th><th>Example</th></tr></thead>
         <tbody>
-          <tr><td><b class="term">Office system</b></td><td>It helps with everyday office work.</td><td>People at every level.</td><td>Email and video calls.</td></tr>
-          <tr><td><b class="term">Transaction processing system (TPS)</b></td><td>It records each transaction.</td><td>Nonmanagement workers and customers.</td><td>A point-of-sale (POS) system.</td></tr>
-          <tr><td><b class="term">Management information system (MIS)</b></td><td>It gives regular reports.</td><td>Operational and middle managers.</td><td>A daily sales report.</td></tr>
-          <tr><td><b class="term">Decision support system (DSS)</b></td><td>It helps compare choices, often with what-if questions.</td><td>Middle and executive managers.</td><td>A what-if analysis of a new price.</td></tr>
-          <tr><td><b class="term">Executive information system (EIS)</b></td><td>It shows the key numbers of the whole organization.</td><td>Executive managers.</td><td>A company dashboard.</td></tr>
-          <tr><td><b class="term">Enterprise resource planning (ERP)</b></td><td>It connects all departments with one shared database.</td><td>People at every level.</td><td>One system for the cashier, the registrar, and accounting.</td></tr>
+          <tr><td>Office system</td><td>It helps with everyday office work.</td><td>People at every level.</td><td>Email and video calls.</td></tr>
+          <tr><td>Transaction processing system (TPS)</td><td>It records each transaction.</td><td>Nonmanagement workers and customers.</td><td>A point-of-sale (POS) system.</td></tr>
+          <tr><td>Management information system (MIS)</td><td>It gives regular reports.</td><td>Operational and middle managers.</td><td>A daily sales report.</td></tr>
+          <tr><td>Decision support system (DSS)</td><td>It helps compare choices, often with what-if questions.</td><td>Middle and executive managers.</td><td>A what-if analysis of a new price.</td></tr>
+          <tr><td>Executive information system (EIS)</td><td>It shows the key numbers of the whole organization.</td><td>Executive managers.</td><td>A company dashboard.</td></tr>
+          <tr><td>Enterprise resource planning (ERP)</td><td>It connects all departments with one shared database.</td><td>People at every level.</td><td>One system for the cashier, the registrar, and accounting.</td></tr>
           <tr><td><b class="term">CAD and CAM</b></td><td>They design products and control the machines that make them.</td><td>Engineers, architects, and designers.</td><td>A bridge design, or a part made by a 3D printer.</td></tr>
           <tr><td><b class="term">AI system</b></td><td>It does tasks that usually need human intelligence.</td><td>Many users, inside other systems.</td><td>Shopping recommendations and chatbots.</td></tr>
         </tbody>
       </table></div>
 
       <div class="sub">
-        <h3 id="sort-types">Which type of information system is it?</h3>
+        <h3 id="sort-types">Matching examples to types of information systems</h3>
         <p>Read each situation and tap the type of system. The buttons use the short names: TPS for transaction processing system, MIS for management information system, DSS for decision support system, EIS for executive information system, and ERP for enterprise resource planning.</p>
         <SortTap id="sort-types-tap" cats={['TPS', 'MIS', 'DSS', 'EIS', 'ERP']} items={typeSort} />
       </div>
@@ -370,23 +370,23 @@ const final = [
   <section class="chapter wrap" id="review">
     <div class="chapter-head">
       <p class="chapter-num">Part 4 · Practice and review</p>
-      <h2>How can you practice what you learned in this lesson?</h2>
+      <h2>Practice activities for this lesson</h2>
     </div>
     <div class="flow">
       <p>Use this part to practice what you learned, then go back to any part that you missed. All of these are for self-study, not for grading.</p>
 
-      <h3 id="confuse">Which terms are easy to confuse?</h3>
+      <h3 id="confuse">Terms that are easy to confuse</h3>
       <p>These pairs are often mixed up. The right column explains the difference.</p>
       <div class="scroll-x"><table class="tbl">
         <colgroup><col style="width: 32%" /><col style="width: 68%" /></colgroup>
         <thead><tr><th>These two</th><th>How they are different</th></tr></thead>
         <tbody>
-          <tr><td><b class="term">Data</b> and <b class="term">information</b></td><td><b class="term">Data</b> is raw facts. <b class="term">Information</b> is data that has been processed so that it has meaning.</td></tr>
-          <tr><td><b class="term">Strategic decision</b> and <b class="term">tactical decision</b></td><td>A <b class="term">strategic decision</b> is a long-range decision about the whole organization, made by <b class="term">executive managers</b>. A <b class="term">tactical decision</b> is a decision for the coming months, made by <b class="term">middle managers</b>.</td></tr>
-          <tr><td><b class="term">Transaction processing system (TPS)</b> and <b class="term">management information system (MIS)</b></td><td>A <b class="term">TPS</b> records each transaction as it happens, such as each sale. An <b class="term">MIS</b> reads the data that the <b class="term">TPS</b> saved and turns it into regular reports, such as a daily sales report.</td></tr>
-          <tr><td><b class="term">Batch processing</b> and <b class="term">real-time processing</b></td><td>In <b class="term">batch processing</b>, the transactions are collected first and processed together at a set time, such as the pay of all workers every 15 days. In <b class="term">real-time processing</b>, each transaction is processed the moment it happens, such as an e-wallet transfer.</td></tr>
-          <tr><td><b class="term">Management information system (MIS)</b> and <b class="term">decision support system (DSS)</b></td><td>An <b class="term">MIS</b> gives regular reports about what happened. A <b class="term">DSS</b> helps managers compare choices with <b class="term">what-if questions</b>.</td></tr>
-          <tr><td><b class="term">Decision support system (DSS)</b> and <b class="term">executive information system (EIS)</b></td><td>An <b class="term">EIS</b> is a kind of <b class="term">DSS</b> made for <b class="term">executive managers</b>. It shows the key numbers of the whole organization.</td></tr>
+          <tr><td>Data and information</td><td>Data is raw facts. Information is data that has been processed so that it has meaning.</td></tr>
+          <tr><td>Strategic decision and tactical decision</td><td>A strategic decision is a long-range decision about the whole organization, made by executive managers. A tactical decision is a decision for the coming months, made by middle managers.</td></tr>
+          <tr><td>Transaction processing system (TPS) and management information system (MIS)</td><td>A <b class="term">TPS</b> records each transaction as it happens, such as each sale. An <b class="term">MIS</b> reads the data that the TPS saved and turns it into regular reports, such as a daily sales report.</td></tr>
+          <tr><td>Batch processing and real-time processing</td><td>In batch processing, the transactions are collected first and processed together at a set time, such as the pay of all workers every 15 days. In real-time processing, each transaction is processed the moment it happens, such as an e-wallet transfer.</td></tr>
+          <tr><td>Management information system (MIS) and decision support system (DSS)</td><td>An MIS gives regular reports about what happened. A <b class="term">DSS</b> helps managers compare choices with what-if questions.</td></tr>
+          <tr><td>Decision support system (DSS) and executive information system (EIS)</td><td>An <b class="term">EIS</b> is a kind of DSS made for executive managers. It shows the key numbers of the whole organization.</td></tr>
         </tbody>
       </table></div>
 
@@ -397,13 +397,13 @@ const final = [
       <div class="remember" data-toc="Key takeaways">
         <p class="note-label">Key takeaways</p>
         <ol>
-          <li>An <b class="term">information system (IS)</b> uses people, procedures, data, hardware, software, and networks to turn <b class="term">data</b> into useful <b class="term">information</b>. It is more than software, because people and procedures are parts of it too.</li>
-          <li><b class="term">Executive managers</b>, <b class="term">middle managers</b>, <b class="term">operational managers</b>, and <b class="term">nonmanagement workers</b> each use an information system in a different way. As the data moves up the levels, the information becomes more summarized.</li>
-          <li>The common types are <b class="term">office systems</b>, the <b class="term">transaction processing system (TPS)</b>, the <b class="term">management information system (MIS)</b>, the <b class="term">decision support system (DSS)</b>, the <b class="term">executive information system (EIS)</b>, <b class="term">enterprise systems</b> such as <b class="term">enterprise resource planning (ERP)</b>, design and manufacturing systems such as <b class="term">computer-aided design (CAD)</b>, and <b class="term">artificial intelligence (AI) systems</b>.</li>
-          <li>The <b class="term">transaction processing system (TPS)</b> is the base of the other types, because the other systems use the data that the TPS records.</li>
+          <li>An information system (IS) uses people, procedures, data, hardware, software, and networks to turn data into useful information. It is more than software, because people and procedures are parts of it too.</li>
+          <li>Executive managers, middle managers, operational managers, and nonmanagement workers each use an information system in a different way. As the data moves up the levels, the information becomes more summarized.</li>
+          <li>The common types are office systems, the transaction processing system (TPS), the management information system (MIS), the decision support system (DSS), the executive information system (EIS), enterprise systems such as enterprise resource planning (ERP), design and manufacturing systems such as computer-aided design (CAD), and artificial intelligence (AI) systems.</li>
+          <li>The transaction processing system (TPS) is the base of the other types, because the other systems use the data that the TPS records.</li>
         </ol>
       </div>
-      <p><b>Next:</b> Lesson 2, system development, is coming soon. It is about the people who build information systems and the steps that they follow. <a href={base + course.href}>Back to the IT 110 lessons</a>.</p>
+      <p><b>Next:</b> <a href={L2}>Lesson 2: system development</a>. It is about the people who build information systems and the steps that they follow. <a href={base + course.href}>Back to the IT 110 lessons</a>.</p>
     </div>
   </section>
 
