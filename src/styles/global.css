@@ -2344,3 +2344,6 @@ body.nb .flow > h3.grp-h + p + h4 { margin-top: 2rem; }
 
 /* chat 81: version control mockup (sys-dev Part 1) is drawn 780 wide; let it use the full column width */
 @media (min-width: 48rem) { .illus.fig-wide svg.clean.det { max-width: 100%; } }
+
+/* Searching: small gray labels inside a code example, such as 34(arr[mid]) < 71(target) (chat 71) */
+code .cmp-lbl { font-family: var(--font-body, sans-serif); font-style: italic; color: #7a8584; font-size: 0.72em; margin: 0 0.2em 0 0.1em; }

@@ -286,7 +286,7 @@ const quiz = [
       <h3>Binary search by hand</h3>
       <p>Step through a search for 71 in a sorted array of 12 values. Watch how <code>low</code> and <code>high</code> close in on the target.</p>
       <StepShow id="show-bin71" cap="Binary search for 71, by hand" steps={binaryHand()} />
-      <p>When you trace binary search on paper, it helps to write one row for each check. In the Compare column, write how arr[mid] compares with the target, using &lt;, &gt;, or =. The next row then shows the new low (<code>mid</code> + 1) or the new high (<code>mid</code> - 1). If the target is not there, add a last row when low becomes bigger than high, with a dash for mid and arr[mid], and low &gt; high in the Compare column. Below the table, write the value that the search returns. Here is the same search as a table.</p>
+      <p>When you trace binary search on paper, it helps to write one row for each check. In the Compare column, write how arr[mid] compares with the target, using &lt;, &gt;, or =, such as <code>34<span class="cmp-lbl">(arr[mid])</span> &lt; 71<span class="cmp-lbl">(target)</span></code>. The next row then shows the new low (<code>mid</code> + 1) or the new high (<code>mid</code> - 1). If the target is not there, add a last row when low becomes bigger than high, with a dash for mid and arr[mid], and low &gt; high in the Compare column. Below your table, write what the search returns. Here is the same search as a table.</p>
       <div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Compare</th></tr></thead>
         <tbody>
@@ -462,7 +462,7 @@ const quiz = [
 
       <div class="paper flow gap-above" data-toc="Problem 2">
         <p class="note-label">Problem 2</p>
-        <p>Binary search runs on <code>{'{'}2, 6, 11, 17, 23, 29, 35, 40, 48, 52{'}'}</code>, which has indexes 0 to 9. Fill in a table with the columns low, high, mid, arr[mid], and Compare, for (a) the target 11 and (b) the target 50. In the Compare column, write how arr[mid] compares with the target, using &lt;, &gt;, or =. If the target is not there, add a last row with low &gt; high. Below each table, write the value that the search returns. The first row of (a) is done for you.</p>
+        <p>Binary search runs on <code>{'{'}2, 6, 11, 17, 23, 29, 35, 40, 48, 52{'}'}</code>, which has indexes 0 to 9. Fill in a table with the columns low, high, mid, arr[mid], and Compare, for (a) the target 11 and (b) the target 50. In the Compare column, write how arr[mid] compares with the target, using &lt;, &gt;, or =, such as <code>34<span class="cmp-lbl">(arr[mid])</span> &lt; 71<span class="cmp-lbl">(target)</span></code>. If the target is not there, add a last row with low &gt; high. Below each table, write what the search returns. The first row of (a) is done for you.</p>
         <div class="tbl-wrap"><table class="tbl">
           <thead><tr><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Compare</th></tr></thead>
           <tbody><tr><td>0</td><td>9</td><td>4</td><td>23</td><td>23 &gt; 11</td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
