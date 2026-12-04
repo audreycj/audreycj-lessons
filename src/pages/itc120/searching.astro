@@ -286,17 +286,17 @@ const quiz = [
       <h3>Binary search by hand</h3>
       <p>Step through a search for 71 in a sorted array of 12 values. Watch how <code>low</code> and <code>high</code> close in on the target.</p>
       <StepShow id="show-bin71" cap="Binary search for 71, by hand" steps={binaryHand()} />
-      <p>When you trace binary search on paper, it helps to write one row for each check. Here is the same search as a table.</p>
+      <p>When you trace binary search on paper, it helps to write one row for each check. In the Compare column, write how arr[mid] compares with the target, using &lt;, &gt;, or =. The next row then shows the new low (<code>mid</code> + 1) or the new high (<code>mid</code> - 1). Below the table, write the value that the search returns. Here is the same search as a table.</p>
       <div class="tbl-wrap"><table class="tbl">
-        <thead><tr><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Then</th></tr></thead>
+        <thead><tr><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Compare</th></tr></thead>
         <tbody>
-          <tr><td>0</td><td>11</td><td>5</td><td>34</td><td>34 &lt; 71, so low = 6</td></tr>
-          <tr><td>6</td><td>11</td><td>8</td><td>63</td><td>63 &lt; 71, so low = 9</td></tr>
-          <tr><td>9</td><td>11</td><td>10</td><td>80</td><td>80 &gt; 71, so high = 9</td></tr>
-          <tr><td>9</td><td>9</td><td>9</td><td>71</td><td>Found, so return 9</td></tr>
+          <tr><td>0</td><td>11</td><td>5</td><td>34</td><td>34 &lt; 71</td></tr>
+          <tr><td>6</td><td>11</td><td>8</td><td>63</td><td>63 &lt; 71</td></tr>
+          <tr><td>9</td><td>11</td><td>10</td><td>80</td><td>80 &gt; 71</td></tr>
+          <tr><td>9</td><td>9</td><td>9</td><td>71</td><td>71 = 71</td></tr>
         </tbody>
       </table></div>
-      <p>Binary search needed 4 checks. Linear search would have needed 10, for indexes 0 to 9.</p>
+      <p>The search returns 9. Binary search needed 4 checks. Linear search would have needed 10, for indexes 0 to 9.</p>
 
       <h3>The steps of binary search</h3>
       <p>The example above followed the same three steps every time. Use them when you trace binary search on paper.</p>
@@ -462,32 +462,33 @@ const quiz = [
 
       <div class="paper flow gap-above" data-toc="Problem 2">
         <p class="note-label">Problem 2</p>
-        <p>Binary search runs on <code>{'{'}2, 6, 11, 17, 23, 29, 35, 40, 48, 52{'}'}</code>, which has indexes 0 to 9. Fill in a table with the columns low, high, mid, arr[mid], and Then, for (a) the target 11 and (b) the target 50. The first row of (a) is done for you.</p>
+        <p>Binary search runs on <code>{'{'}2, 6, 11, 17, 23, 29, 35, 40, 48, 52{'}'}</code>, which has indexes 0 to 9. Fill in a table with the columns low, high, mid, arr[mid], and Compare, for (a) the target 11 and (b) the target 50. In the Compare column, write how arr[mid] compares with the target, using &lt;, &gt;, or =. Below each table, write the value that the search returns. The first row of (a) is done for you.</p>
         <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Then</th></tr></thead>
-          <tbody><tr><td>0</td><td>9</td><td>4</td><td>23</td><td>23 &gt; 11, so high = 3</td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+          <thead><tr><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Compare</th></tr></thead>
+          <tbody><tr><td>0</td><td>9</td><td>4</td><td>23</td><td>23 &gt; 11</td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
         </table></div>
         <details class="reveal"><summary>Show the answer</summary><div class="flow">
           <p><b>(a) The target 11</b></p>
           <div class="tbl-wrap"><table class="tbl">
-            <thead><tr><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Then</th></tr></thead>
+            <thead><tr><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Compare</th></tr></thead>
             <tbody>
-              <tr><td>0</td><td>9</td><td>4</td><td>23</td><td>23 &gt; 11, so high = 3</td></tr>
-              <tr><td>0</td><td>3</td><td>1</td><td>6</td><td>6 &lt; 11, so low = 2</td></tr>
-              <tr><td>2</td><td>3</td><td>2</td><td>11</td><td>Found, so return 2</td></tr>
+              <tr><td>0</td><td>9</td><td>4</td><td>23</td><td>23 &gt; 11</td></tr>
+              <tr><td>0</td><td>3</td><td>1</td><td>6</td><td>6 &lt; 11</td></tr>
+              <tr><td>2</td><td>3</td><td>2</td><td>11</td><td>11 = 11</td></tr>
             </tbody>
           </table></div>
+          <p>The search returns 2.</p>
           <p><b>(b) The target 50</b></p>
           <div class="tbl-wrap"><table class="tbl">
-            <thead><tr><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Then</th></tr></thead>
+            <thead><tr><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Compare</th></tr></thead>
             <tbody>
-              <tr><td>0</td><td>9</td><td>4</td><td>23</td><td>23 &lt; 50, so low = 5</td></tr>
-              <tr><td>5</td><td>9</td><td>7</td><td>40</td><td>40 &lt; 50, so low = 8</td></tr>
-              <tr><td>8</td><td>9</td><td>8</td><td>48</td><td>48 &lt; 50, so low = 9</td></tr>
-              <tr><td>9</td><td>9</td><td>9</td><td>52</td><td>52 &gt; 50, so high = 8</td></tr>
-              <tr><td>9</td><td>8</td><td>—</td><td>—</td><td>low &gt; high, so return -1</td></tr>
+              <tr><td>0</td><td>9</td><td>4</td><td>23</td><td>23 &lt; 50</td></tr>
+              <tr><td>5</td><td>9</td><td>7</td><td>40</td><td>40 &lt; 50</td></tr>
+              <tr><td>8</td><td>9</td><td>8</td><td>48</td><td>48 &lt; 50</td></tr>
+              <tr><td>9</td><td>9</td><td>9</td><td>52</td><td>52 &gt; 50</td></tr>
             </tbody>
           </table></div>
+          <p>After the last row, low is 9 and high is 8. Low is now bigger than high, so nothing is left to check, and the search returns -1.</p>
         </div></details>
       </div>
 

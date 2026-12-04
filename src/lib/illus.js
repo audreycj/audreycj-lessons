@@ -1827,7 +1827,7 @@ export function setTrapPic(n) {
     + `<rect x="196" y="22" width="128" height="30" rx="7" fill="#e3f1ef" stroke="#0e6b63" stroke-width="2"/>` + sT(260, 43, '✓ {1, 2, 3}', { mono: true, size: 13, w: 700, fill: '#0b544e' })
     + `<rect x="196" y="64" width="128" height="30" rx="7" fill="#f8dcd8" stroke="#b23a33" stroke-width="2" stroke-dasharray="5 4"/>` + sT(260, 85, '✗ {1, 2, 2, 3}', { mono: true, size: 13, w: 700, fill: '#b23a33' })
     + `<line x1="214" y1="79" x2="306" y2="79" stroke="#b23a33" stroke-width="1.8"/>` + sT(260, 116, '2 is written only once', { size: 11.5, w: 700, fill: '#37474a' }));
-  if (n === 3) return trapSvg(130, 'A = 1, 2 and B = 1, 2 drawn as one circle (same values), nothing shaded. A minus B leaves nothing, so the answer is the empty set, written as empty braces or the symbol for the empty set.',
+  if (n === 3) return trapSvg(130, 'A = 1, 2 and B = 1, 2 drawn as one circle (same values), nothing shaded. A minus B leaves nothing, so the answer is the empty set, written as empty curly brackets or the symbol for the empty set.',
     `<circle cx="82" cy="58" r="44" fill="#fbfaf6" stroke="#1b2a2e" stroke-width="2"/>` + sT(38, 18, 'A, B', { size: 13, w: 800, fill: '#37474a' })
     + sT(82, 63, '1  2', { mono: true, size: 13, w: 700 }) + sT(82, 122, 'A = {1, 2}, B = {1, 2}', { size: 13 })
     + `<line x1="140" y1="58" x2="186" y2="58" stroke="#1b2a2e" stroke-width="2"/><path d="M178 52 L187 58 L178 64" fill="none" stroke="#1b2a2e" stroke-width="2"/>`
@@ -4257,7 +4257,7 @@ export function arrMakePic() {
     return s;
   };
   let b = '';
-  b += row(22, 'int[] arr = {19, 3, 42, 7, 56};', [19, 3, 42, 7, 56], [], 'Values in braces: Java counts them (5 slots).');
+  b += row(22, 'int[] arr = {19, 3, 42, 7, 56};', [19, 3, 42, 7, 56], [], 'In curly brackets, Java counts 5 values.');
   b += row(150, 'int[] scores = new int[5];', [0, 0, 0, 0, 0], ['zero', 'zero', 'zero', 'zero', 'zero'], 'new int[5]: 5 empty slots. Each starts at 0.');
   b += row(278, 'scores[0] = 92;', [92, 0, 0, 0, 0], ['hot', 'zero', 'zero', 'zero', 'zero'], 'Store 92 in slot 0. The others stay 0.');
   b += `<path d="M50 384 L50 392 L290 392 L290 384" fill="none" stroke="#e8662e" stroke-width="2"/>`;
