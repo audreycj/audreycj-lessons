@@ -57,7 +57,7 @@ export const terms = [
         { series: 'Network and Internet security · Lesson 2 of 2', title: 'Malware, scams, and staying safe', href: '/it110/online-threats/', status: 'live', blurb: 'Viruses, worms, Trojan horses, ransomware, and botnets; phishing and other scams and their red flags; cyberbullying and staying safe; Philippine laws and hotline 1326.' },
         { series: 'Information systems and system development · Lesson 1 of 2', title: 'Information systems', href: '/it110/info-systems/', status: 'live', blurb: 'What an information system is and its six parts; who uses it at each level of an organization; and the common types, such as TPS, MIS, DSS, EIS, ERP, CAD, and AI systems.' },
         { series: 'Information systems and system development · Lesson 2 of 2', title: 'System development', href: '/it110/sys-dev/', status: 'live', blurb: 'The people who build information systems; the six stages of the SDLC and the Phoenix pay system case; and today\'s approaches, such as Agile, Scrum, Kanban, and DevOps.' },
-        { title: 'Databases and database management systems', href: '/it110/databases/', status: 'soon' },
+        { series: 'Databases and database management systems · Lesson 1 of 2', title: 'Databases and data concepts', href: '/it110/databases/', status: 'soon', preview: true, blurb: 'What a database and a DBMS are and who works with them; the data hierarchy, entities, relationships, and keys; data definition; and data integrity, security, and privacy, with the Comeleak case.' },
         { title: 'Security, privacy, intellectual property, and ethics', href: '/it110/ethics/', status: 'soon' },
       ] },
     ],

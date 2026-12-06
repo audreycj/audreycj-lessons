@@ -1499,3 +1499,6 @@ export function versionControlPic() {
   const ALT = 'A made-up code-hosting website in dark mode, showing the commit history of the canteen pre-order app on the main branch. Commits are grouped by date: Add e-wallet payment by joy-reyes on Dec 2 (its check failed); Show sold-out meals by mia-santos and Fix pickup time on receipt by ben-cruz on Dec 1; Add the order screen by mia-santos on Nov 28. The selected commit shows one changed file, order-page.js, with the line pay(total, "cash") removed in red and pay(total, wallet) added in green. A red box says 1 check failed because orders cannot be paid, with a Revert this commit button.';
   return wrap(780, ly + 3 * 30 + 16, ALT, g);
 }
+
+// chat 84: shared drawing helpers for the Databases lessons (it110-db-pics.js imports these)
+export const KIT = { INK, SOFT, MUTED, LINE, WASH, BLUE, BLUE2, BLUEW, ORANGE, ORANGEW, ORANGEI, GREEN, GREENW, GREENI, RED, REDW, AMBER, AMBERW, WOOD, WOOD2, WOODT, FONT, STUDENTS, MANAGER, esc, T, R, L, C, E, P, G, clip, wrap, ARR, pill, pillW, lead, strip, head, shadeOf, person, who, stander, counter, wallClock, form, folderStack, cabinet, monitor, keyboard, mouse, laptop, phone, rack, dataCard, cloud, card, shadow, appWin, browser, btn, badge, bar, checkMark, smallTag, zoomLines, speech, docCard, tabletD, scenePanel, tray, clipboard };

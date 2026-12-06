@@ -100,6 +100,9 @@ export const photos = {
   logoIETF: { src: 'https://upload.wikimedia.org/wikipedia/commons/0/0c/Internet_Engineering_Task_Force_logo.svg', w: 512, h: 293, page: C + 'Internet_Engineering_Task_Force_logo.svg', lic: 'Public domain', by: 'Internet Engineering Task Force', lh: '3rem', alt: 'IETF logo' },
   logoW3C: { src: 'https://upload.wikimedia.org/wikipedia/commons/e/ed/W3C%C2%AE_Icon.svg', w: 512, h: 244, page: C + 'W3C%C2%AE_Icon.svg', lic: 'Public domain', by: 'World Wide Web Consortium', lh: '2.1rem', alt: 'W3C logo' },
   logoISOC: { src: 'https://upload.wikimedia.org/wikipedia/commons/f/f5/Internet_Society_logo.svg', w: 548, h: 183, page: C + 'Internet_Society_logo.svg', lic: 'Public domain', by: 'Internet Society', lh: '2.2rem', alt: 'Internet Society (ISOC) logo' },
+  // chat 84 (Databases Lesson 1)
+  cardCatalog: { src: T + 'd/d0/Copyright_Card_Catalog_Files.jpg/500px-Copyright_Card_Catalog_Files.jpg', w: 500, h: 375, page: C + 'Copyright_Card_Catalog_Files.jpg', lic: 'Public domain', by: 'Michael Holley', alt: 'Rows of card catalog drawers at the Library of Congress. Each drawer holds paper cards with copyright records.' },
+  comelecHq: { src: T + 'a/a5/Palacio_del_Gobernador_in_February_2026.jpg/500px-Palacio_del_Gobernador_in_February_2026.jpg', w: 500, h: 327, page: C + 'Palacio_del_Gobernador_in_February_2026.jpg', lic: 'CC BY-SA 4.0', by: 'Sean Ronquillo (Ubediplomacy)', alt: 'The Palacio del Gobernador in Intramuros, Manila, the main office of the Commission on Elections.' },
 };
 const LIC = {
   'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/', 'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
