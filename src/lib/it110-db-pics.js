@@ -583,3 +583,158 @@ export function comeleakPic() {
   b += R(28, TY + 90, 664, 26, { r: 7, f: REDW }) + T(360, TY + 107.5, '75,302,683 records were exposed from the Precinct Finder database alone.', { size: 12, w: 800, c: RED, a: 'middle' });
   return wrap(W, H, 'The Comeleak case. Left, a drawing of a precinct finder page in 2016, where a voter types the last name, first name, and date of birth, and sees only the precinct number and the polling place. Right, some fields stored for each voter, with made-up values: full name, date of birth, address, birthplace, civil status, gender, disability, voter ID number, registration number, and precinct number. Only the precinct number was shown on the page. All of these fields were stored, and all leaked. Timeline: March 27, 2016, hackers deface the COMELEC website; soon after, another group posts the voter data online; April 20 and 28, the NBI arrests two suspects; December 28, 2016, the NPC decides the case. 75,302,683 records were exposed from the Precinct Finder database alone.', b);
 }
+
+/* ---------- chat 85, round 3: linking tables + worked example (library) ---------- */
+const panel = (x, y, w, h, ok, title) => shadow(x, y, w, h, 12) + R(x, y, w, h, { r: 12, f: '#fff', s: ok ? GREEN : LINE, sw: ok ? 1.6 : 1.2 }) + (ok ? checkMark(x + 24, y + 24, 10) : xMark(x + 24, y + 24, 10)) + T(x + 42, y + 29, title, { size: 13.5, w: 800 });
+// why Students and Meals are not linked directly
+export function mnPic() {
+  const W = 780, H = 744;
+  let b = R(0, 0, W, H, { r: 16, f: WASH });
+  // try 1
+  b += panel(16, 16, 366, 262, false, 'Try 1. meal_id in Students');
+  b += tbl(34, 58, 'Students', [['student_no', 92], ['name', 88], ['meal_1', 74], ['meal_2', 76]], [['2025-0457', 'Ana Cruz', 'M03', 'M01'], ['2025-0611', 'Ben Reyes', 'M03', '']], { rh: 30 });
+  b += T(36, 206, 'Ana ordered two meals, so she needs two', { size: 12.5, w: 600, c: SOFT }) + T(36, 226, 'columns. How many columns are needed', { size: 12.5, w: 600, c: SOFT }) + T(36, 246, 'for 30 meals? No one knows.', { size: 12.5, w: 700, c: RED });
+  // try 2
+  b += panel(398, 16, 366, 262, false, 'Try 2. Repeat the student');
+  const c2 = [['student_no', 88], ['name', 80], ['phone', 110], ['meal', 52]];
+  b += tbl(416, 58, 'Students', c2, [['2025-0457', 'Ana Cruz', '0918 555 7781', 'M03'], ['2025-0457', 'Ana Cruz', '0918 555 7781', 'M01'], ['2025-0611', 'Ben Reyes', '0927 555 0388', 'M03']], { rh: 28 });
+  b += R(417.5, 58 + 26 + 28 * 2 + 1.5, 275, 25, { r: 4, f: 'none', s: GOLD, sw: 2.2 });
+  b += T(418, 226, 'Ana\'s name and number are stored again', { size: 12.5, w: 600, c: SOFT }) + T(418, 246, 'for every meal. This is data redundancy.', { size: 12.5, w: 700, c: RED });
+  // the answer
+  const PY = 294;
+  b += panel(16, PY, 748, 434, true, 'The answer. A linking table in the middle');
+  const rh = 28;
+  b += tbl(40, PY + 58, 'Students', [['student_no', 100], ['name', 92]], [['2025-0457', 'Ana Cruz'], ['2025-0611', 'Ben Reyes']], { rh });
+  b += tbl(548, PY + 58, 'Meals', [['meal_id', 80], ['meal_name', 112]], [['M01', 'Pancit'], ['M03', 'Adobo rice']], { rh });
+  // no line between Students and Meals
+  const ny = PY + 72;
+  b += L(244, ny, 536, ny, '#b3bcc9', 1.6, '6 6') + xMark(390, ny, 11);
+  b += T(390, ny + 30, 'No line here.', { size: 12.5, w: 800, c: RED, a: 'middle' }) + T(390, ny + 48, 'Neither table holds the other\'s key.', { size: 12, w: 600, c: SOFT, a: 'middle' });
+  // Orders below, in the middle
+  const OX = 215, OY = PY + 214, OW = 350;
+  b += tbl(OX, OY, 'Orders (linking table)', [['order_no', 86], ['student_no', 106], ['meal_id', 86], ['pickup', 72]], [['1043', '2025-0457', 'M03', '11:50'], ['1044', '2025-0457', 'M01', '12:10'], ['1045', '2025-0611', 'M03', '11:50']], { rh, head: BLUE });
+  const cy = OY + 13, sb = PY + 58 + 26 + rh * 3; // Students/Meals table bottom
+  // Students -> Orders: down from Students, then right into Orders ("one" bars on the vertical part)
+  b += P(`M136 ${sb} L136 ${cy} L${OX} ${cy}`, 'none', INK, 1.8) + L(128, sb + 12, 144, sb + 12, INK, 1.8) + L(128, sb + 18, 144, sb + 18, INK, 1.8) + many(OX, cy, 1);
+  b += P(`M644 ${sb} L644 ${cy} L${OX + OW} ${cy}`, 'none', INK, 1.8) + L(636, sb + 12, 652, sb + 12, INK, 1.8) + L(636, sb + 18, 652, sb + 18, INK, 1.8) + many(OX + OW, cy, -1);
+  b += T(150, sb + 44, 'places', { size: 12, w: 700, c: SOFT }) + T(630, sb + 44, 'is in', { size: 12, w: 700, c: SOFT, a: 'end' });
+  b += T(40, PY + 386, 'Each record of Orders links one student and one meal, so Ana and each meal are stored once.', { size: 12.5, w: 600, c: SOFT });
+  b += T(40, PY + 408, 'The many-to-many relationship becomes two one-to-many relationships.', { size: 12.5, w: 700, c: GREENI });
+  return wrap(W, H, 'Why Students and Meals are not linked directly. Try 1, wrong: the Students table gets meal_1 and meal_2 columns because Ana ordered two meals; no one knows how many columns are needed for 30 meals. Try 2, wrong: the Students table repeats Ana\'s student number, name, and phone for every meal, which is data redundancy. The answer: Students and Meals at the top with no line between them, crossed out, because neither table holds the other\'s key. Orders, the linking table, is below in the middle, with a line from Students to Orders labeled places and a line from Meals to Orders labeled is in, each with one at the top table and many at Orders. Each record of Orders links one student and one meal, so the many-to-many relationship becomes two one-to-many relationships.', b);
+}
+
+// worked example: from one library logbook to linked tables (StepShow, 5 steps)
+const LOG = [['Dec 1', '2025-0457', 'Ana Cruz', 'BSIT 1A', 'Noli Me Tangere', 'José Rizal', 'Dec 8'],
+  ['Dec 2', '2025-0457', 'Ana Cruz', 'BSIT 1A', 'Florante at Laura', 'F. Balagtas', 'Dec 9'],
+  ['Dec 3', '2025-0723', 'Carla Diaz', 'BSIT 1B', 'El Filibusterismo', 'José Rizal', 'Dec 10'],
+  ['Dec 9', '2025-0611', 'Ben Reyes', 'BSIT 1A', 'Noli Me Tangere', 'José Rizal', 'Dec 16']];
+const LOGH = ['Date', 'Student no.', 'Name', 'Section', 'Book title', 'Author', 'Due date'];
+const LOGW = [52, 84, 82, 66, 132, 96, 64];
+const GRP = [2, 0, 0, 0, 1, 1, 2]; // 0 student, 1 book, 2 borrowing
+const GF = [ORANGEW, BLUEW, GREENW], GS = [ORANGE, BLUE, GREEN], GI = [ORANGEI, '#1c4479', GREENI];
+const LIB_T = ['Start with the list', 'Ask what each column describes', 'Make the tables, IDs, and keys', 'Draw the ER diagram', 'Define the fields'];
+const logbook = (x, y, hl) => {
+  const w = LOGW.reduce((a, c) => a + c, 0), rh = 34;
+  let g = shadow(x, y, w + 20, 36 + rh * 5 + 10, 8) + R(x, y, w + 20, 36 + rh * 5 + 10, { r: 6, f: '#fffdf5', s: '#d9cfb8', sw: 1.2 });
+  g += T(x + 14, y + 23, 'Library logbook', { size: 13, w: 800, c: '#6b5a3a' }) + L(x + 10, y + 34, x + w + 10, y + 34, '#d9cfb8', 1);
+  let cx = x + 10;
+  LOGH.forEach((t, j) => { g += T(cx + 6, y + 36 + rh / 2 + 4, t, { size: 11, w: 800, c: '#6b5a3a' }); cx += LOGW[j]; });
+  g += L(x + 10 + LOGW[0] - 2, y + 34, x + 10 + LOGW[0] - 2, y + 36 + rh * 5 + 8, '#e7a3a3', 1.2);
+  LOG.forEach((r, i) => {
+    const ry = y + 36 + rh * (i + 1);
+    g += L(x + 10, ry, x + w + 10, ry, '#b9d3ee', 1);
+    let rx = x + 10;
+    r.forEach((t, j) => {
+      const h = hl && hl(i, j);
+      if (h) g += R(rx + 1, ry + 3, LOGW[j] - 3, rh - 6, { r: 4, f: h.f, s: h.s, sw: 1.4 });
+      g += T(rx + 6, ry + rh / 2 + 4.5, t, { size: 11.5, w: 500, c: INK });
+      rx += LOGW[j];
+    });
+  });
+  return g;
+};
+export function libStep(i) {
+  const W = 680, H = 470;
+  let b = R(0, 0, W, H, { r: 16, f: WASH }) + KIT.head(18, 14, i + 1, LIB_T[i]);
+  if (i === 0) {
+    const repA = (r, j) => (r <= 1 && j >= 1 && j <= 3) ? { f: AMBERW, s: GOLD } : null;
+    const repB = (r, j) => ((r === 0 || r === 3) && (j === 4 || j === 5)) ? { f: BLUEW, s: BLUE } : null;
+    b += logbook(18, 56, (r, j) => repA(r, j) || repB(r, j));
+    const ky = 300;
+    b += R(18, ky, 644, 110, { r: 12, f: '#fff', s: LINE, sw: 1.2 });
+    b += R(36, ky + 22, 28, 18, { r: 4, f: AMBERW, s: GOLD, sw: 1.4 }) + T(76, ky + 36, 'Ana\'s student number, name, and section are written twice.', { size: 13, w: 600 });
+    b += R(36, ky + 62, 28, 18, { r: 4, f: BLUEW, s: BLUE, sw: 1.4 }) + T(76, ky + 76, 'The book Noli Me Tangere and its author are written twice.', { size: 13, w: 600 });
+    b += strip(18, 424, 644, ['Data that repeats shows a thing that needs its own table.'], 'note');
+  } else if (i === 1) {
+    b += logbook(18, 56, (r, j) => ({ f: GF[GRP[j]], s: GF[GRP[j]] }));
+    const gy = 300, bw = 204;
+    [['Describes the student', 'Students', ['student_no', 'name', 'section']], ['Describes the book', 'Books', ['title', 'author']], ['Describes one borrowing', 'Borrowings', ['date_borrowed', 'due_date']]].forEach(([q, t, fs], k) => {
+      const x = 18 + k * (bw + 16);
+      b += R(x, gy, bw, 110, { r: 12, f: GF[k], s: GS[k], sw: 1.4 }) + T(x + 14, gy + 22, q, { size: 11.5, w: 700, c: GI[k] }) + T(x + 14, gy + 46, t + ' table', { size: 15, w: 800 });
+      fs.forEach((f, m) => { b += T(x + 14, gy + 70 + m * 17, f, { size: 12, w: 600, mono: true, c: INK }); });
+    });
+    b += strip(18, 424, 644, ['Each line of the logbook is one borrowing, so it becomes one record of Borrowings.'], 'note');
+  } else if (i === 2) {
+    b += tbl(18, 56, 'Students', [['student_no', 112], ['name', 102], ['section', 82]], [['2025-0457', 'Ana Cruz', 'BSIT 1A'], ['2025-0611', 'Ben Reyes', 'BSIT 1A'], ['2025-0723', 'Carla Diaz', 'BSIT 1B']], { rh: 26, keys: ['PK'], head: ORANGEI });
+    b += tbl(334, 56, 'Books', [['book_id', 86], ['title', 140], ['author', 102]], [['B101', 'Noli Me Tangere', 'José Rizal'], ['B102', 'El Filibusterismo', 'José Rizal'], ['B103', 'Florante at Laura', 'F. Balagtas']], { rh: 26, keys: ['PK'], head: '#1c4479' });
+    b += tbl(18, 220, 'Borrowings', [['borrow_no', 110], ['student_no', 132], ['book_id', 104], ['date_borrowed', 156], ['due_date', 142]], [['1', '2025-0457', 'B101', 'Dec 1', 'Dec 8'], ['2', '2025-0457', 'B103', 'Dec 2', 'Dec 9'], ['3', '2025-0723', 'B102', 'Dec 3', 'Dec 10'], ['4', '2025-0611', 'B101', 'Dec 9', 'Dec 16']], { rh: 26, keys: ['PK', 'FK', 'FK'], head: GREENI });
+    b += T(662, 210, 'The library had no book IDs, so B101, B102, and B103 are made up.', { size: 11.5, w: 700, c: '#1c4479', a: 'end' });
+    b += T(18, 400, 'borrow_no is made up too. Each new borrowing gets the next number.', { size: 11.5, w: 700, c: GREENI });
+    b += strip(18, 424, 644, ['Borrowings keeps student_no and book_id, not the name or the title.'], 'ok');
+  } else if (i === 3) {
+    b += ent(18, 56, 170, 'Students', [['PK', 'student_no'], ['', 'name'], ['', 'section']]);
+    b += ent(255, 56, 170, 'Borrowings', [['PK', 'borrow_no'], ['FK', 'student_no'], ['FK', 'book_id'], ['', 'date_borrowed'], ['', 'due_date']]);
+    b += ent(492, 56, 170, 'Books', [['PK', 'book_id'], ['', 'title'], ['', 'author']]);
+    const y = 113;
+    b += L(188, y, 255, y, INK, 1.8) + one(188, y, -1) + many(255, y, 1) + L(425, y, 492, y, INK, 1.8) + many(425, y, -1) + one(492, y, 1);
+    b += T(221.5, y - 14, 'makes', { size: 12, w: 700, c: SOFT, a: 'middle' }) + T(458.5, y - 14, 'is in', { size: 12, w: 700, c: SOFT, a: 'middle' });
+    const qy = 248;
+    b += R(18, qy, 644, 162, { r: 12, f: '#fff', s: LINE, sw: 1.2 }) + T(36, qy + 26, 'Two questions for the line between Students and Borrowings', { size: 13, w: 800 });
+    b += T(36, qy + 54, 'Can one student make many borrowings?', { size: 12.5, w: 600, c: SOFT }) + T(400, qy + 54, 'Yes. "Many" at Borrowings.', { size: 12.5, w: 700, c: GREENI });
+    b += T(36, qy + 78, 'Can one borrowing belong to many students?', { size: 12.5, w: 600, c: SOFT }) + T(400, qy + 78, 'No. "One" at Students.', { size: 12.5, w: 700, c: GREENI });
+    b += L(36, qy + 96, 644, qy + 96, '#e1e6ed', 1);
+    b += T(36, qy + 120, 'Quick check. The "many" end is always at the table with the foreign key.', { size: 12.5, w: 700, c: BLUE });
+    b += T(36, qy + 144, 'Students and Books have no line, because no foreign key links them directly.', { size: 12.5, w: 700, c: BLUE });
+    b += strip(18, 424, 644, ['Students and Books are many-to-many, through Borrowings.'], 'ok');
+  } else {
+    b += tbl(18, 56, 'Data definition of the Borrowings table', [['Field name', 150], ['Data type', 116], ['Field size', 100], ['Required', 96], ['Validation rule', 182]],
+      [['borrow_no', 'Number', '–', 'Yes', '> 0'], ['student_no', 'Text', '9', 'Yes', '–'], ['book_id', 'Text', '4', 'Yes', '–'], ['date_borrowed', 'Date', '–', 'Yes', '–'], ['due_date', 'Date', '–', 'Yes', '> date_borrowed']], { rh: 34, size: 12.5 });
+    const ny = 304;
+    b += R(18, ny, 644, 106, { r: 12, f: '#fff', s: LINE, sw: 1.2 });
+    b += T(36, ny + 28, 'Field size is only for text fields. 2025-0457 has 9 characters, and B101 has 4.', { size: 12.5, w: 600, c: SOFT });
+    b += T(36, ny + 54, 'Write a dash (–) when a field has no size or no rule.', { size: 12.5, w: 600, c: SOFT });
+    b += T(36, ny + 80, 'The rule "> date_borrowed" stops a due date that is before the borrowing date.', { size: 12.5, w: 700, c: INK });
+    b += strip(18, 424, 644, ['The data definition is done before any record is entered.'], 'note');
+  }
+  const alt = [
+    'Step 1. A paper library logbook with the columns date, student number, name, section, book title, author, and due date, and four lines. Ana Cruz\'s student number, name, and section are highlighted because they are written twice. The book Noli Me Tangere and its author are highlighted because they are written twice.',
+    'Step 2. The logbook columns are colored in three groups. Student number, name, and section describe the student and go to the Students table. Book title and author describe the book and go to the Books table. Date and due date describe one borrowing and go to the Borrowings table. Each line of the logbook becomes one record of Borrowings.',
+    'Step 3. Three tables with records. Students has student_no as primary key, name, and section. Books has book_id as primary key, made up as B101, B102, and B103, with title and author. Borrowings has borrow_no as primary key, student_no and book_id as foreign keys, date_borrowed, and due_date, with four records. Borrowings keeps student_no and book_id, not the name or the title.',
+    'Step 4. The ER diagram. Students with student_no, name, and section. Borrowings with borrow_no, student_no and book_id as foreign keys, date_borrowed, and due_date. Books with book_id, title, and author. One student makes many borrowings; one book is in many borrowings. Two questions decide the marks: can one student make many borrowings, yes, so many at Borrowings; can one borrowing belong to many students, no, so one at Students. The many end is always at the table with the foreign key. Students and Books have no line, because no foreign key links them directly.',
+    'Step 5. The data definition of the Borrowings table. borrow_no is a number, required, with the rule greater than 0. student_no is text of size 9, required. book_id is text of size 4, required. date_borrowed is a date, required. due_date is a date, required, with the rule greater than date_borrowed. Field size is only for text fields. A dash means no size or no rule.',
+  ][i];
+  return wrap(W, H, alt, b);
+}
+
+// the parts of an ER diagram, pointed out on one Students-Orders pair
+export function erPartsPic() {
+  const W = 700, H = 318;
+  let b = R(0, 0, W, H, { r: 16, f: WASH });
+  b += ent(60, 96, 170, 'Students', [['PK', 'student_no'], ['', 'name'], ['', 'phone']]);
+  b += ent(470, 96, 170, 'Orders', [['PK', 'order_no'], ['FK', 'student_no'], ['FK', 'meal_id'], ['', 'pickup_time']]);
+  const y = 156;
+  b += L(230, y, 470, y, INK, 2) + one(230, y, -1) + many(470, y, 1) + T(350, y - 14, 'places', { size: 13, w: 700, c: SOFT, a: 'middle' });
+  const lead = (x1, y1, x2, y2) => L(x1, y1, x2, y2, ORANGE, 1.4, '4 3') + C(x1, y1, 4, ORANGE);
+  const lab = (x, yy, t, sub, a = 'middle') => T(x, yy, t, { size: 13.5, w: 800, c: ORANGEI, a }) + T(x, yy + 18, sub, { size: 12, w: 600, c: SOFT, a });
+  // box
+  b += lead(145, 92, 145, 58) + lab(145, 32, 'Box', 'one entity, which becomes a table');
+  // verb
+  b += lead(350, 128, 350, 58) + lab(350, 32, 'Verb', 'the name of the relationship');
+  // line
+  b += lead(350, y + 2, 350, 214) + lab(350, 234, 'Line', 'a relationship between two boxes');
+  // one mark
+  b += lead(245, y + 10, 190, 268) + lab(190, 288, 'One', 'two short bars');
+  // many mark
+  b += lead(460, y + 10, 520, 268) + lab(520, 288, 'Many', 'the crow\'s foot');
+  return wrap(W, H, 'The parts of an ER diagram, shown on two boxes, Students and Orders. Each box is one entity, which becomes a table. The line between them is a relationship between two boxes. The verb places on the line is the name of the relationship. Two short bars at the Students end mean one. The crow\'s foot at the Orders end means many.', b);
+}

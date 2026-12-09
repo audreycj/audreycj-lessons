@@ -10,7 +10,7 @@ import { photo, photoCredits } from '../../data/it110-photos.js';
 import { canteenStep } from '../../lib/it110-is-pics.js';
 import { dbTable } from '../../lib/it110-illus.js';
 import { dbmsPic } from '../../lib/it110-app-pics.js';
-import { filesPic, onePlacePic, dbDefPic, dbUsersPic, hierarchyPic, relKindsPic, keysPic, erPic, dataDictPic, integrityStep, accessPic, privacyPic, comeleakPic } from '../../lib/it110-db-pics.js';
+import { filesPic, onePlacePic, dbDefPic, dbUsersPic, hierarchyPic, relKindsPic, keysPic, erPic, dataDictPic, integrityStep, accessPic, privacyPic, comeleakPic, mnPic, libStep, erPartsPic } from '../../lib/it110-db-pics.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const SD = base + '/it110/sys-dev/';
 const AS = base + '/it110/application-software/';
@@ -26,13 +26,25 @@ const encPeek = '<p>From <b>Keeping intruders out</b>, Part 4: encryption scramb
 const dpaPeek = '<p>From <b>Malware, scams, and staying safe</b>, Part 4: the Data Privacy Act of 2012 (Republic Act 10173) protects the personal information that schools, companies, and government offices collect. The National Privacy Commission (NPC) enforces it.</p>';
 // Back-references inside this lesson
 const filesPeek = '<p>From Part 1: before the canteen app, the canteen, the cashier, and the registrar each kept their own copy of Ana\'s phone number. When she changed her number, the copies no longer matched.</p>' + filesPic();
-const keysPeek = '<p>From Part 2: a foreign key is a field in one table that holds the primary key of a record in another table. In the Orders table, student_no and meal_id are foreign keys.</p>' + keysPic();
-const ruleBackPeek = '<p>From Part 3: a validation rule is a condition that every value in a field must meet. The stock field of the Meals table has the rule >= 0.</p>' + dataDictPic();
+const keysPeek = '<p>From Part 2: a foreign key is a field in one table that holds the primary key of a record in another table. In the Orders table, <code>student_no</code> and <code>meal_id</code> are foreign keys.</p>' + keysPic();
+const ruleBackPeek = '<p>From Part 3: a validation rule is a condition that every value in a field must meet. The <code>stock</code> field of the Meals table has the rule >= 0.</p>' + dataDictPic();
 const relPeek = '<p>From Part 2: in a many-to-many relationship, each record in one table can be linked to many records in the other table, and the other way around. Students and meals are many-to-many.</p>' + relKindsPic();
+
+const erBackPeek = '<p>From Part 2: in an ER diagram, each box is a table and each line stands for a foreign key. The "many" end of a line is at the table that holds the foreign key.</p>' + erPic();
+const mnBackPeek = '<p>From Part 2: a relational database cannot link two tables directly in a many-to-many relationship, so a linking table goes in the middle. Each of its records links one record from each side.</p>' + mnPic();
+
+// Part 5: worked example, from one list to linked tables (StepShow)
+const libSteps = [0, 1, 2, 3, 4].map((i) => ({ pic: libStep(i), say: [
+  'The school library writes every borrowing in a logbook. Look for data that is written more than once. Ana Cruz borrowed two books, so her student number, name, and section appear twice. Noli Me Tangere was borrowed twice, so its title and author appear twice. Data that repeats belongs to a thing, such as a student or a book, that needs its own table. (José Rizal also appears in line 3, but there he is the author of a different book, so that is not the same book written twice.)',
+  'For each column, ask "What does this column describe?" Student number, name, and section describe the student, so they go to the Students table. Book title and author describe the book, so they go to the Books table. Date and due date describe one borrowing, so they go to the Borrowings table. Each line of the logbook is one borrowing, so each line becomes one record of Borrowings.',
+  'Every table needs a primary key. Students already have a student number, so <code>student_no</code> is the primary key of Students. The library has no book numbers, so the designer makes up <code>book_id</code> (B101, B102, B103). Each borrowing gets a <code>borrow_no</code>. Borrowings stores <code>student_no</code> and <code>book_id</code> as foreign keys, instead of the name and the title. So Ana\'s name is stored once, and Noli Me Tangere is stored once.',
+  'Draw one box for each table, with its fields and the PK and FK marks. Draw a line between two tables only when one table holds a foreign key of the other. Borrowings holds <code>student_no</code> and <code>book_id</code>, so it has a line to Students and a line to Books, with the "many" end at Borrowings. Students and Books have no line, because neither one holds the other\'s key.',
+  'Last, describe each field of the tables. Choose the data type, give a field size to each text field, mark which fields are required, and add validation rules. The rule <code>&gt; date_borrowed</code> stops a due date that is earlier than the borrowing date.',
+][i] }));
 
 // Part 4: the sold-out check (StepShow)
 const integritySteps = [0, 1, 2, 3].map((i) => ({ pic: integrityStep(i), say: [
-  'Adobo rice has only 1 serving left. When the database designer defined the Meals table, she gave the stock field the validation rule ">= 0", which means that the stock can never be less than zero.',
+  'Adobo rice has only 1 serving left. When the database designer defined the Meals table, she gave the <code>stock</code> field the validation rule <code>&gt;= 0</code>, which means that the stock can never be less than zero.',
   'Ana taps Order. The DBMS computes the new stock, 1 − 1 = 0. Zero meets the rule, so the DBMS saves Ana\'s order 1043 and changes the stock to 0.',
   'One second later, Ben taps Order on a screen that still shows "1 left". The new stock would be 0 − 1 = −1. This breaks the rule, so the DBMS refuses the change.',
   'Ben\'s app shows "Sold out", and he chooses another meal. The stock is still 0, and only Ana\'s order is saved. The kitchen will not be asked to cook a meal that does not exist.',
@@ -48,15 +60,16 @@ const quizP2 = [
   { q: 'Which list goes from the smallest level of the data hierarchy to the largest?', opts: ['Field, character, record, table', 'Bit, byte, character, field, record, table, database', 'Database, table, field, record'], a: 1, why: 'Bits make a byte, a byte stores a character, characters make a field, fields make a record, records make a table, and tables make a database.' },
   { q: 'In the Meals table, what is price?', opts: ['An entity', 'An attribute', 'A relationship'], a: 1, why: 'Price is a characteristic of a meal, so it is an attribute. In the table, it is a field.' },
   { q: 'One student places many orders, and each order belongs to one student. What kind of relationship is this?', opts: ['One-to-one (1:1)', 'Many-to-many (M:N)', 'One-to-many (1:M)'], a: 2, why: 'One record in Students is linked to many records in Orders, but each order has only one student.' },
-  { q: 'In the Orders table, the field student_no holds the primary key of a record in the Students table. What is student_no in the Orders table?', opts: ['A foreign key', 'A primary key', 'A validation rule'], a: 0, why: 'A field that holds the primary key of a record in another table is a foreign key. It links the two tables.' },
+  { q: 'Students and Meals are many-to-many. How does the canteen database store this relationship?', opts: ['With the Orders table, where each record links one student and one meal', 'With a line drawn straight from Students to Meals', 'With meal_1, meal_2, and meal_3 fields in the Students table'], a: 0, why: 'A relational database stores a many-to-many relationship through a linking table. Each record of Orders links one student and one meal, so each student and each meal is stored only once.' },
+  { q: 'In the Orders table, the field <code>student_no</code> holds the primary key of a record in the Students table. What is <code>student_no</code> in the Orders table?', opts: ['A foreign key', 'A primary key', 'A validation rule'], a: 0, why: 'A field that holds the primary key of a record in another table is a foreign key. It links the two tables.' },
 ];
 const quizP3 = [
-  { q: 'Which part of the data definition stops a user from saving a price of −50?', opts: ['The field size', 'The validation rule', 'The field name'], a: 1, why: 'The validation rule "> 0" says that every price must be more than zero.' },
-  { q: 'Which data type fits the field is_spicy best?', opts: ['Yes/No', 'Text', 'Date/Time'], a: 0, why: 'A field that can only be yes or no should have the Yes/No (also called Boolean) data type.' },
+  { q: 'Which part of the data definition stops a user from saving a price of −50?', opts: ['The field size', 'The validation rule', 'The field name'], a: 1, why: 'The validation rule <code>&gt; 0</code> says that every price must be more than zero.' },
+  { q: 'Which data type fits the field <code>is_spicy</code> best?', opts: ['Yes/No', 'Text', 'Date/Time'], a: 0, why: 'A field that can only be yes or no should have the Yes/No (also called Boolean) data type.' },
   { q: 'What is stored in a data dictionary?', opts: ['The orders of the students', 'Descriptions of the tables and fields, such as their names, types, and rules', 'The passwords of the users'], a: 1, why: 'A data dictionary is data about the data. It describes every table and field.' },
 ];
 const quizP4 = [
-  { q: 'The DBMS refuses an order for a meal_id that does not exist in the Meals table. This is an example of...', opts: ['referential integrity', 'data redundancy', 'a backup'], a: 0, why: 'Referential integrity means that every foreign key value must match an existing record in the other table.' },
+  { q: 'The DBMS refuses an order for a <code>meal_id</code> that does not exist in the Meals table. This is an example of...', opts: ['referential integrity', 'data redundancy', 'a backup'], a: 0, why: 'Referential integrity means that every foreign key value must match an existing record in the other table.' },
   { q: 'The canteen staff can see the orders, but they cannot see the students\' phone numbers. This is mainly about...', opts: ['data integrity', 'access rights for data security', 'data definition'], a: 1, why: 'Access rights decide what each user may see and change. Giving each role only the rights it needs protects the data.' },
   { q: 'The app does not ask for the student\'s home address, because pickup is at the counter. Which privacy idea does this follow?', opts: ['Make a backup every day', 'Collect only the data that you need', 'Use a foreign key'], a: 1, why: 'The Data Privacy Act says that personal data must be adequate and not excessive for its purpose. So the app collects only what it needs.' },
   { q: 'In the Comeleak case, which of these is true?', opts: ['Only the precinct number of each voter was stored, so little was exposed.', 'The NPC found that COMELEC violated the Data Privacy Act.', 'No one was arrested.'], a: 1, why: 'In its decision of December 28, 2016, the NPC found that COMELEC violated Sections 11, 20, and 21 of the Data Privacy Act. Two suspects were arrested by the NBI in April 2016.' },
@@ -69,7 +82,7 @@ const levelSort = [
   { t: 'P', a: 2, why: 'One letter, digit, or symbol is a character.' },
   { t: 'Every order of every student, one row per order', a: 5, why: 'A collection of records of the same kind is a table.' },
   { t: '01010000', a: 1, why: 'Eight bits make one byte. A byte can store one character, here the letter P.' },
-  { t: 'pickup_time 12:00', a: 3, why: 'One piece of data about a record, such as its pickup time, is a field.' },
+  { t: '<code>pickup_time</code> 12:00', a: 3, why: 'One piece of data about a record, such as its pickup time, is a field.' },
 ];
 const relSort = [
   { t: 'A student and the student\'s school email account', a: 0, why: 'Each student has one school email account, and each account belongs to one student.' },
@@ -81,10 +94,10 @@ const relSort = [
 ];
 const termSort = [
   { t: 'Meal', a: 0, why: 'A meal is a thing that the canteen stores data about, so it is an entity.' },
-  { t: 'meal_name', a: 1, why: 'The name is a characteristic of a meal, so it is an attribute.' },
+  { t: '<code>meal_name</code>', a: 1, why: 'The name is a characteristic of a meal, so it is an attribute.' },
   { t: 'A student places an order', a: 2, why: 'This links two entities, Students and Orders, so it is a relationship.' },
   { t: 'Order', a: 0, why: 'An order is an event that the canteen stores data about, so it is an entity.' },
-  { t: 'pickup_time', a: 1, why: 'The pickup time is a characteristic of an order, so it is an attribute.' },
+  { t: '<code>pickup_time</code>', a: 1, why: 'The pickup time is a characteristic of an order, so it is an attribute.' },
   { t: 'A meal is in an order', a: 2, why: 'This links two entities, Meals and Orders, so it is a relationship.' },
 ];
 const protSort = [
@@ -101,7 +114,7 @@ const final = [
   { q: 'Which level of the data hierarchy is one row of a table, with all the data about one meal?', opts: ['A field', 'A character', 'A record'], a: 2, why: 'A record is a group of related fields about one person, thing, or event.' },
   { q: 'Students and meals are many-to-many. How does the canteen database store this?', opts: ['With a third table, Orders, that links one student to one meal in each record', 'With one big table for everything', 'It cannot be stored in a database'], a: 0, why: 'A many-to-many relationship is stored through a third table. Each order links one student and one meal with two foreign keys.' },
   { q: 'Which drawing shows the entities, attributes, and relationships of a database?', opts: ['A data dictionary', 'An entity-relationship (ER) diagram', 'A spreadsheet'], a: 1, why: 'An ER diagram is a picture of the entities, their attributes, and the relationships between them.' },
-  { q: 'Which item in the data definition says how many characters a text field can hold?', opts: ['Field size', 'Data type', 'Required'], a: 0, why: 'The field size is the largest number of characters that a field can hold, such as 40 for meal_name.' },
+  { q: 'Which item in the data definition says how many characters a text field can hold?', opts: ['Field size', 'Data type', 'Required'], a: 0, why: 'The field size is the largest number of characters that a field can hold, such as 40 for <code>meal_name</code>.' },
   { q: 'Which one is an example of data integrity?', opts: ['A backup every night', 'A privacy notice', 'The DBMS refuses a stock of −1.'], a: 2, why: 'Data integrity means that the data is accurate and consistent. The validation rule keeps the stock correct.' },
   { q: 'Which Philippine law protects personal information in databases?', opts: ['The Data Privacy Act of 2012 (RA 10173)', 'The Cybercrime Prevention Act of 2012 (RA 10175)', 'The E-Commerce Act of 2000 (RA 8792)'], a: 0, why: 'The Data Privacy Act of 2012 protects personal information. The National Privacy Commission (NPC) enforces it.' },
   { q: 'What did the Precinct Finder database in the Comeleak case show about database design?', opts: ['The app needed more fields.', 'Storing data that the app did not need made the leak much worse.', 'Paper records are safer than databases.'], a: 1, why: 'Voters only needed to see their precinct, but the database held much more personal data, and all of it leaked.' },
@@ -235,7 +248,7 @@ const final = [
           <tr><td><b class="term">Bit</b></td><td>The smallest piece of data, a single 0 or 1.</td><td>1</td></tr>
           <tr><td><b class="term">Byte</b></td><td>A group of 8 bits. One byte can store one character in common codes such as ASCII.</td><td>01000001, the code for A</td></tr>
           <tr><td><b class="term">Character</b></td><td>One letter, digit, or symbol.</td><td>A</td></tr>
-          <tr><td><b class="term">Field</b></td><td>A group of characters that holds one piece of data about a record. It is one column of a table.</td><td>meal_name, which holds Adobo rice</td></tr>
+          <tr><td><b class="term">Field</b></td><td>A group of characters that holds one piece of data about a record. It is one column of a table.</td><td><code>meal_name</code>, which holds Adobo rice</td></tr>
           <tr><td><b class="term">Record</b></td><td>A group of related fields about one person, thing, or event. It is one row of a table.</td><td>M03, Adobo rice, 85, 12</td></tr>
           <tr><td><b class="term">Table</b></td><td>A group of records of the same kind. Some books call it a file.</td><td>The Meals table</td></tr>
           <tr><td><b>Database</b></td><td>A group of related tables.</td><td>The canteen database, with the Students, Meals, and Orders tables</td></tr>
@@ -254,7 +267,7 @@ const final = [
       <ul>
         <li>In a <b class="term">one-to-one (1:1)</b> relationship, one record on each side is linked to only one record on the other side. A student has one student ID card.</li>
         <li>In a <b class="term">one-to-many (1:M)</b> relationship, one record on one side is linked to many records on the other side, but each of those is linked back to only one. One student places many orders. This is the most common kind.</li>
-        <li>In a <b class="term">many-to-many (M:N)</b> relationship, records on both sides can be linked to many records on the other side. A student orders many meals, and a meal is ordered by many students. A relational database stores this through a third table. In the canteen database, the Orders table links one student to one meal in each record.</li>
+        <li>In a <b class="term">many-to-many (M:N)</b> relationship, records on both sides can be linked to many records on the other side. A student orders many meals, and a meal is ordered by many students. A relational database stores this through a third table, called a linking table. In the canteen database, the Orders table links one student to one meal in each record.</li>
       </ul>
 
       <h3 id="keys">Primary keys and foreign keys</h3>
@@ -265,8 +278,29 @@ const final = [
 
       <h3 id="er-diagram">Entity-relationship (ER) diagrams</h3>
       <div class="def" id="er-def" data-toc="ER diagram"><p class="note-label">Entity-relationship (ER) diagram</p><p>An <b class="term">entity-relationship (ER) diagram</b> is a <span class="hl-mark">drawing of the entities, their attributes, and the relationships between them</span>.</p><p>Designers draw it to plan a database before they create the tables.</p></div>
-      <p>There are several ways to draw ER diagrams. This one uses crow's foot notation, which is common in design tools today. Each box is an entity with its attributes. The marks at the ends of a line show "one" or "many".</p>
+      <p>There are several ways to draw ER diagrams. This lesson uses <b class="term">crow's foot notation</b>, which is common in design tools today. The picture names the parts of an ER diagram.</p>
+      <figure class="fig illus-fig illus big"><Fragment set:html={erPartsPic()} /><figcaption>The parts of an ER diagram.</figcaption></figure>
+      <p>Read a line as a sentence, from one box through the verb to the other box, such as "A student places an order." Here is the full ER diagram of the canteen database.</p>
       <figure class="fig illus-fig illus big"><Fragment set:html={erPic()} /><figcaption>The ER diagram of the canteen database.</figcaption></figure>
+
+      <h4 id="one-or-many">How to decide one or many</h4>
+      <p>To choose the marks at the two ends of a line, ask one question in each direction. For the line between Students and Orders:</p>
+      <ol>
+        <li>Can one student place many orders? <b>Yes</b>, so the Orders end of the line gets the <b>"many"</b> mark.</li>
+        <li>Can one order be placed by many students? <b>No</b>, each order has only one student, so the Students end gets the <b>"one"</b> mark.</li>
+      </ol>
+      <p>You can check your answer with the foreign keys. <span class="hl-mark">The "many" end of a line is always at the table that holds the foreign key.</span> Orders holds <code>student_no</code> and <code>meal_id</code>, so both lines have their "many" end at Orders.</p>
+
+      <h4 id="linking-table">Linking tables for many-to-many relationships</h4>
+      <p>Students and Meals are many-to-many, but the ER diagram has no line between them. This is not a mistake. A relational database cannot link two tables directly in a many-to-many relationship. The picture shows what goes wrong if a designer tries.</p>
+      <figure class="fig illus-fig illus big"><Fragment set:html={mnPic()} /><figcaption>Two wrong ways to link Students and Meals directly, and the right way with a linking table.</figcaption></figure>
+      <div class="def" id="link-def" data-toc="Linking table"><p class="note-label">Linking table</p><p>A <b class="term">linking table</b>, also called a junction table, is a table in the middle that <span class="hl-mark">turns one many-to-many relationship into two one-to-many relationships</span>.</p><p>Each of its records links one record from each side, such as one student and one meal.</p></div>
+      <p>The linking table also holds data that belongs to neither side, such as the <b>pickup time</b> of each order.</p>
+      <div class="remember"><p class="note-label">Drawing a many-to-many relationship</p><ul>
+        <li><b>Every line stands for a foreign key.</b> Two boxes are connected by a line only when one table holds the other's key.</li>
+        <li><b>No line between Students and Meals.</b> Neither table holds the other's key.</li>
+        <li><b>Draw the linking table instead.</b> Connect Students to Orders, and Meals to Orders.</li>
+      </ul></div>
 
       <div class="sub">
         <h3>Quick check for Part 2</h3>
@@ -291,11 +325,11 @@ const final = [
         <colgroup><col style="width: 22%" /><col style="width: 46%" /><col style="width: 32%" /></colgroup>
         <thead><tr><th>Property</th><th>What it describes</th><th>Example in the Meals table</th></tr></thead>
         <tbody>
-          <tr><td><b class="term">Field name</b></td><td>A short, unique name for the field. Many designers use lowercase words joined by underscores.</td><td>meal_name</td></tr>
-          <tr><td><b class="term">Data type</b></td><td>The kind of data that the field can hold. Common types are text, number, date and time, and Yes/No (also called Boolean).</td><td>price is a number, so no one can type letters in it.</td></tr>
-          <tr><td><b class="term">Field size</b></td><td>The largest number of characters that a text field can hold.</td><td>meal_name can hold up to 40 characters.</td></tr>
+          <tr><td><b class="term">Field name</b></td><td>A short, unique name for the field. Many designers use lowercase words joined by underscores.</td><td><code>meal_name</code></td></tr>
+          <tr><td><b class="term">Data type</b></td><td>The kind of data that the field can hold. Common types are text, number, date and time, and Yes/No (also called Boolean).</td><td><code>price</code> is a number, so no one can type letters in it.</td></tr>
+          <tr><td><b class="term">Field size</b></td><td>The largest number of characters that a text field can hold.</td><td><code>meal_name</code> can hold up to 40 characters.</td></tr>
           <tr><td><b class="term">Required</b></td><td>Whether the field must have a value. A required field cannot be left blank.</td><td>Every meal must have a price.</td></tr>
-          <tr><td><b class="term">Validation rule</b></td><td>A condition that every value in the field must meet. The DBMS refuses a value that breaks the rule.</td><td>price must be &gt; 0, and stock must be &gt;= 0.</td></tr>
+          <tr><td><b class="term">Validation rule</b></td><td>A condition that every value in the field must meet. The DBMS refuses a value that breaks the rule.</td><td><code>price</code> must be &gt; 0, and <code>stock</code> must be &gt;= 0.</td></tr>
         </tbody>
       </table></div>
       <p>The DBMS keeps all of these descriptions in one place.</p>
@@ -322,7 +356,7 @@ const final = [
       <div class="def" id="integ-def" data-toc="Data integrity"><p class="note-label">Data integrity</p><p><b class="term">Data integrity</b> means that the data in a database is <span class="hl-mark">accurate, complete, and consistent</span>.</p></div>
       <p>One way to keep data accurate is a <Peek label="validation rule" title="From Part 3" html={ruleBackPeek} />. At 11:50, many students order lunch at the same time. The steps show how one rule stops the canteen from selling a meal that it no longer has.</p>
       <StepShow id="integrity-steps" steps={integritySteps} cap="How a validation rule stops a sold-out order" hint="Tap Next to follow the two orders." />
-      <p>Another way is <b class="term">referential integrity</b>, which means that every <Peek label="foreign key" title="From Part 2" html={keysPeek} /> value must match a record that exists in the other table. The DBMS refuses an order for a student number or a meal_id that does not exist. It can also stop someone from deleting a meal that still has orders.</p>
+      <p>Another way is <b class="term">referential integrity</b>, which means that every <Peek label="foreign key" title="From Part 2" html={keysPeek} /> value must match a record that exists in the other table. The DBMS refuses an order for a student number or a <code>meal_id</code> that does not exist. It can also stop someone from deleting a meal that still has orders.</p>
       <p>Some changes must happen together. When you send money with an e-wallet such as GCash, taking the money from your wallet and adding it to the other wallet form one <b class="term">transaction</b>, so either both changes are saved or neither is.</p>
       <div class="look" data-toc="Integrity in the design">
         <p class="note-label">What this changes in the design</p>
@@ -385,6 +419,12 @@ const final = [
       <p>Use this part to practice what you learned, then go back to any part that you missed. All of these are for self-study, not for grading.</p>
 
       <div class="sub">
+        <h3 id="worked-example">Worked example. From one list to linked tables</h3>
+        <p>Designers often start from a list that people already keep, such as a logbook or a notebook. This example turns a school library logbook into a small database in five steps. It uses the same ideas as the canteen database: <Peek label="primary and foreign keys" title="From Part 2" html={keysPeek} />, the <Peek label="ER diagram" title="From Part 2" html={erBackPeek} />, the <Peek label="linking table" title="From Part 2" html={mnBackPeek} />, and the <Peek label="data definition" title="From Part 3" html={ruleBackPeek} />. Follow the same five steps whenever you turn a list into tables.</p>
+        <StepShow id="library-steps" steps={libSteps} cap="From a library logbook to three linked tables" hint="Tap Next to follow the five steps." />
+      </div>
+
+      <div class="sub">
         <h3 id="sort-levels">Levels of the data hierarchy</h3>
         <p>Each card is a piece of data from the canteen database. Tap the level of the data hierarchy that it belongs to.</p>
         <SortTap id="sort-levels-tap" cats={['Bit', 'Byte', 'Character', 'Field', 'Record', 'Table']} items={levelSort} />
@@ -417,7 +457,7 @@ const final = [
         <ol>
           <li>A database is an organized collection of related data, and a DBMS is the software that manages it. A database reduces the data redundancy and data inconsistency of separate files, but it costs money, needs trained staff, and puts all the data at risk in one place.</li>
           <li>The people who work with a database are end users, database designers, application developers, database administrators (DBAs), and data analysts.</li>
-          <li>The data hierarchy goes from bit, byte, and character to field, record, table, and database. Entities become tables, attributes become fields, and relationships are one-to-one, one-to-many, or many-to-many.</li>
+          <li>The data hierarchy goes from bit, byte, and character to field, record, table, and database. Entities become tables, attributes become fields, and relationships are one-to-one, one-to-many, or many-to-many. A many-to-many relationship is stored through a linking table in the middle.</li>
           <li>A foreign key holds the primary key of a record in another table, so the tables can be linked. An entity-relationship (ER) diagram shows the entities, attributes, and relationships.</li>
           <li>Data definition describes each field with its name, data type, size, whether it is required, and its validation rules. The data dictionary stores these descriptions.</li>
           <li>Data integrity keeps the data correct, data security protects it from the wrong people and from loss, and data privacy limits what personal data is collected and kept. The Comeleak case shows what happens when a database holds more personal data than it needs and is not protected well.</li>
