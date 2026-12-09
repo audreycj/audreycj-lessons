@@ -527,6 +527,10 @@ svg.objbox { max-width: 20rem; }
 .cw-var b { color: var(--teal-ink); }
 .cw-say { margin: 0; font-size: var(--step--1); line-height: 1.5; min-height: 3em; }
 .cw-say code { font-size: 0.85em; }
+.cw-say p { margin: 0 0 0.65em; }
+.cw-say p:last-child { margin-bottom: 0; }
+.cw-say ul { margin: 0.2em 0 0.65em; padding-left: 1.3em; }
+.cw-say li + li { margin-top: 0.25em; }
 .cw-nav { display: grid; grid-template-columns: auto auto 1fr auto; gap: 0.5rem; align-items: center; }
 @media (max-width: 26rem) { .cw-nav .btn[data-go="reset"] { font-size: 0; padding-inline: 0.85rem; } .cw-nav .btn[data-go="reset"]::before { content: "↺"; font-size: 1rem; } }
 .cw-nav .btn { min-height: 2.4rem; padding: 0.3em 0.9em; font-size: 0.9rem; }
